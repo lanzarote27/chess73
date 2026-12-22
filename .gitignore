@@ -1,0 +1,7 @@
+out/
+assets/
+node_modules/
+*.p12
+*.apk
+*.dmg
+.DS_Store

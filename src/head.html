@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" data-light="black" data-set="kaki"><head><meta charset="utf-8">
+<title>Chess 73</title>
+<meta name="claude:search" content="Chess 73 is a playable chess trainer. You play robots rated 100 to 3700 or a friend on the same screen, with or without help, review each game afterwards, and replay a library of 37 famous games. Black screen with khaki and navy pieces, in Spanish, English, Chinese, Russian and Catalan.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Chess 73: free chess trainer in Spanish, English, Chinese, Russian and Catalan. 37 robots from 100 to 3700, 37 famous games, analysis and player memory.">
+<meta property="og:title" content="Chess 73"><meta property="og:description" content="Chess trainer in 5 languages: 37 robots, 37 famous games, analysis and memory."><meta property="og:type" content="website"><meta property="og:url" content="https://lanzarote27.github.io/chess73/"><meta property="og:image" content="https://lanzarote27.github.io/chess73/docs/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="docs/icon.png"><link rel="apple-touch-icon" href="docs/icon.png">
+<meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:dark;--bg:#000;--bg2:#15171b;--bg3:#24272e;--ink:#f3efe4;--mut:#aaa796;--ln:#393d46;--ac:#cbb983;--aci:#15130c;--bad:#ff8f70;--good:#8fd0a0}
+:root[data-light=dim]{--bg:#20242c;--bg2:#2b303a;--bg3:#3a404c;--ln:#505867;--mut:#bbb8aa}
+:root[data-light=day]{color-scheme:light;--bg:#f6f4ee;--bg2:#fff;--bg3:#e6e1d3;--ink:#14182a;--mut:#5b5c62;--ln:#cbc5b4;--ac:#1d2f66;--aci:#fff;--bad:#b3341a;--good:#1f7040}
+:root{--pw:#c9b67c;--pwl:#2b2410;--pb:#1c2e68;--pbl:#dbe3ff;--sl:#a3a7ae;--sd:#5e646e}
+:root[data-set=marfil]{--pw:#f7f0dc;--pwl:#33291a;--pb:#2b2320;--pbl:#eadfce;--sl:#d2ae7e;--sd:#94643f}
+:root[data-set=lava]{--pw:#f2dcc0;--pwl:#42180c;--pb:#8c1f13;--pbl:#ffd9c4;--sl:#b3aaa4;--sd:#5b524e}
+:root[data-set=mar]{--pw:#f4fbfb;--pwl:#0d3b46;--pb:#0b4654;--pbl:#c9f3f5;--sl:#9fd0d2;--sd:#4b8f98}
+:root[data-set=palma]{--pw:#eee6b4;--pwl:#28311a;--pb:#1f4a2c;--pbl:#d8f0cf;--sl:#c3cba4;--sd:#75895b}
+:root[data-set=contraste]{--pw:#fff;--pwl:#000;--pb:#000;--pbl:#fff;--sl:#c4c4c4;--sd:#7b7b7b}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",Roboto,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:clamp(26px,5vw,38px);line-height:1.08;font-weight:800;letter-spacing:-.02em}h3{font-size:18px}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.b{min-height:46px;padding:9px 18px;border:1px solid var(--ln);border-radius:10px;background:var(--bg2);font-weight:650}
+.b:hover{background:var(--bg3)}.b.p{background:var(--ac);border-color:var(--ac);color:var(--aci)}.b[aria-pressed=true]{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}.b:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}.mut{color:var(--mut)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg2);font-size:16px}textarea{min-height:96px;resize:vertical;overflow-wrap:anywhere}
+main{min-height:100%;padding:env(safe-area-inset-top,0) max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));max-width:1240px;margin:auto}
+.top{display:flex;align-items:center;gap:12px;padding:10px 0 14px}.top h2{font-size:22px;flex:1}.top .b{padding:9px 14px}
+.fsb{display:inline-flex;align-items:center;gap:10px}.fsb svg{width:22px;height:22px;flex:none}.top .fsb{padding:9px 12px}
+.sec{display:grid;gap:12px;margin-bottom:26px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main id="app">
+
+<style>
+#menu{display:grid;gap:22px;padding-top:14px}.hero{display:block;width:100%;height:auto;max-height:44vh}
+#menu h1{font-size:clamp(54px,15vw,104px);line-height:.9;font-weight:850;letter-spacing:-.05em}
+.mb{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.mb .b{min-height:58px;text-align:start;font-size:17px}.mb .w{grid-column:1/-1}
+.langs{display:flex;flex-wrap:wrap;gap:6px}.langs .b{padding:8px 13px;font-weight:550}
+.by{font-weight:750;font-size:17px;color:var(--ac)}.by a{color:inherit;display:inline-block;padding:10px 0}
+@media(min-width:800px){#menu{grid-template-columns:1.15fr 1fr;align-items:center;min-height:92vh;gap:40px}.hero{max-height:80vh}}
+</style>
+<section id="menu"><svg class="hero" viewBox="0 0 400 300" id="hero" aria-hidden="true"></svg>
+<div style="display:grid;gap:18px"><div><h1>Chess 73</h1><p class="mut" id="hello" style="margin-top:10px"></p></div>
+<div class="mb" id="mbtn"></div><div id="mfs" class="row"></div><div class="langs" id="langs"></div><div class="by" id="by"></div></div></section>
+
+<section id="setup" hidden></section>
+
+<style>
+.play{display:grid;gap:10px}.bd{position:relative;width:var(--bw);margin:auto;aspect-ratio:1;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);border-radius:6px;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.play{--bw:min(100%,calc(100dvh - 310px),760px)}#game .bd{touch-action:none}
+.bd button{position:relative;border:0;padding:0;margin:0;background:var(--sl);border-radius:0}.bd button.d{background:var(--sd)}.bd button:focus-visible{outline-offset:-3px;z-index:2}
+.bd button>*{pointer-events:none}.bd svg.pc{position:absolute;inset:3%;width:94%;height:94%}
+.bd .l::before,.bd .s::before,.bd .h::before,.bd .k::before{content:"";position:absolute;inset:0;background:#e3c14b;opacity:.38}.bd .s::before{opacity:.62}.bd .h::before{background:#4fb7ff;opacity:.6}.bd .k::before{background:#ff4326;opacity:.6}
+.bd .t::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#10131b;opacity:.5}.bd .t.c::after{inset:5%;background:none;border:4px solid #10131b}
+.co{position:absolute;font-size:clamp(9px,1.5vw,12px);line-height:1;font-weight:700;color:#0d0f14;opacity:.8}.co.f{right:3px;bottom:2px}.co.r{left:3px;top:3px}
+.q{position:absolute;right:2px;top:2px;width:44%;aspect-ratio:1;border-radius:50%;background:#ffcf4a;color:#111;font-weight:900;display:grid;place-items:center;font-size:clamp(14px,3.4vw,24px);z-index:3;line-height:1}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-62%)}
+.pl{display:flex;align-items:center;gap:10px;width:var(--bw);margin:auto;min-height:42px}.pl b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pl .dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid}.pl .cap{margin-inline-start:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;font-size:14px;color:var(--mut)}.cap svg{width:17px;height:17px;margin-inline-start:-5px}
+.pl.on b{color:var(--ac)}.side{display:grid;gap:10px;align-content:start;width:100%}
+.mv{display:flex;gap:2px 3px;overflow-x:auto;padding:5px;background:var(--bg2);border-radius:10px;min-height:48px;align-items:center}.mv i{font-style:normal;color:var(--mut);font-size:14px;flex:none;padding-inline-start:5px}
+.mv button,.mv span{flex:none;border:0;background:none;padding:7px 5px;border-radius:6px;font-weight:600;white-space:nowrap;font-variant-emoji:text}.mv button{min-width:38px;min-height:38px}.mv .on{background:var(--ac);color:var(--aci)}
+.bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.bar .b{padding:8px 4px;display:grid;place-items:center;font-size:14px;line-height:1.2;gap:2px}.bar svg{width:24px;height:24px}
+@media(min-width:860px){.play{grid-template-columns:auto minmax(290px,1fr);column-gap:28px;--bw:min(calc(100dvh - 190px),58vw,760px);align-items:start}.play .left{display:grid;gap:8px}.mv{flex-wrap:wrap;max-height:42vh;overflow:auto;align-content:start}}
+@media(max-width:859px){.left{display:grid;gap:6px}}
+.fs .play{--bw:min(100%,calc(100dvh - 262px))}.fs #game .top,.fs #view .top{padding:4px 0}.fs #game .top h2,.fs #view .top h2{font-size:16px}
+@media(min-width:860px){.fs main{max-width:none}.fs .play{--bw:min(calc(100dvh - 164px),calc(100vw - 380px))}}
+@media(max-width:859px){.fs main:has(#game:not([hidden])),.fs main:has(#view:not([hidden])){padding-inline:max(4px,env(safe-area-inset-left,0px)) max(4px,env(safe-area-inset-right,0px))}}
+</style>
+<section id="game" hidden><div class="top"><button class="b" data-go="menu" id="gback"></button><h2 id="gt"></h2><span id="gfs"></span></div>
+<div class="play"><div class="left"><div class="pl" id="p1"></div><div class="bd" id="gb"></div><div class="pl" id="p2"></div></div>
+<div class="side"><p id="gs" role="status" class="mut"></p><div class="bar" id="gbar"></div><div class="mv" id="gm"></div></div></div></section>
+
+<style>
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:14px}.st div{font-size:14px;color:var(--mut);line-height:1.3}.st b{display:block;font-size:28px;line-height:1.1;color:var(--ink);font-weight:800}
+.gr{display:block;width:100%;height:84px;background:var(--bg2);border-radius:10px;cursor:pointer}
+.ev{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--pb);border:1px solid var(--ln)}.ev i{background:var(--pw);transition:width .25s}
+.note{font-size:17px}
+</style>
+<section id="view" hidden><div class="top"><button class="b" id="vback"></button><h2 id="vt"></h2><span id="vfs"></span></div>
+<div class="play"><div class="left"><div class="pl" id="v1"></div><div class="bd" id="vb"></div><div class="pl" id="v2"></div></div>
+<div class="side"><div class="bar" id="vbar"></div><div class="ev" id="vev"><i></i></div><p id="vi" role="status"></p><div id="vn" class="sec" style="margin:0"></div><div class="mv" id="vm"></div></div></div></section>
+
+<style>
+.li{display:grid;border-top:1px solid var(--ln)}.li button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:start;padding:13px 4px;min-height:58px;background:none;border:0;border-bottom:1px solid var(--ln)}.li button:hover{background:var(--bg2)}.li small{font-size:14px;color:var(--mut);grid-column:1/-1}.li em{font-style:normal;font-weight:750}
+@media(min-width:760px){#lib .li{grid-template-columns:1fr 1fr;column-gap:32px}}
+.rk button{grid-template-columns:62px minmax(0,1fr) auto;align-items:center}.rk b{font-size:20px}.rk .me{background:var(--ac)!important;color:var(--aci);padding-inline:12px;border-radius:10px}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.op .b{min-height:64px;text-align:start;line-height:1.3}.op small{display:block;font-weight:450;font-size:14px;color:var(--mut)}
+input[type=range]{padding:0;accent-color:var(--ac);border:0;background:none}.lv{display:flex;justify-content:space-between;align-items:baseline}.lv b{font-size:44px;line-height:1;font-weight:850}
+.sw{display:flex;height:54px;margin:-9px -18px 8px;border-radius:9px 9px 0 0;overflow:hidden}.sw i{flex:1;display:grid;place-items:center}.sw svg{width:42px;height:42px}
+.nar{max-width:760px;margin:auto}.bars{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:center}.bars div{height:14px;background:var(--bg3);border-radius:7px;overflow:hidden}.bars i{display:block;height:100%;background:var(--ac)}
+dialog{background:var(--bg2);color:var(--ink);border:1px solid var(--ln);border-radius:16px;padding:22px;width:min(430px,calc(100vw - 32px))}dialog::backdrop{background:#000a}dialog .row{margin-top:18px}dialog .pr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}dialog .pr svg{width:100%}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;font-weight:650;z-index:60;max-width:calc(100vw - 32px)}
+</style>
+<section id="lib" hidden></section><section id="rank" hidden></section><section id="mem" hidden></section><section id="col" hidden></section>
+</main><dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>

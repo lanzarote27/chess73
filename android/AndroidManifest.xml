@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.lanzarote27.chess73">
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <application android:label="Chess 73" android:icon="@mipmap/ic" android:theme="@style/T" android:allowBackup="true" android:hardwareAccelerated="true">
+    <activity android:name=".Main" android:exported="true" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density" android:windowSoftInputMode="adjustResize">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+  </application>
+</manifest>

@@ -1,0 +1,101 @@
+name: Compilar y lanzar
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tests/rules.js && bash build.sh && git diff --exit-code index.html
+      - name: Stockfish 10 (GPL) para jugar sin internet
+        run: |
+          mkdir -p assets && cp index.html docs/icon.png assets/
+          curl -fsSL https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js -o assets/stockfish.js
+          curl -fsSL https://www.gnu.org/licenses/gpl-3.0.txt -o assets/STOCKFISH-LICENSE.txt
+          sha256sum assets/stockfish.js && ls -l assets
+          node -e "const s=require('fs').readFileSync('assets/stockfish.js','utf8');if(s.length<5e5)throw 'pequeño'"
+      - uses: actions/upload-artifact@v4
+        with: {name: assets, path: assets}
+  android:
+    needs: web
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: assets, path: android/assets}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - name: APK sin firmar
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" >/dev/null || true
+          read -r V C < VERSION
+          bash android/build.sh "$V" "$C" "$PWD/sin-firmar.apk"
+      - name: Guardar para firmarlo fuera de GitHub
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir /tmp/o && cp sin-firmar.apk /tmp/o/ && cd /tmp/o && git init -q -b compilacion && git add . && git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "APK sin firmar de $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" compilacion
+      - name: Comprobar el APK firmado
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          git fetch -q --depth 1 origin firmado && git show FETCH_HEAD:Chess73.apk > Chess73.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/[0-9]* | grep -v -- - | sort -V | tail -1)
+          "$BT/apksigner" verify --verbose --print-certs Chess73.apk
+          "$BT/aapt2" dump badging Chess73.apk | head -4
+          l() { python3 -c "import zipfile,sys;[print(i.filename,i.CRC) for i in sorted(zipfile.ZipFile(sys.argv[1]).infolist(),key=lambda i:i.filename)]" "$1"; }
+          diff <(l sin-firmar.apk) <(l Chess73.apk) && echo "El APK firmado es igual al código publicado"
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v')
+        with: {name: apk, path: Chess73.apk}
+  android-prueba:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: apk}
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          script: bash tests/android.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: captura-android, path: android.png, if-no-files-found: ignore}
+  mac:
+    needs: web
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: assets, path: mac/assets}
+      - run: |
+          read -r V C < VERSION
+          bash mac/build.sh "$V" "$PWD/Chess73.dmg"
+          hdiutil attach -nobrowse -mountpoint /tmp/c73 Chess73.dmg
+          "/tmp/c73/Chess 73.app/Contents/MacOS/Chess73" --selftest | tee t.txt
+          grep -q '"lib":37' t.txt && grep -q '"save":true' t.txt && grep -q '"sf":"ok"' t.txt
+      - uses: actions/upload-artifact@v4
+        with: {name: dmg, path: Chess73.dmg}
+  lanzar:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [android-prueba, mac]
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: d}
+      - run: |
+          cp index.html Chess73.html
+          gh release create "$GITHUB_REF_NAME" d/apk/Chess73.apk d/dmg/Chess73.dmg Chess73.html --title "Chess 73 $GITHUB_REF_NAME" --notes-file docs/release.md
+        env: {GH_TOKEN: '${{ github.token }}'}

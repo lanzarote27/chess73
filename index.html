@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es" data-light="black" data-set="kaki"><head><meta charset="utf-8">
+<title>Chess 73</title>
+<meta name="claude:search" content="Chess 73 is a playable chess trainer. You play robots rated 100 to 3700 or a friend on the same screen, with or without help, review each game afterwards, and replay a library of 37 famous games. Black screen with khaki and navy pieces, in Spanish, English, Chinese, Russian and Catalan.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Chess 73: free chess trainer in Spanish, English, Chinese, Russian and Catalan. 37 robots from 100 to 3700, 37 famous games, analysis and player memory.">
+<meta property="og:title" content="Chess 73"><meta property="og:description" content="Chess trainer in 5 languages: 37 robots, 37 famous games, analysis and memory."><meta property="og:type" content="website"><meta property="og:url" content="https://lanzarote27.github.io/chess73/"><meta property="og:image" content="https://lanzarote27.github.io/chess73/docs/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="docs/icon.png"><link rel="apple-touch-icon" href="docs/icon.png">
+<meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:dark;--bg:#000;--bg2:#15171b;--bg3:#24272e;--ink:#f3efe4;--mut:#aaa796;--ln:#393d46;--ac:#cbb983;--aci:#15130c;--bad:#ff8f70;--good:#8fd0a0}
+:root[data-light=dim]{--bg:#20242c;--bg2:#2b303a;--bg3:#3a404c;--ln:#505867;--mut:#bbb8aa}
+:root[data-light=day]{color-scheme:light;--bg:#f6f4ee;--bg2:#fff;--bg3:#e6e1d3;--ink:#14182a;--mut:#5b5c62;--ln:#cbc5b4;--ac:#1d2f66;--aci:#fff;--bad:#b3341a;--good:#1f7040}
+:root{--pw:#c9b67c;--pwl:#2b2410;--pb:#1c2e68;--pbl:#dbe3ff;--sl:#a3a7ae;--sd:#5e646e}
+:root[data-set=marfil]{--pw:#f7f0dc;--pwl:#33291a;--pb:#2b2320;--pbl:#eadfce;--sl:#d2ae7e;--sd:#94643f}
+:root[data-set=lava]{--pw:#f2dcc0;--pwl:#42180c;--pb:#8c1f13;--pbl:#ffd9c4;--sl:#b3aaa4;--sd:#5b524e}
+:root[data-set=mar]{--pw:#f4fbfb;--pwl:#0d3b46;--pb:#0b4654;--pbl:#c9f3f5;--sl:#9fd0d2;--sd:#4b8f98}
+:root[data-set=palma]{--pw:#eee6b4;--pwl:#28311a;--pb:#1f4a2c;--pbl:#d8f0cf;--sl:#c3cba4;--sd:#75895b}
+:root[data-set=contraste]{--pw:#fff;--pwl:#000;--pb:#000;--pbl:#fff;--sl:#c4c4c4;--sd:#7b7b7b}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",Roboto,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:clamp(26px,5vw,38px);line-height:1.08;font-weight:800;letter-spacing:-.02em}h3{font-size:18px}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.b{min-height:46px;padding:9px 18px;border:1px solid var(--ln);border-radius:10px;background:var(--bg2);font-weight:650}
+.b:hover{background:var(--bg3)}.b.p{background:var(--ac);border-color:var(--ac);color:var(--aci)}.b[aria-pressed=true]{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}.b:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}.mut{color:var(--mut)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg2);font-size:16px}textarea{min-height:96px;resize:vertical;overflow-wrap:anywhere}
+main{min-height:100%;padding:env(safe-area-inset-top,0) max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));max-width:1240px;margin:auto}
+.top{display:flex;align-items:center;gap:12px;padding:10px 0 14px}.top h2{font-size:22px;flex:1}.top .b{padding:9px 14px}
+.fsb{display:inline-flex;align-items:center;gap:10px}.fsb svg{width:22px;height:22px;flex:none}.top .fsb{padding:9px 12px}
+.sec{display:grid;gap:12px;margin-bottom:26px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main id="app">
+
+<style>
+#menu{display:grid;gap:22px;padding-top:14px}.hero{display:block;width:100%;height:auto;max-height:44vh}
+#menu h1{font-size:clamp(54px,15vw,104px);line-height:.9;font-weight:850;letter-spacing:-.05em}
+.mb{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.mb .b{min-height:58px;text-align:start;font-size:17px}.mb .w{grid-column:1/-1}
+.langs{display:flex;flex-wrap:wrap;gap:6px}.langs .b{padding:8px 13px;font-weight:550}
+.by{font-weight:750;font-size:17px;color:var(--ac)}.by a{color:inherit;display:inline-block;padding:10px 0}
+@media(min-width:800px){#menu{grid-template-columns:1.15fr 1fr;align-items:center;min-height:92vh;gap:40px}.hero{max-height:80vh}}
+</style>
+<section id="menu"><svg class="hero" viewBox="0 0 400 300" id="hero" aria-hidden="true"></svg>
+<div style="display:grid;gap:18px"><div><h1>Chess 73</h1><p class="mut" id="hello" style="margin-top:10px"></p></div>
+<div class="mb" id="mbtn"></div><div id="mfs" class="row"></div><div class="langs" id="langs"></div><div class="by" id="by"></div></div></section>
+
+<section id="setup" hidden></section>
+
+<style>
+.play{display:grid;gap:10px}.bd{position:relative;width:var(--bw);margin:auto;aspect-ratio:1;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);border-radius:6px;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.play{--bw:min(100%,calc(100dvh - 310px),760px)}#game .bd{touch-action:none}
+.bd button{position:relative;border:0;padding:0;margin:0;background:var(--sl);border-radius:0}.bd button.d{background:var(--sd)}.bd button:focus-visible{outline-offset:-3px;z-index:2}
+.bd button>*{pointer-events:none}.bd svg.pc{position:absolute;inset:3%;width:94%;height:94%}
+.bd .l::before,.bd .s::before,.bd .h::before,.bd .k::before{content:"";position:absolute;inset:0;background:#e3c14b;opacity:.38}.bd .s::before{opacity:.62}.bd .h::before{background:#4fb7ff;opacity:.6}.bd .k::before{background:#ff4326;opacity:.6}
+.bd .t::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#10131b;opacity:.5}.bd .t.c::after{inset:5%;background:none;border:4px solid #10131b}
+.co{position:absolute;font-size:clamp(9px,1.5vw,12px);line-height:1;font-weight:700;color:#0d0f14;opacity:.8}.co.f{right:3px;bottom:2px}.co.r{left:3px;top:3px}
+.q{position:absolute;right:2px;top:2px;width:44%;aspect-ratio:1;border-radius:50%;background:#ffcf4a;color:#111;font-weight:900;display:grid;place-items:center;font-size:clamp(14px,3.4vw,24px);z-index:3;line-height:1}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-62%)}
+.pl{display:flex;align-items:center;gap:10px;width:var(--bw);margin:auto;min-height:42px}.pl b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pl .dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid}.pl .cap{margin-inline-start:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;font-size:14px;color:var(--mut)}.cap svg{width:17px;height:17px;margin-inline-start:-5px}
+.pl.on b{color:var(--ac)}.side{display:grid;gap:10px;align-content:start;width:100%}
+.mv{display:flex;gap:2px 3px;overflow-x:auto;padding:5px;background:var(--bg2);border-radius:10px;min-height:48px;align-items:center}.mv i{font-style:normal;color:var(--mut);font-size:14px;flex:none;padding-inline-start:5px}
+.mv button,.mv span{flex:none;border:0;background:none;padding:7px 5px;border-radius:6px;font-weight:600;white-space:nowrap;font-variant-emoji:text}.mv button{min-width:38px;min-height:38px}.mv .on{background:var(--ac);color:var(--aci)}
+.bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.bar .b{padding:8px 4px;display:grid;place-items:center;font-size:14px;line-height:1.2;gap:2px}.bar svg{width:24px;height:24px}
+@media(min-width:860px){.play{grid-template-columns:auto minmax(290px,1fr);column-gap:28px;--bw:min(calc(100dvh - 190px),58vw,760px);align-items:start}.play .left{display:grid;gap:8px}.mv{flex-wrap:wrap;max-height:42vh;overflow:auto;align-content:start}}
+@media(max-width:859px){.left{display:grid;gap:6px}}
+.fs .play{--bw:min(100%,calc(100dvh - 262px))}.fs #game .top,.fs #view .top{padding:4px 0}.fs #game .top h2,.fs #view .top h2{font-size:16px}
+@media(min-width:860px){.fs main{max-width:none}.fs .play{--bw:min(calc(100dvh - 164px),calc(100vw - 380px))}}
+@media(max-width:859px){.fs main:has(#game:not([hidden])),.fs main:has(#view:not([hidden])){padding-inline:max(4px,env(safe-area-inset-left,0px)) max(4px,env(safe-area-inset-right,0px))}}
+</style>
+<section id="game" hidden><div class="top"><button class="b" data-go="menu" id="gback"></button><h2 id="gt"></h2><span id="gfs"></span></div>
+<div class="play"><div class="left"><div class="pl" id="p1"></div><div class="bd" id="gb"></div><div class="pl" id="p2"></div></div>
+<div class="side"><p id="gs" role="status" class="mut"></p><div class="bar" id="gbar"></div><div class="mv" id="gm"></div></div></div></section>
+
+<style>
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:14px}.st div{font-size:14px;color:var(--mut);line-height:1.3}.st b{display:block;font-size:28px;line-height:1.1;color:var(--ink);font-weight:800}
+.gr{display:block;width:100%;height:84px;background:var(--bg2);border-radius:10px;cursor:pointer}
+.ev{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--pb);border:1px solid var(--ln)}.ev i{background:var(--pw);transition:width .25s}
+.note{font-size:17px}
+</style>
+<section id="view" hidden><div class="top"><button class="b" id="vback"></button><h2 id="vt"></h2><span id="vfs"></span></div>
+<div class="play"><div class="left"><div class="pl" id="v1"></div><div class="bd" id="vb"></div><div class="pl" id="v2"></div></div>
+<div class="side"><div class="bar" id="vbar"></div><div class="ev" id="vev"><i></i></div><p id="vi" role="status"></p><div id="vn" class="sec" style="margin:0"></div><div class="mv" id="vm"></div></div></div></section>
+
+<style>
+.li{display:grid;border-top:1px solid var(--ln)}.li button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:start;padding:13px 4px;min-height:58px;background:none;border:0;border-bottom:1px solid var(--ln)}.li button:hover{background:var(--bg2)}.li small{font-size:14px;color:var(--mut);grid-column:1/-1}.li em{font-style:normal;font-weight:750}
+@media(min-width:760px){#lib .li{grid-template-columns:1fr 1fr;column-gap:32px}}
+.rk button{grid-template-columns:62px minmax(0,1fr) auto;align-items:center}.rk b{font-size:20px}.rk .me{background:var(--ac)!important;color:var(--aci);padding-inline:12px;border-radius:10px}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.op .b{min-height:64px;text-align:start;line-height:1.3}.op small{display:block;font-weight:450;font-size:14px;color:var(--mut)}
+input[type=range]{padding:0;accent-color:var(--ac);border:0;background:none}.lv{display:flex;justify-content:space-between;align-items:baseline}.lv b{font-size:44px;line-height:1;font-weight:850}
+.sw{display:flex;height:54px;margin:-9px -18px 8px;border-radius:9px 9px 0 0;overflow:hidden}.sw i{flex:1;display:grid;place-items:center}.sw svg{width:42px;height:42px}
+.nar{max-width:760px;margin:auto}.bars{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:center}.bars div{height:14px;background:var(--bg3);border-radius:7px;overflow:hidden}.bars i{display:block;height:100%;background:var(--ac)}
+dialog{background:var(--bg2);color:var(--ink);border:1px solid var(--ln);border-radius:16px;padding:22px;width:min(430px,calc(100vw - 32px))}dialog::backdrop{background:#000a}dialog .row{margin-top:18px}dialog .pr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}dialog .pr svg{width:100%}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;font-weight:650;z-index:60;max-width:calc(100vw - 32px)}
+</style>
+<section id="lib" hidden></section><section id="rank" hidden></section><section id="mem" hidden></section><section id="col" hidden></section>
+</main><dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<script>{
+// ===== Reglas de ajedrez + motor propio (se usa en la página y dentro de un Worker) =====
+function Core(){
+const NM=[-33,-31,-18,-14,14,18,31,33],DI=[-17,-15,15,17],OR=[-16,-1,1,16],AL=[-17,-15,15,17,-16,-1,1,16];
+const B=new Int8Array(128),K=[116,4];
+let side=0,cas=0,ep=-1,half=0,full=1,H1=0,H2=0,st=[];
+let seed=73737;const rnd=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return seed|0};
+const Z1=new Int32Array(2048),Z2=new Int32Array(2048);for(let i=0;i<2048;i++){Z1[i]=rnd();Z2[i]=rnd()}
+const ZS=[rnd(),rnd()],ZC=Array.from({length:16},()=>[rnd(),rnd()]),ZE=Array.from({length:128},()=>[rnd(),rnd()]);
+const CM=new Int8Array(128).fill(15);CM[116]=12;CM[4]=3;CM[119]=14;CM[112]=13;CM[7]=11;CM[0]=7;
+const L='.PNBRQK..pnbrqk';
+const sq=s=>(8-+s[1])*16+s.charCodeAt(0)-97,nm=s=>String.fromCharCode(97+(s&7))+(8-(s>>4));
+function tog(p,s){const i=p*128+s;H1^=Z1[i];H2^=Z2[i]}
+function load(fen){
+  B.fill(0);st=[];H1=H2=0;const f=fen.split(' ');let s=0;
+  for(const c of f[0]){if(c==='/')s=(s&0x70)+16;else if(c>='1'&&c<='8')s+=+c;else{const p=L.indexOf(c);B[s]=p;tog(p,s);if(p===6)K[0]=s;if(p===14)K[1]=s;s++}}
+  side=f[1]==='b'?8:0;cas=0;for(const c of f[2]||'-')cas|={K:1,Q:2,k:4,q:8}[c]||0;
+  ep=f[3]&&f[3]!=='-'?sq(f[3]):-1;half=+f[4]||0;full=+f[5]||1;
+  if(side){H1^=ZS[0];H2^=ZS[1]}H1^=ZC[cas][0];H2^=ZC[cas][1];if(ep>=0){H1^=ZE[ep][0];H2^=ZE[ep][1]}
+}
+const START='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+function att(s,by){
+  const a=by?-15:15,b=by?-17:17,P=1+by;let t=s+a;if(!(t&0x88)&&B[t]===P)return true;t=s+b;if(!(t&0x88)&&B[t]===P)return true;
+  for(let i=0;i<8;i++){t=s+NM[i];if(!(t&0x88)&&B[t]===2+by)return true}
+  for(let i=0;i<8;i++){const d=AL[i],sl=i<4?3:4;t=s+d;if(t&0x88)continue;if(B[t]===6+by)return true;
+    while(!(t&0x88)){const p=B[t];if(p){if(p===sl+by||p===5+by)return true;break}t+=d}}
+  return false}
+const chk=()=>att(K[side>>3],side^8);
+// jugada: from | to<<7 | promo<<14 | flag<<17 (1 al paso, 2 enroque, 4 doble)
+function gen(cap){
+  const o=[],opp=side^8;
+  for(let s=0;s<120;s++){if(s&0x88){s+=7;continue}const p=B[s];if(!p||(p&8)!==side)continue;const k=p&7;
+    if(k===1){const d=side?16:-16,r=s>>4,last=side?6:1;let t=s+d;
+      if(!B[t]){if(r===last){o.push(s|t<<7|5<<14);if(!cap)o.push(s|t<<7|2<<14,s|t<<7|4<<14,s|t<<7|3<<14)}
+        else if(!cap){o.push(s|t<<7);if(r===(side?1:6)&&!B[t+d])o.push(s|(t+d)<<7|4<<17)}}
+      for(let e=-1;e<2;e+=2){t=s+d+e;if(t&0x88)continue;const c=B[t];
+        if(c&&(c&8)===opp){if(r===last)o.push(s|t<<7|5<<14,s|t<<7|2<<14,s|t<<7|4<<14,s|t<<7|3<<14);else o.push(s|t<<7)}
+        else if(t===ep)o.push(s|t<<7|1<<17)}
+    }else if(k===2||k===6){const D=k===2?NM:AL;for(let i=0;i<8;i++){const t=s+D[i];if(t&0x88)continue;const c=B[t];if(c?(c&8)===opp:!cap)o.push(s|t<<7)}
+      if(k===6&&!cap){const q=side?cas>>2:cas;if(q&3&&!att(s,opp)){
+        if(q&1&&!B[s+1]&&!B[s+2]&&!att(s+1,opp))o.push(s|(s+2)<<7|2<<17);
+        if(q&2&&!B[s-1]&&!B[s-2]&&!B[s-3]&&!att(s-1,opp))o.push(s|(s-2)<<7|2<<17)}}
+    }else{const D=k===3?DI:k===4?OR:AL;for(let i=0;i<D.length;i++){let t=s+D[i];while(!(t&0x88)){const c=B[t];if(c){if((c&8)===opp)o.push(s|t<<7);break}if(!cap)o.push(s|t<<7);t+=D[i]}}}
+  }return o}
+function make(m){
+  const f=m&127,t=m>>7&127,pr=m>>14&7,fl=m>>17,p=B[f];let c=B[t];
+  st.push([m,c,cas,ep,half,H1,H2]);
+  if(c)tog(c,t);tog(p,f);B[f]=0;const q=pr?pr|side:p;B[t]=q;tog(q,t);
+  if(fl===1){const x=t+(side?-16:16);tog(B[x],x);B[x]=0;c=1}
+  if(fl===2){const a=t>f?t+1:t-2,b=t>f?t-1:t+1,r=B[a];tog(r,a);tog(r,b);B[b]=r;B[a]=0}
+  if((p&7)===6)K[side>>3]=t;
+  if(ep>=0){H1^=ZE[ep][0];H2^=ZE[ep][1]}ep=-1;
+  if(fl===4){const o=side?1:9,e=(f+t)>>1;if(!(t-1&0x88)&&B[t-1]===o||!(t+1&0x88)&&B[t+1]===o){ep=e;H1^=ZE[e][0];H2^=ZE[e][1]}}
+  H1^=ZC[cas][0];H2^=ZC[cas][1];cas&=CM[f]&CM[t];H1^=ZC[cas][0];H2^=ZC[cas][1];
+  half=c||(p&7)===1?0:half+1;if(side)full++;side^=8;H1^=ZS[0];H2^=ZS[1];
+  if(att(K[side?0:1],side)){undo();return false}return true}
+function undo(){
+  const u=st.pop(),m=u[0],f=m&127,t=m>>7&127,fl=m>>17;side^=8;if(side)full--;
+  let p=B[t];if(m>>14&7)p=1|side;B[f]=p;B[t]=u[1];if((p&7)===6)K[side>>3]=f;
+  if(fl===1)B[t+(side?-16:16)]=side?1:9;
+  if(fl===2){const a=t>f?t+1:t-2,b=t>f?t-1:t+1;B[a]=B[b];B[b]=0}
+  cas=u[2];ep=u[3];half=u[4];H1=u[5];H2=u[6]}
+function nul(){st.push([0,0,cas,ep,half,H1,H2]);if(ep>=0){H1^=ZE[ep][0];H2^=ZE[ep][1]}ep=-1;side^=8;H1^=ZS[0];H2^=ZS[1]}
+function unnul(){const u=st.pop();side^=8;ep=u[3];half=u[4];H1=u[5];H2=u[6]}
+function legal(){return gen().filter(m=>make(m)&&(undo(),true))}
+const uci=m=>nm(m&127)+nm(m>>7&127)+(m>>14&7?' pnbrq'[m>>14&7]:'');
+const find=u=>legal().find(m=>uci(m)===u);
+function san(m){
+  const f=m&127,t=m>>7&127,k=B[f]&7,x=B[t]||m>>17===1;let s;
+  if(m>>17===2)s=t>f?'O-O':'O-O-O';
+  else{s=k===1?(x?nm(f)[0]:''):L[k];
+    if(k>1&&k<6){const o=legal().filter(q=>q!==m&&(q>>7&127)===t&&B[q&127]===B[f]);
+      if(o.length){if(o.every(q=>(q&7)!==(f&7)))s+=nm(f)[0];else if(o.every(q=>(q>>4&7)!==(f>>4)))s+=nm(f)[1];else s+=nm(f)}}
+    s+=(x?'x':'')+nm(t);if(m>>14&7)s+='='+L[m>>14&7]}
+  make(m);if(chk())s+=legal().length?'+':'#';undo();return s}
+const cl=s=>s.replace(/[+#!?=]/g,'').replace(/0/g,'O');
+function parse(s){const l=legal();const c=cl(s);for(const m of l)if(cl(san(m))===c)return m;
+  const r=/^([NBRQK]?)([a-h]?)([1-8]?)x?([a-h][1-8])([NBRQ]?)$/.exec(c);if(!r)return;
+  const o=l.filter(m=>{const n=nm(m&127);return L[B[m&127]&7]===(r[1]||'P')&&nm(m>>7&127)===r[4]&&(!r[2]||n[0]===r[2])&&(!r[3]||n[1]===r[3])&&(' PNBRQ'[(m>>14&7)]||' ').trim()===r[5]});return o.length===1?o[0]:undefined}
+function reps(){let n=1;for(let i=st.length-2;i>=0&&i>=st.length-half;i-=2)if(st[i][5]===H1&&st[i][6]===H2)n++;return n}
+function insuf(){let n=0,b=[];for(let s=0;s<120;s++){if(s&0x88)continue;const k=B[s]&7;if(!k||k===6)continue;if(k===1||k>3)return false;n++;b.push([k,(s>>4)+(s&7)&1])}return n<2||b.every(x=>x[0]===3&&x[1]===b[0][1])}
+// null | mate | stale | rep | fifty | mat
+function over(){if(!legal().length)return chk()?'mate':'stale';if(insuf())return'mat';if(reps()>2)return'rep';if(half>99)return'fifty';return null}
+function fen(){let o='';for(let r=0;r<8;r++){let e=0;for(let f=0;f<8;f++){const p=B[r*16+f];if(p){if(e)o+=e;e=0;o+=L[p]}else e++}if(e)o+=e;if(r<7)o+='/'}
+  return o+(side?' b ':' w ')+((cas&1?'K':'')+(cas&2?'Q':'')+(cas&4?'k':'')+(cas&8?'q':'')||'-')+' '+(ep>=0?nm(ep):'-')+' '+half+' '+full}
+function setup(ms){load(START);for(const u of ms){const m=find(u);if(!m)return false;make(m)}return true}
+
+// ---------- evaluación ----------
+const T=[0,
+'0 0 0 0 0 0 0 0 50 50 50 50 50 50 50 50 10 10 20 30 30 20 10 10 5 5 10 25 25 10 5 5 0 0 0 20 20 0 0 0 5 -5 -10 0 0 -10 -5 5 5 10 10 -20 -20 10 10 5 0 0 0 0 0 0 0 0',
+'-50 -40 -30 -30 -30 -30 -40 -50 -40 -20 0 0 0 0 -20 -40 -30 0 10 15 15 10 0 -30 -30 5 15 20 20 15 5 -30 -30 0 15 20 20 15 0 -30 -30 5 10 15 15 10 5 -30 -40 -20 0 5 5 0 -20 -40 -50 -40 -30 -30 -30 -30 -40 -50',
+'-20 -10 -10 -10 -10 -10 -10 -20 -10 0 0 0 0 0 0 -10 -10 0 5 10 10 5 0 -10 -10 5 5 10 10 5 5 -10 -10 0 10 10 10 10 0 -10 -10 10 10 10 10 10 10 -10 -10 5 0 0 0 0 5 -10 -20 -10 -10 -10 -10 -10 -10 -20',
+'0 0 0 0 0 0 0 0 5 10 10 10 10 10 10 5 -5 0 0 0 0 0 0 -5 -5 0 0 0 0 0 0 -5 -5 0 0 0 0 0 0 -5 -5 0 0 0 0 0 0 -5 -5 0 0 0 0 0 0 -5 0 0 0 5 5 0 0 0',
+'-20 -10 -10 -5 -5 -10 -10 -20 -10 0 0 0 0 0 0 -10 -10 0 5 5 5 5 0 -10 -5 0 5 5 5 5 0 -5 0 0 5 5 5 5 0 -5 -10 5 5 5 5 5 0 -10 -10 0 5 0 0 0 0 -10 -20 -10 -10 -5 -5 -10 -10 -20',
+'-30 -40 -40 -50 -50 -40 -40 -30 -30 -40 -40 -50 -50 -40 -40 -30 -30 -40 -40 -50 -50 -40 -40 -30 -30 -40 -40 -50 -50 -40 -40 -30 -20 -30 -30 -40 -40 -30 -30 -20 -10 -20 -20 -20 -20 -20 -20 -10 20 20 0 0 0 0 20 20 20 30 10 0 0 10 30 20',
+'-50 -40 -30 -20 -20 -30 -40 -50 -30 -20 -10 0 0 -10 -20 -30 -30 -10 20 30 30 20 -10 -30 -30 -10 30 40 40 30 -10 -30 -30 -10 30 40 40 30 -10 -30 -30 -10 20 30 30 20 -10 -30 -30 -30 0 0 0 0 -30 -30 -50 -30 -30 -30 -30 -30 -30 -50'
+].map(x=>x?x.split(' ').map(Number):0);
+const V=[0,100,320,330,500,950,0],MG=new Int16Array(2048),EG=new Int16Array(2048),PH=[0,0,1,1,2,4,0],PASS=[0,120,75,45,25,12,8,0];
+for(let k=1;k<7;k++)for(let s=0;s<120;s++){if(s&0x88)continue;const i=(s>>4)*8+(s&7),j=(7-(s>>4))*8+(s&7);
+  MG[k*128+s]=V[k]+T[k][i];MG[(k+8)*128+s]=V[k]+T[k][j];const e=k===6?T[7]:T[k],b=k===1?15:0;
+  EG[k*128+s]=V[k]+b+(k===1?(6-(s>>4))*7:e[i]);EG[(k+8)*128+s]=V[k]+b+(k===1?((s>>4)-1)*7:e[j])}
+const wf=new Int8Array(10),bf=new Int8Array(10),wm=new Int8Array(10),bm=new Int8Array(10);
+function evalu(){
+  let m=0,e=0,ph=0,wb=0,bb=0;wf.fill(0);bf.fill(0);wm.fill(0);bm.fill(7);
+  for(let s=0;s<120;s++){if(s&0x88){s+=7;continue}const p=B[s];if(p===1){const f=(s&7)+1;wf[f]++;if((s>>4)>wm[f])wm[f]=s>>4}else if(p===9){const f=(s&7)+1;bf[f]++;if((s>>4)<bm[f])bm[f]=s>>4}}
+  for(let s=0;s<120;s++){if(s&0x88){s+=7;continue}const p=B[s];if(!p)continue;const k=p&7,w=p<8,g=w?1:-1,i=p*128+s,f=(s&7)+1,r=s>>4;let x=MG[i],y=EG[i];ph+=PH[k];
+    if(k===1){const o=w?wf:bf;if(o[f]>1){x-=8;y-=14}if(!o[f-1]&&!o[f+1]){x-=12;y-=12}
+      const ps=w?(!bf[f]||bm[f]>r)&&(!bf[f-1]||bm[f-1]>=r)&&(!bf[f+1]||bm[f+1]>=r):(!wf[f]||wm[f]<r)&&(!wf[f-1]||wm[f-1]<=r)&&(!wf[f+1]||wm[f+1]<=r);
+      if(ps){const a=PASS[w?r:7-r];x+=a>>1;y+=a}
+    }else if(k===3||k===4){let c=0;const D=k===3?DI:OR;for(let j=0;j<4;j++){let t=s+D[j];while(!(t&0x88)){c++;if(B[t])break;t+=D[j]}}
+      x+=(c-5)*(k===3?4:2);y+=(c-5)*4;if(k===3){if(w)wb++;else bb++}else if(!(w?wf:bf)[f])x+=(w?bf:wf)[f]?10:22
+    }else if(k===2){let c=0;for(let j=0;j<8;j++){const t=s+NM[j];if(!(t&0x88)&&!(B[t]&&(B[t]&8)===(p&8)))c++}x+=(c-4)*4;y+=(c-4)*4
+    }else if(k===6){const o=w?wf:bf,d=w?-16:16;let sh=0;for(let q=-1;q<2;q++){const t=s+d+q;if(!(t&0x88)&&B[t]===(w?1:9))sh+=12;const a=f+q;if(a>0&&a<9&&!o[a])sh-=14}x+=sh}
+    m+=g*x;e+=g*y}
+  if(wb>1){m+=30;e+=45}if(bb>1){m-=30;e-=45}
+  if(ph>24)ph=24;const v=(m*ph+e*(24-ph))/24|0;return(side?-v:v)+10}
+
+// ---------- búsqueda ----------
+const TS=1<<19;let TK,TV,TM,TD,kill,hist,nodes,stop,tl,rootBest;
+function init(){if(TK)return;TK=new Int32Array(TS);TV=new Int16Array(TS);TM=new Int32Array(TS);TD=new Int8Array(TS*2);kill=new Int32Array(256);hist=new Int32Array(16*128)}
+function ord(l,tm,ply){const s=l.map(m=>{if(m===tm)return 1e9;const c=B[m>>7&127]||(m>>17===1?1:0);if(c)return 1e8+(c&7)*100-(B[m&127]&7);if(m>>14&7)return 9e7;if(m===kill[ply*2])return 8e7;if(m===kill[ply*2+1])return 7e7;return hist[B[m&127]*128+(m>>7&127)]});return s}
+function pick(l,s,i){let b=i;for(let j=i+1;j<l.length;j++)if(s[j]>s[b])b=j;if(b!==i){const a=l[i];l[i]=l[b];l[b]=a;const c=s[i];s[i]=s[b];s[b]=c}return l[i]}
+function qs(a,b,ply){
+  if(!(++nodes&1023)&&Date.now()>tl)throw 0;
+  const c=ply<20&&chk();let best=-30000+ply;
+  if(!c){best=evalu();if(best>=b)return best;if(best>a)a=best}
+  const l=gen(!c),s=ord(l,0,0);
+  for(let i=0;i<l.length;i++){const m=pick(l,s,i);if(!c&&!(m>>14&7)&&best+V[B[m>>7&127]&7]+200<a)continue;
+    if(!make(m))continue;const v=-qs(-b,-a,ply+1);undo();if(v>best){best=v;if(v>a){a=v;if(v>=b)break}}}
+  return best}
+function ab(d,a,b,ply,nn){
+  if(ply&&(half>99||reps()>1))return 0;
+  const c=chk();if(c)d++;if(d<=0||ply>60)return qs(a,b,ply);
+  if(!(++nodes&1023)&&Date.now()>tl)throw 0;
+  const i0=(H1&TS-1)>>>0,pv=b-a>1;let tm=0;
+  if(TK[i0]===H2){tm=TM[i0];if(ply&&!pv&&TD[i0*2]>=d){const v=TV[i0],f=TD[i0*2+1];if(Math.abs(v)<29000&&(f===0||f===1&&v>=b||f===2&&v<=a))return v}}
+  if(!pv&&!c&&ply){const e=evalu();if(d<4&&e-90*d>=b&&e<9000)return e;
+    if(nn&&d>2&&e>=b){let z=0;for(let s=0;s<120&&!z;s++)if(!(s&0x88)&&B[s]&&(B[s]&8)===side&&(B[s]&7)>1&&(B[s]&7)<6)z=1;
+      if(z){nul();let v;try{v=-ab(d-3-(d>6),-b,-b+1,ply+1,false)}finally{unnul()}if(v>=b)return v>29000?b:v}}}
+  const l=gen(),s=ord(l,tm,ply);let best=-30000+ply,bm_=0,n=0,a0=a;
+  for(let i=0;i<l.length;i++){const m=pick(l,s,i),q=!B[m>>7&127]&&!(m>>14&7)&&m>>17!==1;
+    if(q&&!pv&&!c&&d<4&&n>4+d*d*2)continue;
+    if(!make(m))continue;n++;let v;
+    try{if(n===1)v=-ab(d-1,-b,-a,ply+1,true);else{
+      let r=0;if(q&&d>2&&n>3&&!c){r=1+(n>8)+(d>6&&n>14);if(pv)r--;}
+      v=-ab(d-1-r,-a-1,-a,ply+1,true);if(v>a&&(r||pv))v=-ab(d-1,-b,-a,ply+1,true)}}finally{undo()}
+    if(v>best){best=v;bm_=m;if(!ply)rootBest=m;if(v>a){a=v;if(v>=b){if(q){if(kill[ply*2]!==m){kill[ply*2+1]=kill[ply*2];kill[ply*2]=m}const h=B[m&127]*128+(m>>7&127);hist[h]+=d*d;if(hist[h]>6e7)for(let j=0;j<2048;j++)hist[j]>>=2}break}}}}
+  if(!n)return c?-30000+ply:0;
+  TK[i0]=H2;TV[i0]=best;TM[i0]=bm_;TD[i0*2]=Math.min(d,100);TD[i0*2+1]=best>=b?1:best<=a0?2:0;return best}
+// análisis: devuelve cp desde el bando que juega
+function think(ms,maxd){init();kill.fill(0);hist.fill(0);nodes=0;const t0=Date.now();tl=t0+ms;const l=legal();if(!l.length)return{cp:chk()?-10000:0,best:'',d:0};
+  let best=l[0],cp=0,dd=0;const n0=st.length;
+  for(let d=1;d<=(maxd||40);d++){rootBest=0;try{const v=ab(d,-30001,30001,0,false);best=rootBest||best;cp=v;dd=d}catch(e){if(e!==0)throw e;while(st.length>n0)undo();if(rootBest&&d>1)best=rootBest;break}
+    if(Math.abs(cp)>29000||Date.now()-t0>ms*.55||l.length===1&&d>5)break}
+  if(Math.abs(cp)>29000)cp=Math.sign(cp)*10000;return{cp,best:uci(best),d:dd,nodes}}
+// jugada "humana": ve menos y duda más cuanto menor es el nivel. soft = no abusar de la ventaja
+function human(r,soft){init();kill.fill(0);hist.fill(0);nodes=0;const l=legal(),n0=st.length;if(l.length===1)return{best:uci(l[0])};
+  const D=Math.max(1,Math.min(5,Math.floor(1+(r-100)/450+Math.random()))),sig=r<2000?Math.round(300*Math.exp(-r/800)-22):0, // profundidad y ruido crecen de forma continua
+    
+    miss=Math.max(0,.38*Math.exp(-r/600)-.01),mar=sig*3+60,last=st.length?st[st.length-1]:0;
+  tl=Date.now()+4000;const R=[];let top=-30001;
+  const pre=l.map(m=>{make(m);let v;try{v=-qs(-30001,30001,1)}catch(e){v=0;while(st.length>n0+1)undo()}undo();return[v,m]}).sort((a,b)=>b[0]-a[0]);
+  for(const[pv,m]of pre){let v=pv;const cap=B[m>>7&127],rec=last&&last[1]&&(last[0]>>7&127)===(m>>7&127);
+    if(!rec&&R.length&&Math.random()<miss)continue;
+    if(D>1){make(m);const chkq=chk();try{const lo=Math.max(-30001,top-mar);v=-ab(D-1,-30001,-lo,1,true)}catch(e){if(e!==0)throw e;while(st.length>n0+1)undo()}undo();if(chkq)v+=0}
+    if(v>top)top=v;R.push([v,m,rec?25:cap?8:0])}
+  const g=()=>(Math.random()+Math.random()+Math.random()-1.5)*1.6;let b=-1e9,bm2=R[0][1];
+  for(const[v,m,x]of R){let w=v;if(soft&&w>130&&full<45)w=130+Math.min(40,(w-130)*.05);w+=x*(sig>30?1:0)+g()*sig;if(w>b){b=w;bm2=m}}
+  return{best:uci(bm2)}}
+function perft(d){if(!d)return 1;let n=0;for(const m of gen())if(make(m)){n+=perft(d-1);undo()}return n}
+// por qué no se puede enrocar: null si se puede | moved | block | check | pass
+function castleWhy(short){const k=side?4:116,b=(short?1:2)<<(side?2:0),o=side^8;if(!(cas&b))return'moved';for(const s of short?[k+1,k+2]:[k-1,k-2,k-3])if(B[s])return'block';if(att(k,o))return'check';for(const s of short?[k+1,k+2]:[k-1,k-2])if(att(s,o))return'pass';return null}
+return{castleWhy,load,setup,make,undo,legal,uci,find,san,parse,over,chk,fen,think,human,perft,sq,nm,reps,evalu,START,at:s=>B[s],king:()=>K[side>>3],get side(){return side},get ply(){return st.length},get full(){return full}}
+}
+// ===== BIBLIOTECA: 37 PARTIDAS =====
+// Para añadir una partida: copia un bloque, cambia los datos y pega las jugadas en notación inglesa.
+// w: blancas, b: negras, y: año, e: lugar, r: resultado, n: nota [es, en, zh, ru, ca], m: jugadas
+const LIB=[
+{w:"Adolf Anderssen",b:"Lionel Kieseritzky",y:1851,e:"London",r:"1-0",n:["La Inmortal: entrega las dos torres y la dama para dar mate con piezas menores.","The Immortal Game: both rooks and the queen given up for mate with minor pieces.","“不朽之局”：弃双车和后，用轻子将杀。","Бессмертная партия: отданы обе ладьи и ферзь, мат лёгкими фигурами.","La Immortal: lliura les dues torres i la dama per fer mat amb peces menors."],
+m:"e4 e5 f4 exf4 Bc4 Qh4+ Kf1 b5 Bxb5 Nf6 Nf3 Qh6 d3 Nh5 Nh4 Qg5 Nf5 c6 g4 Nf6 Rg1 cxb5 h4 Qg6 h5 Qg5 Qf3 Ng8 Bxf4 Qf6 Nc3 Bc5 Nd5 Qxb2 Bd6 Bxg1 e5 Qxa1+ Ke2 Na6 Nxg7+ Kd8 Qf6+ Nxf6 Be7#"},
+{w:"Adolf Anderssen",b:"Jean Dufresne",y:1852,e:"Berlin",r:"1-0",n:["La Siempreviva: sacrificio de dama y mate con los dos alfiles.","The Evergreen Game: a queen sacrifice and mate with two bishops.","“常青之局”：弃后，以双象将杀。","Вечнозелёная партия: жертва ферзя и мат двумя слонами.","La Sempreviva: sacrifici de dama i mat amb els dos alfils."],
+m:"e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O d3 Qb3 Qf6 e5 Qg6 Re1 Nge7 Ba3 b5 Qxb5 Rb8 Qa4 Bb6 Nbd2 Bb7 Ne4 Qf5 Bxd3 Qh5 Nf6+ gxf6 exf6 Rg8 Rad1 Qxf3 Rxe7+ Nxe7 Qxd7+ Kxd7 Bf5+ Ke8 Bd7+ Kf8 Bxe7#"},
+{w:"Louis Paulsen",b:"Paul Morphy",y:1857,e:"New York",r:"0-1",n:["Morphy cambia su dama por un ataque imparable contra el rey.","Morphy trades his queen for an unstoppable king attack.","莫菲弃后，换来不可阻挡的王翼攻势。","Морфи отдаёт ферзя за неотразимую атаку на короля.","Morphy canvia la dama per un atac imparable contra el rei."],
+m:"e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O O-O Nxe5 Re8 Nxc6 dxc6 Bc4 b5 Be2 Nxe4 Nxe4 Rxe4 Bf3 Re6 c3 Qd3 b4 Bb6 a4 bxa4 Qxa4 Bd7 Ra2 Rae8 Qa6 Qxf3 gxf3 Rg6+ Kh1 Bh3 Rd1 Bg2+ Kg1 Bxf3+ Kf1 Bg2+ Kg1 Bh3+ Kh1 Bxf2 Qf1 Bxf1 Rxf1 Re2 Ra1 Rh6 d4 Be3"},
+{w:"Paul Morphy",b:"Duke Karl / Count Isouard",y:1858,e:"Paris",r:"1-0",n:["La partida de la Ópera: la mejor lección de desarrollo rápido.","The Opera Game: the classic lesson in fast development.","“歌剧院之局”：快速出子的经典一课。","Оперная партия: классический урок быстрого развития.","La partida de l'Òpera: la millor lliçó de desenvolupament ràpid."],
+m:"e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#"},
+{w:"Johannes Zukertort",b:"Joseph Blackburne",y:1883,e:"London",r:"1-0",n:["28.Db4 ofrece la dama y remata una combinación profunda.","28.Qb4 offers the queen and crowns a deep combination.","28.Qb4 弃后，完成深远的组合。","28.Фb4 — жертва ферзя венчает глубокую комбинацию.","28.Db4 ofereix la dama i corona una combinació profunda."],
+m:"c4 e6 e3 Nf6 Nf3 b6 Be2 Bb7 O-O d5 d4 Bd6 Nc3 O-O b3 Nbd7 Bb2 Qe7 Nb5 Ne4 Nxd6 cxd6 Nd2 Ndf6 f3 Nxd2 Qxd2 dxc4 Bxc4 d5 Bd3 Rfc8 Rae1 Rc7 e4 Rac8 e5 Ne8 f4 g6 Re3 f5 exf6 Nxf6 f5 Ne4 Bxe4 dxe4 fxg6 Rc2 gxh7+ Kh8 d5+ e5 Qb4 R8c5 Rf8+ Kxh7 Qxe4+ Kg7 Bxe5+ Kxf8 Bg7+ Kg8 Qxe7"},
+{w:"Emanuel Lasker",b:"Johann Bauer",y:1889,e:"Amsterdam",r:"1-0",n:["El modelo del doble sacrificio de alfil contra el enroque.","The model double bishop sacrifice against the castled king.","双象弃子攻王的典范。","Образец жертвы двух слонов против рокировки.","El model del doble sacrifici d'alfil contra l'enroc."],
+m:"f4 d5 e3 Nf6 b3 e6 Bb2 Be7 Bd3 b6 Nf3 Bb7 Nc3 Nbd7 O-O O-O Ne2 c5 Ng3 Qc7 Ne5 Nxe5 Bxe5 Qc6 Qe2 a6 Nh5 Nxh5 Bxh7+ Kxh7 Qxh5+ Kg8 Bxg7 Kxg7 Qg4+ Kh7 Rf3 e5 Rh3+ Qh6 Rxh6+ Kxh6 Qd7 Bf6 Qxb7 Kg7 Rf1 Rab8 Qd7 Rfd8 Qg4+ Kf8 fxe5 Bg7 e6 Rb7 Qg6 f6 Rxf6+ Bxf6 Qxf6+ Ke8 Qh8+ Ke7 Qg7+ Kxe6 Qxb7 Rd6 Qxa6 d4 exd4 cxd4 h4 d3 Qxd3"},
+{w:"Wilhelm Steinitz",b:"Curt von Bardeleben",y:1895,e:"Hastings",r:"1-0",n:["Una torre blanca persigue al rey y nadie la puede capturar.","A white rook hounds the king and can never be taken.","白车步步追王，却始终无法被吃。","Белая ладья преследует короля, и взять её нельзя.","Una torre blanca persegueix el rei i ningú no la pot capturar."],
+m:"e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 d5 exd5 Nxd5 O-O Be6 Bg5 Be7 Bxd5 Bxd5 Nxd5 Qxd5 Bxe7 Nxe7 Re1 f6 Qe2 Qd7 Rac1 c6 d5 cxd5 Nd4 Kf7 Ne6 Rhc8 Qg4 g6 Ng5+ Ke8 Rxe7+ Kf8 Rf7+ Kg8 Rg7+ Kh8 Rxh7+"},
+{w:"Harry Pillsbury",b:"Emanuel Lasker",y:1896,e:"St. Petersburg",r:"0-1",n:["Lasker sacrifica torres en a3 y saca al rey a campo abierto.","Lasker sacrifices rooks on a3 and drags the king into the open.","拉斯克在 a3 弃车，把王拖出掩护。","Ласкер жертвует ладьи на a3 и вытаскивает короля в центр.","Lasker sacrifica torres a a3 i treu el rei a camp obert."],
+m:"d4 d5 c4 e6 Nc3 Nf6 Nf3 c5 Bg5 cxd4 Qxd4 Nc6 Qh4 Be7 O-O-O Qa5 e3 Bd7 Kb1 h6 cxd5 exd5 Nd4 O-O Bxf6 Bxf6 Qh5 Nxd4 exd4 Be6 f4 Rac8 f5 Rxc3 fxe6 Ra3 exf7+ Rxf7 bxa3 Qb6+ Bb5 Qxb5+ Ka1 Rc7 Rd2 Rc4 Rhd1 Rc3 Qf5 Qc4 Kb2 Rxa3 Qe6+ Kh7 Kxa3 Qc3+ Ka4 b5+ Kxb5 Qc4+ Ka5 Bd8+ Qb6 Bxb6#"},
+{w:"Georg Rotlewi",b:"Akiba Rubinstein",y:1907,e:"Łódź",r:"0-1",n:["La Inmortal de Rubinstein: casi todas sus piezas quedan en el aire.","Rubinstein's Immortal: nearly all his pieces hang at once.","鲁宾斯坦的不朽之局：几乎所有棋子同时悬着。","Бессмертная Рубинштейна: почти все его фигуры под боем.","La Immortal de Rubinstein: gairebé totes les seves peces queden a l'aire."],
+m:"d4 d5 Nf3 e6 e3 c5 c4 Nc6 Nc3 Nf6 dxc5 Bxc5 a3 a6 b4 Bd6 Bb2 O-O Qd2 Qe7 Bd3 dxc4 Bxc4 b5 Bd3 Rd8 Qe2 Bb7 O-O Ne5 Nxe5 Bxe5 f4 Bc7 e4 Rac8 e5 Bb6+ Kh1 Ng4 Be4 Qh4 g3 Rxc3 gxh4 Rd2 Qxd2 Bxe4+ Qg2 Rh3"},
+{w:"Stepan Levitsky",b:"Frank Marshall",y:1912,e:"Breslau",r:"0-1",n:["23...Dg3!! pone la dama donde tres piezas distintas pueden comerla.","23...Qg3!! puts the queen where it can be taken three ways.","23...Qg3!! 把后放到三种吃法的格子上。","23...Фg3!! — ферзя можно взять тремя способами.","23...Dg3!! posa la dama on la poden capturar de tres maneres."],
+m:"d4 e6 e4 d5 Nc3 c5 Nf3 Nc6 exd5 exd5 Be2 Nf6 O-O Be7 Bg5 O-O dxc5 Be6 Nd4 Bxc5 Nxe6 fxe6 Bg4 Qd6 Bh3 Rae8 Qd2 Bb4 Bxf6 Rxf6 Rad1 Qc5 Qe2 Bxc3 bxc3 Qxc3 Rxd5 Nd4 Qh5 Ref8 Re5 Rh6 Qg5 Rxh3 Rc5 Qg3"},
+{w:"Edward Lasker",b:"George Thomas",y:1912,e:"London",r:"1-0",n:["El rey negro cruza todo el tablero hasta recibir mate en g1.","The black king walks the whole board to be mated on g1.","黑王横穿整个棋盘，在 g1 被将杀。","Чёрный король проходит всю доску и получает мат на g1.","El rei negre travessa tot el tauler fins a rebre mat a g1."],
+m:"d4 e6 Nf3 f5 Nc3 Nf6 Bg5 Be7 Bxf6 Bxf6 e4 fxe4 Nxe4 b6 Ne5 O-O Bd3 Bb7 Qh5 Qe7 Qxh7+ Kxh7 Nxf6+ Kh6 Neg4+ Kg5 h4+ Kf4 g3+ Kf3 Be2+ Kg2 Rh2+ Kg1 Kd2#"},
+{w:"Aron Nimzowitsch",b:"Siegbert Tarrasch",y:1914,e:"St. Petersburg",r:"0-1",n:["Otro doble sacrificio de alfil, esta vez con caza del rey.","Another double bishop sacrifice, this time with a king hunt.","又一次双象弃子，随后千里追王。","Ещё одна жертва двух слонов, теперь с охотой на короля.","Un altre doble sacrifici d'alfil, ara amb cacera del rei."],
+m:"d4 d5 Nf3 c5 c4 e6 e3 Nf6 Bd3 Nc6 O-O Bd6 b3 O-O Bb2 b6 Nbd2 Bb7 Rc1 Qe7 cxd5 exd5 Nh4 g6 Nhf3 Rad8 dxc5 bxc5 Bb5 Ne4 Bxc6 Bxc6 Qc2 Nxd2 Nxd2 d4 exd4 Bxh2+ Kxh2 Qh4+ Kg1 Bxg2 f3 Rfe8 Ne4 Qh1+ Kf2 Bxf1 d5 f5 Qc3 Qg2+ Ke3 Rxe4+ fxe4 f4+ Kxf4 Rf8+ Ke5 Qh2+ Ke6 Re8+ Kd7 Bb5#"},
+{w:"José Raúl Capablanca",b:"Frank Marshall",y:1918,e:"New York",r:"1-0",n:["Capablanca resuelve ante el tablero el temible Ataque Marshall.","Capablanca refutes the feared Marshall Attack over the board.","卡帕布兰卡临场破解马歇尔进攻。","Капабланка за доской отражает грозную атаку Маршалла.","Capablanca resol davant del tauler el temible Atac Marshall."],
+m:"e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 Nf6 Re1 Bd6 h3 Ng4 Qf3 Qh4 d4 Nxf2 Re2 Bg4 hxg4 Bh2+ Kf1 Bg3 Rxf2 Qh1+ Ke2 Bxf2 Bd2 Bh4 Qh3 Rae8+ Kd3 Qf1+ Kc2 Bf2 Qf3 Qg1 Bd5 c5 dxc5 Bxc5 b4 Bd6 a4 a5 axb5 axb4 Ra6 bxc3 Nxc3 Bb4 b6 Bxc3 Bxc3 h6 b7 Re3 Bxf7+"},
+{w:"Edwin Adams",b:"Carlos Torre",y:1920,e:"New Orleans",r:"1-0",n:["La dama se ofrece una y otra vez: mate de última fila.","The queen is offered again and again on a back-rank theme.","后反复送吃：底线弱点的经典主题。","Ферзь предлагается снова и снова: слабость последней горизонтали.","La dama s'ofereix una vegada i una altra: mat de l'última fila."],
+m:"e4 e5 Nf3 d6 d4 exd4 Qxd4 Nc6 Bb5 Bd7 Bxc6 Bxc6 Nc3 Nf6 O-O Be7 Nd5 Bxd5 exd5 O-O Bg5 c6 c4 cxd5 cxd5 Re8 Rfe1 a5 Re2 Rc8 Rae1 Qd7 Bxf6 Bxf6 Qg4 Qb5 Qc4 Qd7 Qc7 Qb5 a4 Qxa4 Re4 Qb5 Qxb7"},
+{w:"Efim Bogoljubov",b:"Alexander Alekhine",y:1922,e:"Hastings",r:"0-1",n:["Alekhine corona varias damas y gana un final de peones limpio.","Alekhine queens several pawns and wins a clean pawn ending.","阿廖欣多次升变，最终赢得兵残局。","Алехин проводит несколько ферзей и выигрывает пешечный эндшпиль.","Alekhine corona diverses dames i guanya un final de peons net."],
+m:"d4 f5 c4 Nf6 g3 e6 Bg2 Bb4+ Bd2 Bxd2+ Nxd2 Nc6 Ngf3 O-O O-O d6 Qb3 Kh8 Qc3 e5 e3 a5 b3 Qe8 a3 Qh5 h4 Ng4 Ng5 Bd7 f3 Nf6 f4 e4 Rfd1 h6 Nh3 d5 Nf1 Ne7 a4 Nc6 Rd2 Nb4 Bh1 Qe8 Rg2 dxc4 bxc4 Bxa4 Nf2 Bd7 Nd2 b5 Nd1 Nd3 Rxa5 b4 Rxa8 bxc3 Rxe8 c2 Rxf8+ Kh7 Nf2 c1=Q+ Nf1 Ne1 Rh2 Qxc4 Rb8 Bb5 Rxb5 Qxb5 g4 Nf3+ Bxf3 exf3 gxf5 Qe2 d5 Kg8 h5 Kh7 e4 Nxe4 Nxe4 Qxe4 d6 cxd6 f6 gxf6 Rd2 Qe2 Rxe2 fxe2 Kf2 exf1=Q+ Kxf1 Kg7 Kf2 Kf7 Ke3 Ke6 Ke4 d5+"},
+{w:"Friedrich Sämisch",b:"Aron Nimzowitsch",y:1923,e:"Copenhagen",r:"0-1",n:["La Inmortal del zugzwang: con el tablero lleno, no hay jugada buena.","The Immortal Zugzwang: a full board and no good move left.","“不朽的楚茨文克”：满盘棋子却无好棋可走。","Бессмертный цугцванг: доска полна фигур, а хороших ходов нет.","La Immortal del zugzwang: amb el tauler ple, no hi ha cap jugada bona."],
+m:"d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 Nc3 O-O O-O d5 Ne5 c6 cxd5 cxd5 Bf4 a6 Rc1 b5 Qb3 Nc6 Nxc6 Bxc6 h3 Qd7 Kh2 Nh5 Bd2 f5 Qd1 b4 Nb1 Bb5 Rg1 Bd6 e4 fxe4 Qxh5 Rxf2 Qg5 Raf8 Kh1 R8f5 Qe3 Bd3 Rce1 h6"},
+{w:"Richard Réti",b:"Alexander Alekhine",y:1925,e:"Baden-Baden",r:"0-1",n:["Una torre en e3 inicia una combinación larguísima.","A rook lands on e3 and starts a very long combination.","黑车落在 e3，开启超长组合。","Ладья на e3 начинает очень длинную комбинацию.","Una torre a e3 inicia una combinació llarguíssima."],
+m:"g3 e5 Nf3 e4 Nd4 d5 d3 exd3 Qxd3 Nf6 Bg2 Bb4+ Bd2 Bxd2+ Nxd2 O-O c4 Na6 cxd5 Nb4 Qc4 Nbxd5 N2b3 c6 O-O Re8 Rfd1 Bg4 Rd2 Qc8 Nc5 Bh3 Bf3 Bg4 Bg2 Bh3 Bf3 Bg4 Bh1 h5 b4 a6 Rc1 h4 a4 hxg3 hxg3 Qc7 b5 axb5 axb5 Re3 Nf3 cxb5 Qxb5 Nc3 Qxb7 Qxb7 Nxb7 Nxe2+ Kh2 Ne4 Rc4 Nxf2 Bg2 Be6 Rcc2 Ng4+ Kh3 Ne5+ Kh2 Rxf3 Rxe2 Ng4+ Kh3 Ne3+ Kh2 Nxc2 Bxf3 Nd4"},
+{w:"Glücksberg",b:"Miguel Najdorf",y:1929,e:"Warsaw",r:"0-1",n:["La Inmortal polaca: entrega las cuatro piezas menores y da mate de peón.","The Polish Immortal: all four minor pieces given, then mate by a pawn.","“波兰不朽之局”：弃掉四个轻子，用兵将杀。","Польская бессмертная: отданы четыре лёгкие фигуры, мат пешкой.","La Immortal polonesa: lliura les quatre peces menors i fa mat de peó."],
+m:"d4 f5 c4 Nf6 Nc3 e6 Nf3 d5 e3 c6 Bd3 Bd6 O-O O-O Ne2 Nbd7 Ng5 Bxh2+ Kh1 Ng4 f4 Qe8 g3 Qh5 Kg2 Bg1 Nxg1 Qh2+ Kf3 e5 dxe5 Ndxe5+ fxe5 Nxe5+ Kf4 Ng6+ Kf3 f4 exf4 Bg4+ Kxg4 Ne5+ fxe5 h5#"},
+{w:"Mikhail Botvinnik",b:"José Raúl Capablanca",y:1938,e:"AVRO",r:"1-0",n:["30.Aa3!! desvía la dama y abre paso al peón de e.","30.Ba3!! deflects the queen and frees the e-pawn.","30.Ba3!! 引离黑后，e 兵长驱直入。","30.Сa3!! отвлекает ферзя и открывает путь пешке e.","30.Aa3!! desvia la dama i obre pas al peó de e."],
+m:"d4 Nf6 c4 e6 Nc3 Bb4 e3 d5 a3 Bxc3+ bxc3 c5 cxd5 exd5 Bd3 O-O Ne2 b6 O-O Ba6 Bxa6 Nxa6 Bb2 Qd7 a4 Rfe8 Qd3 c4 Qc2 Nb8 Rae1 Nc6 Ng3 Na5 f3 Nb3 e4 Qxa4 e5 Nd7 Qf2 g6 f4 f5 exf6 Nxf6 f5 Rxe1 Rxe1 Re8 Re6 Rxe6 fxe6 Kg7 Qf4 Qe8 Qe5 Qe7 Ba3 Qxa3 Nh5+ gxh5 Qg5+ Kf8 Qxf6+ Kg8 e7 Qc1+ Kf2 Qc2+ Kg3 Qd3+ Kh4 Qe4+ Kxh5 Qe2+ Kh4 Qe4+ g4 Qe1+ Kh5"},
+{w:"Donald Byrne",b:"Bobby Fischer",y:1956,e:"New York",r:"0-1",n:["La partida del siglo: Fischer, con 13 años, sacrifica la dama.","The Game of the Century: Fischer, aged 13, sacrifices his queen.","“世纪之局”：13 岁的菲舍尔弃后取胜。","Партия века: 13-летний Фишер жертвует ферзя.","La partida del segle: Fischer, amb 13 anys, sacrifica la dama."],
+m:"Nf3 Nf6 c4 g6 Nc3 Bg7 d4 O-O Bf4 d5 Qb3 dxc4 Qxc4 c6 e4 Nbd7 Rd1 Nb6 Qc5 Bg4 Bg5 Na4 Qa3 Nxc3 bxc3 Nxe4 Bxe7 Qb6 Bc4 Nxc3 Bc5 Rfe8+ Kf1 Be6 Bxb6 Bxc4+ Kg1 Ne2+ Kf1 Nxd4+ Kg1 Ne2+ Kf1 Nc3+ Kg1 axb6 Qb4 Ra4 Qxb6 Nxd1 h3 Rxa2 Kh2 Nxf2 Re1 Rxe1 Qd8+ Bf8 Nxe1 Bd5 Nf3 Ne4 Qb8 b5 h4 h5 Ne5 Kg7 Kg1 Bc5+ Kf1 Ng3+ Ke1 Bb4+ Kd1 Bb3+ Kc1 Ne2+ Kb1 Nc3+ Kc1 Rc2#"},
+{w:"Lev Polugaevsky",b:"Rashid Nezhmetdinov",y:1958,e:"Sochi",r:"0-1",n:["24...Txf4!! deja la dama y arrastra al rey blanco por el centro.","24...Rxf4!! leaves the queen and drags the king through the centre.","24...Rxf4!! 弃后，把白王逼到中心。","24...Лxf4!! — ферзь отдан, белый король идёт через центр.","24...Txf4!! deixa la dama i arrossega el rei blanc pel centre."],
+m:"d4 Nf6 c4 d6 Nc3 e5 e4 exd4 Qxd4 Nc6 Qd2 g6 b3 Bg7 Bb2 O-O Bd3 Ng4 Nge2 Qh4 Ng3 Nge5 O-O f5 f3 Bh6 Qd1 f4 Nge2 g5 Nd5 g4 g3 fxg3 hxg3 Qh3 f4 Be6 Bc2 Rf7 Kf2 Qh2+ Ke3 Bxd5 cxd5 Nb4 Rh1 Rxf4 Rxh2 Rf3+ Kd4 Bg7 a4 c5+ dxc6 bxc6 Bd3 Nexd3+ Kc4 d5+ exd5 cxd5+ Kb5 Rb8+ Ka5 Nc6+"},
+{w:"Boris Spassky",b:"David Bronstein",y:1960,e:"Leningrad",r:"1-0",n:["Gambito de rey: deja que le capturen la torre con jaque y ataca.","King's Gambit: he lets a rook fall with check and keeps attacking.","王翼弃兵：任由对方带将吃车，继续进攻。","Королевский гамбит: ладья берётся с шахом, но атака идёт.","Gambit de rei: deixa que li capturin la torre amb escac i ataca."],
+m:"e4 e5 f4 exf4 Nf3 d5 exd5 Bd6 Nc3 Ne7 d4 O-O Bd3 Nd7 O-O h6 Ne4 Nxd5 c4 Ne3 Bxe3 fxe3 c5 Be7 Bc2 Re8 Qd3 e2 Nd6 Nf8 Nxf7 exf1=Q+ Rxf1 Bf5 Qxf5 Qd7 Qf4 Bf6 N3e5 Qe7 Bb3 Bxe5 Nxe5+ Kh7 Qe4+"},
+{w:"Mikhail Botvinnik",b:"Mikhail Tal",y:1960,e:"Moscow",r:"0-1",n:["Mundial, 6.ª partida: el caballo en f4 desata el caos de Tal.","World Championship, game 6: a knight on f4 unleashes Tal's chaos.","世界冠军赛第 6 局：马跃 f4，塔尔掀起混乱。","Матч за титул, 6-я партия: конь на f4 начинает хаос Таля.","Mundial, 6a partida: el cavall a f4 desferma el caos de Tal."],
+m:"c4 Nf6 Nf3 g6 g3 Bg7 Bg2 O-O d4 d6 Nc3 Nbd7 O-O e5 e4 c6 h3 Qb6 d5 cxd5 cxd5 Nc5 Ne1 Bd7 Nd3 Nxd3 Qxd3 Rfc8 Rb1 Nh5 Be3 Qb4 Qe2 Rc4 Rfc1 Rac8 Kh2 f5 exf5 Bxf5 Ra1 Nf4 gxf4 exf4 Bd2 Qxb2 Rab1 f3 Rxb2 fxe2 Rb3 Rd4 Be1 Be5+ Kg1 Bf4 Nxe2 Rxc1 Nxd4 Rxe1+ Bf1 Be4 Ne2 Be5 f4 Bf6 Rxb7 Bxd5 Rc7 Bxa2 Rxa7 Bc4 Ra8+ Kf7 Ra7+ Ke6 Ra3 d5 Kf2 Bh4+ Kg2 Kd6 Ng3 Bxg3 Bxc4 dxc4 Kxg3 Kd5 Ra7 c3 Rc7 Kd4 Rd7+"},
+{w:"Robert Byrne",b:"Bobby Fischer",y:1963,e:"New York",r:"0-1",n:["Una combinación tan fina que las blancas se rinden por sorpresa.","A combination so fine that White's resignation surprised onlookers.","组合精妙，白方认输令旁观者惊讶。","Комбинация столь тонкая, что сдача белых удивила зрителей.","Una combinació tan fina que la rendició de les blanques va sorprendre."],
+m:"d4 Nf6 c4 g6 g3 c6 Bg2 d5 cxd5 cxd5 Nc3 Bg7 e3 O-O Nge2 Nc6 O-O b6 b3 Ba6 Ba3 Re8 Qd2 e5 dxe5 Nxe5 Rfd1 Nd3 Qc2 Nxf2 Kxf2 Ng4+ Kg1 Nxe3 Qd2 Nxg2 Kxg2 d4 Nxd4 Bb7+ Kf1 Qd7"},
+{w:"Bent Larsen",b:"Boris Spassky",y:1970,e:"Belgrade",r:"0-1",n:["Miniatura: 14...Th1!! y un peón decide en 17 jugadas.","A miniature: 14...Rh1!! and a pawn decides in 17 moves.","短局杰作：14...Rh1!!，小兵 17 回合定胜负。","Миниатюра: 14...Лh1!!, и пешка решает за 17 ходов.","Miniatura: 14...Th1!! i un peó decideix en 17 jugades."],
+m:"b3 e5 Bb2 Nc6 c4 Nf6 Nf3 e4 Nd4 Bc5 Nxc6 dxc6 e3 Bf5 Qc2 Qe7 Be2 O-O-O f4 Ng4 g3 h5 h3 h4 hxg4 hxg3 Rg1 Rh1 Rxh1 g2 Rf1 Qh4+ Kd1 gxf1=Q+"},
+{w:"Bobby Fischer",b:"Boris Spassky",y:1972,e:"Reykjavik",r:"1-0",n:["Mundial, 6.ª partida: un gambito de dama perfecto de Fischer.","World Championship, game 6: a flawless Queen's Gambit by Fischer.","世界冠军赛第 6 局：菲舍尔完美的后翼弃兵。","Матч за титул, 6-я партия: безупречный ферзевый гамбит Фишера.","Mundial, 6a partida: un gambit de dama perfecte de Fischer."],
+m:"c4 e6 Nf3 d5 d4 Nf6 Nc3 Be7 Bg5 O-O e3 h6 Bh4 b6 cxd5 Nxd5 Bxe7 Qxe7 Nxd5 exd5 Rc1 Be6 Qa4 c5 Qa3 Rc8 Bb5 a6 dxc5 bxc5 O-O Ra7 Be2 Nd7 Nd4 Qf8 Nxe6 fxe6 e4 d4 f4 Qe7 e5 Rb8 Bc4 Kh8 Qh3 Nf8 b3 a5 f5 exf5 Rxf5 Nh7 Rcf1 Qd8 Qg3 Re7 h4 Rbb7 e6 Rbc7 Qe5 Qe8 a4 Qd8 R1f2 Qe8 R2f3 Qd8 Bd3 Qe8 Qe4 Nf6 Rxf6 gxf6 Rxf6 Kg8 Bc4 Kh8 Qf4"},
+{w:"Anatoly Karpov",b:"Garry Kasparov",y:1985,e:"Moscow",r:"0-1",n:["Mundial, 16.ª partida: un caballo en d3 paraliza a las blancas.","World Championship, game 16: a knight on d3 paralyses White.","世界冠军赛第 16 局：d3 马令白方瘫痪。","Матч за титул, 16-я партия: конь на d3 парализует белых.","Mundial, 16a partida: un cavall a d3 paralitza les blanques."],
+m:"e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nb5 d6 c4 Nf6 N1c3 a6 Na3 d5 cxd5 exd5 exd5 Nb4 Be2 Bc5 O-O O-O Bf3 Bf5 Bg5 Re8 Qd2 b5 Rad1 Nd3 Nab1 h6 Bh4 b4 Na4 Bd6 Bg3 Rc8 b3 g5 Bxd6 Qxd6 g3 Nd7 Bg2 Qf6 a3 a5 axb4 axb4 Qa2 Bg6 d6 g4 Qd2 Kg7 f3 Qxd6 fxg4 Qd4+ Kh1 Nf6 Rf4 Ne4 Qxd3 Nf2+ Rxf2 Bxd3 Rfd2 Qe3 Rxd3 Rc1 Nb2 Qf2 Nd2 Rxd1+ Nxd1 Re1+"},
+{w:"Nigel Short",b:"Jan Timman",y:1991,e:"Tilburg",r:"1-0",n:["El rey blanco camina hasta g5 para ayudar a dar mate.","The white king strolls to g5 to help deliver mate.","白王亲自走到 g5 助攻将杀。","Белый король сам идёт на g5, чтобы помочь поставить мат.","El rei blanc camina fins a g5 per ajudar a fer mat."],
+m:"e4 Nf6 e5 Nd5 d4 d6 Nf3 g6 Bc4 Nb6 Bb3 Bg7 Qe2 Nc6 O-O O-O h3 a5 a4 dxe5 dxe5 Nd4 Nxd4 Qxd4 Re1 e6 Nd2 Nd5 Nf3 Qc5 Qe4 Qb4 Bc4 Nb6 b3 Nxc4 bxc4 Re8 Rd1 Qc5 Qh4 b6 Be3 Qc6 Bh6 Bh8 Rd8 Bb7 Rad1 Bg7 R8d7 Rf8 Bxg7 Kxg7 R1d4 Rae8 Qf6+ Kg8 h4 h5 Kh2 Rc8 Kg3 Rce8 Kf4 Bc8 Kg5"},
+{w:"Vasyl Ivanchuk",b:"Artur Yusupov",y:1991,e:"Brussels",r:"0-1",n:["Desempate de Candidatos: ataque total dejando piezas colgando.","Candidates tie-break: all-out attack with pieces left hanging.","候选人赛加赛：不顾悬子的全力进攻。","Тай-брейк претендентов: атака, не считаясь с потерями.","Desempat de Candidats: atac total deixant peces penjades."],
+m:"c4 e5 g3 d6 Bg2 g6 d4 Nd7 Nc3 Bg7 Nf3 Ngf6 O-O O-O Qc2 Re8 Rd1 c6 b3 Qe7 Ba3 e4 Ng5 e3 f4 Nf8 b4 Bf5 Qb3 h6 Nf3 Ng4 b5 g5 bxc6 bxc6 Ne5 gxf4 Nxc6 Qg5 Bxd6 Ng6 Nd5 Qh5 h4 Nxh4 gxh4 Qxh4 Nde7+ Kh8 Nxf5 Qh2+ Kf1 Re6 Qb7 Rg6 Qxa8+ Kh7 Qg8+ Kxg8 Nce7+ Kh7 Nxg6 fxg6 Nxg7 Nf2 Bxf4 Qxf4 Ne6 Qh2 Rdb1 Nh3 Rb7+ Kh8 Rb8+ Qxb8 Bxh3 Qg3"},
+{w:"Alexei Shirov",b:"Judit Polgár",y:1994,e:"Buenos Aires",r:"0-1",n:["Polgár responde al ataque con ...g5 y toma la iniciativa.","Polgár meets the attack with ...g5 and seizes the initiative.","波尔加以 ...g5 反击，夺得主动。","Полгар отвечает на атаку ...g5 и перехватывает инициативу.","Polgár respon a l'atac amb ...g5 i pren la iniciativa."],
+m:"e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 d6 g4 a6 Be3 Nge7 Nb3 b5 f4 Bb7 Qf3 g5 fxg5 Ne5 Qg2 b4 Ne2 h5 gxh5 Nf5 Bf2 Qxg5 Na5 Ne3 Qg3 Qxg3 Nxg3 Nxc2+ Kd1 Nxa1 Nxb7 b3 axb3 Nxb3 Kc2 Nc5 Nxc5 dxc5 Be1 Nf3 Bc3 Nd4+ Kd3 Bd6 Bg2 Be5 Kc4 Ke7 Ra1 Nc6"},
+{w:"Deep Blue",b:"Garry Kasparov",y:1996,e:"Philadelphia",r:"1-0",n:["Primera victoria de una máquina sobre el campeón a ritmo clásico.","A machine's first classical win over the reigning champion.","机器首次在慢棋中战胜在位世界冠军。","Первая победа машины над чемпионом в классической партии.","Primera victòria d'una màquina sobre el campió a ritme clàssic."],
+m:"e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 Bg4 Be2 e6 h3 Bh5 O-O Nc6 Be3 cxd4 cxd4 Bb4 a3 Ba5 Nc3 Qd6 Nb5 Qe7 Ne5 Bxe2 Qxe2 O-O Rac1 Rac8 Bg5 Bb6 Bxf6 gxf6 Nc4 Rfd8 Nxb6 axb6 Rfd1 f5 Qe3 Qf6 d5 Rxd5 Rxd5 exd5 b3 Kh8 Qxb6 Rg8 Qc5 d4 Nd6 f4 Nxb7 Ne5 Qd5 f3 g3 Nd3 Rc7 Re8 Nd6 Re1+ Kh2 Nxf2 Nxf7+ Kg7 Ng5+ Kh6 Rxh7+"},
+{w:"Deep Blue",b:"Garry Kasparov",y:1997,e:"New York",r:"1-0",n:["La partida que decide el match: 8.Cxe6 y todo acaba en 19 jugadas.","The match decider: 8.Nxe6 and it is over in 19 moves.","决胜局：8.Nxe6，19 回合结束。","Решающая партия матча: 8.Кxe6, и всё кончено за 19 ходов.","La partida que decideix el matx: 8.Cxe6 i s'acaba en 19 jugades."],
+m:"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Ng5 Ngf6 Bd3 e6 N1f3 h6 Nxe6 Qe7 O-O fxe6 Bg6+ Kd8 Bf4 b5 a4 Bb7 Re1 Nd5 Bg3 Kc8 axb5 cxb5 Qd3 Bc6 Bf5 exf5 Rxe7 Bxe7 c4"},
+{w:"Veselin Topalov",b:"Alexei Shirov",y:1998,e:"Linares",r:"0-1",n:["47...Ah3!!: un alfil regalado que gana un final imposible.","47...Bh3!!: a bishop given away to win an impossible ending.","47...Bh3!!：白送一象，赢下不可思议的残局。","47...Сh3!! — слон отдан, и невозможный эндшпиль выигран.","47...Ah3!!: un alfil regalat que guanya un final impossible."],
+m:"d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bb5+ c6 Ba4 O-O Ne2 Nd7 O-O e5 f3 Qe7 Be3 Rd8 Qc2 Nb6 Bb3 Be6 Rad1 Nc4 Bc1 b5 f4 exd4 Nxd4 Bg4 Rde1 Qc5 Kh1 a5 h3 Bd7 a4 bxa4 Ba2 Be8 e5 Nb6 f5 Nd5 Bd2 Nb4 Qxa4 Nxa2 Qxa2 Bxe5 fxg6 hxg6 Bg5 Rd5 Re3 Qd6 Qe2 Bd7 c4 Bxd4 cxd5 Bxe3 Qxe3 Re8 Qc3 Qxd5 Bh6 Re5 Rf3 Qc5 Qa1 Bf5 Re3 f6 Rxe5 Qxe5 Qa2+ Qd5 Qxd5+ cxd5 Bd2 a4 Bc3 Kf7 h4 Ke6 Kg1 Bh3 gxh3 Kf5 Kf2 Ke4 Bxf6 d4 Be7 Kd3 Bc5 Kc4 Be7 Kb3"},
+{w:"Garry Kasparov",b:"Veselin Topalov",y:1999,e:"Wijk aan Zee",r:"1-0",n:["La Inmortal de Kasparov: 24.Txd4!! y caza del rey hasta d1.","Kasparov's Immortal: 24.Rxd4!! and a king hunt all the way to d1.","卡斯帕罗夫的不朽之局：24.Rxd4!!，追王至 d1。","Бессмертная Каспарова: 24.Лxd4!! и охота на короля до d1.","La Immortal de Kasparov: 24.Txd4!! i cacera del rei fins a d1."],
+m:"e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7 Qd2 c6 f3 b5 Nge2 Nbd7 Bh6 Bxh6 Qxh6 Bb7 a3 e5 O-O-O Qe7 Kb1 a6 Nc1 O-O-O Nb3 exd4 Rxd4 c5 Rd1 Nb6 g3 Kb8 Na5 Ba8 Bh3 d5 Qf4+ Ka7 Rhe1 d4 Nd5 Nbxd5 exd5 Qd6 Rxd4 cxd4 Re7+ Kb6 Qxd4+ Kxa5 b4+ Ka4 Qc3 Qxd5 Ra7 Bb7 Rxb7 Qc4 Qxf6 Kxa3 Qxa6+ Kxb4 c3+ Kxc3 Qa1+ Kd2 Qb2+ Kd1 Bf1 Rd2 Rd7 Rxd7 Bxc4 bxc4 Qxh8 Rd3 Qa8 c3 Qa4+ Ke1 f4 f5 Kc1 Rd2 Qa7"},
+{w:"Levon Aronian",b:"Viswanathan Anand",y:2013,e:"Wijk aan Zee",r:"0-1",n:["Anand sacrifica pieza tras pieza y gana en 23 jugadas.","Anand gives piece after piece and wins in 23 moves.","阿南德接连弃子，23 回合获胜。","Ананд жертвует фигуру за фигурой и побеждает за 23 хода.","Anand sacrifica peça rere peça i guanya en 23 jugades."],
+m:"d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bd6 O-O O-O Qc2 Bb7 a3 Rc8 Ng5 c5 Nxh7 Ng4 f4 cxd4 exd4 Bc5 Be2 Nde5 Bxg4 Bxd4+ Kh1 Nxg4 Nxf8 f5 Ng6 Qf6 h3 Qxg6 Qe2 Qh5 Qd3 Be3"},
+{w:"Magnus Carlsen",b:"Sergey Karjakin",y:2016,e:"New York",r:"1-0",n:["Desempate del Mundial: 50.Dh6+!! cierra el título con la dama.","World Championship tie-break: 50.Qh6+!! seals the title.","世界冠军赛加赛：50.Qh6+!! 弃后锁定冠军。","Тай-брейк матча за титул: 50.Фh6+!! решает всё.","Desempat del Mundial: 50.Dh6+!! tanca el títol amb la dama."],
+m:"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 f3 e5 Nb3 Be7 c4 a5 Be3 a4 Nc1 O-O Nc3 Qa5 Qd2 Na6 Be2 Nc5 O-O Bd7 Rb1 Rfc8 b4 axb3 axb3 Qd8 Nd3 Ne6 Nb4 Bc6 Rfd1 h5 Bf1 h4 Qf2 Nd7 g3 Ra3 Bh3 Rca8 Nc2 R3a6 Nb4 Ra5 Nc2 b6 Rd2 Qc7 Rbd1 Bf8 gxh4 Nf4 Bxf4 exf4 Bxd7 Qxd7 Nb4 Ra3 Nxc6 Qxc6 Nb5 Rxb3 Nd4 Qxc4 Nxb3 Qxb3 Qe2 Be7 Kg2 Qe6 h5 Ra3 Rd3 Ra2 R3d2 Ra3 Rd3 Ra7 Rd5 Rc7 Qd2 Qf6 Rf5 Qh4 Rc1 Ra7 Qxf4 Ra2+ Kh1 Qf2 Rc8+ Kh7 Qh6+"},
+{w:"AlphaZero",b:"Stockfish",y:2017,e:"DeepMind",r:"1-0",n:["Máquina contra máquina: la dama negra queda encerrada en h8.","Machine against machine: the black queen is buried on h8.","机器对机器：黑后被困在 h8。","Машина против машины: чёрный ферзь заперт на h8.","Màquina contra màquina: la dama negra queda tancada a h8."],
+m:"Nf3 Nf6 c4 b6 d4 e6 g3 Ba6 Qc2 c5 d5 exd5 cxd5 Bb7 Bg2 Nxd5 O-O Nc6 Rd1 Be7 Qf5 Nf6 e4 g6 Qf4 O-O e5 Nh5 Qg4 Re8 Nc3 Qb8 Nd5 Bf8 Bf4 Qc8 h3 Ne7 Ne3 Bc6 Rd6 Ng7 Rf6 Qb7 Bh6 Nd5 Nxd5 Bxd5 Rd1 Ne6 Bxf8 Rxf8 Qh4 Bc6 Qh6 Rae8 Rd6 Bxf3 Bxf3 Qa6 h4 Qa5 Rd1 c4 Rd5 Qe1+ Kg2 c3 bxc3 Qxc3 h5 Re7 Bd1 Qe1 Bb3 Rd8 Rf3 Qe4 Qd2 Qg4 Bd1 Qe4 h6 Nc7 Rd6 Ne6 Bb3 Qxe5 Rd5 Qh8 Qb4 Nc5 Rxc5 bxc5 Qh4 Rde8 Rf6 Rf8 Qf4 a5 g4 d5 Bxd5 Rd7 Bc4 a4 g5 a3 Qf3 Rc7 Qxa3 Qxf6 gxf6 Rfc8 Qd3 Rf8 Qd6 Rfc8 a4"}
+];
+// ===== CONFIGURACIÓN =====
+const WEB='https://lanzarote27.github.io/chess73/'; // <- enlace de BY LANZAROTE: cámbialo por tu web si tienes otra
+// app nativa (Android o Mac): añade el botón Salir y usa el Stockfish incluido, sin internet
+const NAT=window.C73App||(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.c73&&{exit(){webkit.messageHandlers.c73.postMessage('exit')}});
+const SF=[...(NAT?[new URL('stockfish.js',location.href).href]:[]),'https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js','https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.asm.js'];
+
+// ===== IDIOMAS: [es, en, zh, ru, ca] =====
+const LG=['es','en','zh','ru','ca'],LN=['Español','English','中文','Русский','Català'];
+const TX={
+cont:['Continuar partida','Continue game','继续对局','Продолжить партию','Continua la partida'],
+play:['Jugar','Play','下棋','Играть','Juga'],lib:['Librería','Library','棋谱库','Библиотека','Llibreria'],
+rank:['Ranking','Ranking','排行榜','Рейтинг','Rànquing'],mem:['Mi memoria','My memory','我的记录','Моя память','La meva memòria'],
+col:['Luz y colores','Light and colours','光线与配色','Свет и цвета','Llum i colors'],back:['Volver','Back','返回','Назад','Torna'],
+hi0:['Tu primera partida medirá tu nivel.','Your first game will measure your level.','第一局将测定你的水平。','Первая партия определит ваш уровень.','La teva primera partida mesurarà el teu nivell.'],
+hi:['{n}, tu nivel es {e}.','{n}, your level is {e}.','{n}，你的等级分是 {e}。','{n}, ваш уровень — {e}.','{n}, el teu nivell és {e}.'],
+opp:['Contrincante','Opponent','对手','Соперник','Contrincant'],
+cal:['Primera partida','First game','首局测试','Первая партия','Primera partida'],cal2:['Un robot que se adapta a ti y mide tu nivel','A robot that adapts to you and measures your level','会适应你并测定水平的机器人','Робот подстраивается и определяет ваш уровень','Un robot que s\'adapta a tu i mesura el teu nivell'],
+bot:['Robot','Robot','机器人','Робот','Robot'],bot2:['37 rivales, de 100 a 3700','37 rivals, 100 to 3700','37 个对手，100 至 3700','37 соперников, от 100 до 3700','37 rivals, de 100 a 3700'],
+two:['Dos jugadores','Two players','双人对战','Два игрока','Dos jugadors'],two2:['En esta misma pantalla','On this same screen','同一屏幕','На одном экране','En aquesta mateixa pantalla'],
+mode:['Modo','Mode','模式','Режим','Mode'],free:['Sin ayuda','No help','无帮助','Без помощи','Sense ajuda'],
+free2:['Guarda todo y te lo muestra al terminar. Cuenta para tu nivel','Saves everything and shows it at the end. Counts for your level','保存全部信息，赛后显示。计入等级分','Всё сохраняет и показывает в конце. Влияет на уровень','Ho desa tot i t\'ho mostra al final. Compta per al teu nivell'],
+help:['Con ayuda','With help','有帮助','С помощью','Amb ajuda'],
+help2:['Un «?» si no fue preciso y bombilla con la mejor jugada. No cuenta para tu nivel','A “?” when imprecise, and a bulb with the best move. Does not count for your level','不准确时显示“?”，灯泡给出最佳着法。不计等级分','«?» при неточности и лампочка с лучшим ходом. Не влияет на уровень','Un «?» si no ha estat precís i bombeta amb la millor jugada. No compta per al nivell'],
+colr:['Tus piezas','Your pieces','你的棋子','Ваши фигуры','Les teves peces'],first:['Claras (empiezan)','Light (move first)','浅色（先行）','Светлые (ходят первыми)','Clares (comencen)'],second:['Oscuras','Dark','深色','Тёмные','Fosques'],rnd:['Al azar','Random','随机','Случайно','A l\'atzar'],
+start:['Empezar','Start','开始','Начать','Comença'],name:['Tu nombre','Your name','你的名字','Ваше имя','El teu nom'],pdef:['Jugador','Player','棋手','Игрок','Jugador'],p2:['Jugador 2','Player 2','棋手 2','Игрок 2','Jugador 2'],
+sfok:['Motor Stockfish listo','Stockfish engine ready','Stockfish 引擎已就绪','Движок Stockfish готов','Motor Stockfish a punt'],sfno:['Sin Stockfish (hace falta internet). Juega el motor propio, bastante más débil que este nivel.','Stockfish unavailable (needs internet). The built-in engine plays instead, well below this level.','Stockfish 不可用（需要联网）。改用内置引擎，实力明显低于此等级。','Stockfish недоступен (нужен интернет). Играет встроенный движок, он заметно слабее этого уровня.','Sense Stockfish (cal internet). Juga el motor propi, força més feble que aquest nivell.'],sfw:['Cargando Stockfish…','Loading Stockfish…','正在加载 Stockfish…','Загрузка Stockfish…','Carregant Stockfish…'],
+your:['Tu turno','Your move','轮到你','Ваш ход','El teu torn'],thk:['{n} está pensando…','{n} is thinking…','{n} 正在思考…','{n} думает…','{n} està pensant…'],turn:['Juega: {n}','To move: {n}','轮到：{n}','Ход: {n}','Juga: {n}'],chk:['¡Jaque!','Check!','将军！','Шах!','Escac!'],
+bulb:['Mejor jugada','Best move','最佳着法','Лучший ход','Millor jugada'],und:['Deshacer','Undo','悔棋','Отменить','Desfés'],flip:['Girar','Flip','翻转','Повернуть','Gira'],res:['Rendirse','Resign','认输','Сдаться','Rendeix-te'],resq:['¿Quieres rendirte?','Do you want to resign?','确定认输吗？','Сдаться?','Vols rendir-te?'],
+yes:['Sí','Yes','是','Да','Sí'],no:['No','No','否','Нет','No'],ok:['Aceptar','OK','确定','ОК','D\'acord'],
+newq:['Hay una partida a medias. ¿Empezar otra y borrarla?','There is an unfinished game. Start another and delete it?','有未完成的对局。删除并重新开始吗？','Есть незаконченная партия. Удалить её и начать новую?','Hi ha una partida a mitges. Vols començar-ne una altra i esborrar-la?'],
+win:['Has ganado','You won','你赢了','Вы победили','Has guanyat'],los:['Has perdido','You lost','你输了','Вы проиграли','Has perdut'],drw:['Tablas','Draw','和棋','Ничья','Taules'],wwin:['Ganan las claras','Light wins','浅色方胜','Победа светлых','Guanyen les clares'],bwin:['Ganan las oscuras','Dark wins','深色方胜','Победа тёмных','Guanyen les fosques'],
+mate:['jaque mate','checkmate','将杀','мат','escac i mat'],stale:['rey ahogado','stalemate','逼和','пат','rei ofegat'],rep:['triple repetición','threefold repetition','三次重复','троекратное повторение','triple repetició'],fifty:['regla de 50 jugadas','50-move rule','五十回合规则','правило 50 ходов','regla de les 50 jugades'],mat:['material insuficiente','insufficient material','子力不足','недостаточно материала','material insuficient'],resign:['rendición','resignation','认输','сдача','rendició'],
+rev:['Ver el análisis','See the analysis','查看分析','Смотреть анализ','Mostra l\'anàlisi'],prom:['Elige pieza','Choose a piece','选择棋子','Выберите фигуру','Tria la peça'],
+lvl:['Tu nivel: {e}','Your level: {e}','你的等级分：{e}','Ваш уровень: {e}','El teu nivell: {e}'],short:['Partida muy corta: aún no puedo medir tu nivel.','Too short to measure your level yet.','对局太短，还无法测定水平。','Партия слишком короткая, уровень пока не определён.','Partida massa curta: encara no puc mesurar el teu nivell.'],norate:['Esta partida no cambia tu nivel.','This game does not change your level.','本局不影响等级分。','Партия не меняет ваш уровень.','Aquesta partida no canvia el teu nivell.'],
+acc:['precisión','accuracy','准确率','точность','precisió'],bst:['mejores','best','最佳','лучшие','millors'],ina:['imprecisas','inaccurate','不准确','неточности','imprecises'],mis:['errores','mistakes','失误','ошибки','errors'],blu:['graves','blunders','大错','зевки','greus'],
+ana:['Analizando… {p} %','Analysing… {p}%','分析中… {p}%','Анализ… {p} %','Analitzant… {p} %'],best:['Mejor: {m}','Best: {m}','最佳：{m}','Лучше: {m}','Millor: {m}'],pwn:['Ventaja','Advantage','优势','Перевес','Avantatge'],
+auto:['Reproducir','Autoplay','自动播放','Автопросмотр','Reprodueix'],stop:['Parar','Stop','停止','Стоп','Atura'],
+ladd:['Añadir una partida','Add a game','添加棋谱','Добавить партию','Afegeix una partida'],lpgn:['Pega una partida en PGN (notación inglesa)','Paste a game in PGN (English notation)','粘贴 PGN 棋谱（英文记谱）','Вставьте партию в PGN (английская нотация)','Enganxa una partida en PGN (notació anglesa)'],lbad:['No entiendo esta jugada: {m}','I can\'t read this move: {m}','无法识别这步棋：{m}','Не удалось прочитать ход: {m}','No entenc aquesta jugada: {m}'],add:['Añadir','Add','添加','Добавить','Afegeix'],find:['Buscar jugador, lugar o año','Search player, place or year','搜索棋手、地点或年份','Поиск: игрок, место, год','Cerca jugador, lloc o any'],del:['Borrar','Delete','删除','Удалить','Esborra'],mine:['Añadida por ti','Added by you','由你添加','Добавлено вами','Afegida per tu'],
+rk2:['Toca un rival para retarlo. Los niveles son una escala propia de Chess 73, orientativa.','Tap a rival to challenge it. Levels are Chess 73\'s own approximate scale.','点击对手发起挑战。等级为 Chess 73 自有的近似标准。','Нажмите на соперника, чтобы вызвать его. Уровни — собственная приблизительная шкала Chess 73.','Toca un rival per reptar-lo. Els nivells són una escala pròpia de Chess 73, orientativa.'],
+gms:['partidas','games','对局','партии','partides'],wns:['ganadas','won','胜','победы','guanyades'],drs:['tablas','drawn','和','ничьи','taules'],lss:['perdidas','lost','负','поражения','perdudes'],lev:['nivel','level','等级分','уровень','nivell'],
+evo:['Tu evolución','Your progress','你的进步','Ваш прогресс','La teva evolució'],pha:['Precisión por fase','Accuracy by phase','各阶段准确率','Точность по стадиям','Precisió per fase'],op:['Apertura','Opening','开局','Дебют','Obertura'],mi:['Medio juego','Middlegame','中局','Миттельшпиль','Mig joc'],en:['Final','Endgame','残局','Эндшпиль','Final'],tip:['Te conviene entrenar: {p}.','Worth training: {p}.','建议训练：{p}。','Стоит тренировать: {p}.','Et convé entrenar: {p}.'],
+his:['Historial','History','历史','История','Historial'],none:['Aquí aparecerán tus partidas terminadas.','Your finished games will appear here.','完成的对局会显示在这里。','Здесь появятся завершённые партии.','Aquí apareixeran les teves partides acabades.'],
+code:['Código de progreso','Progress code','进度代码','Код прогресса','Codi de progrés'],code2:['Copia este código para guardar tu memoria o pasarla a otro teléfono. Incluye tus últimas 30 partidas.','Copy this code to back up your memory or move it to another phone. It holds your last 30 games.','复制此代码以备份或转移到其他手机，包含最近 30 局。','Скопируйте код, чтобы сохранить память или перенести её на другой телефон. В нём последние 30 партий.','Copia aquest codi per desar la memòria o passar-la a un altre telèfon. Inclou les teves últimes 30 partides.'],copy:['Copiar','Copy','复制','Копировать','Copia'],copd:['Copiado','Copied','已复制','Скопировано','Copiat'],cops:['Selecciona el texto y cópialo','Select the text and copy it','请选中文字并复制','Выделите текст и скопируйте','Selecciona el text i copia\'l'],load:['Recuperar','Restore','恢复','Восстановить','Recupera'],paste:['Pega aquí tu código','Paste your code here','在此粘贴代码','Вставьте код сюда','Enganxa aquí el teu codi'],cbad:['El código no es válido','The code is not valid','代码无效','Неверный код','El codi no és vàlid'],cok:['Memoria recuperada','Memory restored','已恢复记录','Память восстановлена','Memòria recuperada'],
+wipe:['Borrar mi memoria','Erase my memory','清除我的记录','Стереть память','Esborra la meva memòria'],wipq:['Se borrarán tu nivel y todas tus partidas. No se puede deshacer.','Your level and all games will be erased. This cannot be undone.','将清除等级分和所有对局，无法恢复。','Уровень и все партии будут удалены безвозвратно.','S\'esborraran el teu nivell i totes les partides. No es pot desfer.'],
+nost:['Este visor no guarda datos. Copia tu código de progreso antes de cerrar.','This viewer does not save data. Copy your progress code before closing.','此浏览器不保存数据，关闭前请复制进度代码。','Данные здесь не сохраняются. Скопируйте код прогресса перед закрытием.','Aquest visor no desa dades. Copia el codi de progrés abans de tancar.'],
+lig:['Luz','Light','光线','Свет','Llum'],black:['Negro','Black','黑色','Чёрный','Negre'],dim:['Penumbra','Dim','昏暗','Полумрак','Penombra'],day:['Día','Day','白天','День','Dia'],pcs:['Piezas y tablero','Pieces and board','棋子与棋盘','Фигуры и доска','Peces i tauler'],
+kaki:['Kaki y azul marino','Khaki and navy','卡其与藏青','Хаки и тёмно-синий','Caqui i blau marí'],marfil:['Marfil y ébano','Ivory and ebony','象牙与乌木','Слоновая кость и чёрное дерево','Ivori i banús'],lava:['Arena y lava','Sand and lava','沙与熔岩','Песок и лава','Sorra i lava'],mar:['Espuma y mar','Foam and sea','浪花与海','Пена и море','Escuma i mar'],palma:['Sol y palmera','Sun and palm','阳光与棕榈','Солнце и пальма','Sol i palmera'],contraste:['Alto contraste','High contrast','高对比度','Высокий контраст','Alt contrast'],
+snd:['Sonido','Sound','声音','Звук','So'],lang:['Idioma','Language','语言','Язык','Idioma'],
+pc:['peón,caballo,alfil,torre,dama,rey','pawn,knight,bishop,rook,queen,king','兵,马,象,车,后,王','пешка,конь,слон,ладья,ферзь,король','peó,cavall,alfil,torre,dama,rei'],
+c_moved:['No puedes enrocar: el rey o esa torre ya se han movido.','You can\'t castle: the king or that rook has already moved.','不能易位：王或该车已经移动过。','Рокировка невозможна: король или эта ладья уже ходили.','No pots enrocar: el rei o aquella torre ja s\'han mogut.'],c_block:['No puedes enrocar: hay piezas entre el rey y la torre.','You can\'t castle: there are pieces between king and rook.','不能易位：王与车之间有棋子。','Рокировка невозможна: между королём и ладьёй есть фигуры.','No pots enrocar: hi ha peces entre el rei i la torre.'],c_check:['No puedes enrocar: el rey está en jaque.','You can\'t castle: the king is in check.','不能易位：王正被将军。','Рокировка невозможна: король под шахом.','No pots enrocar: el rei està en escac.'],c_pass:['No puedes enrocar: el rey pasaría por una casilla atacada.','You can\'t castle: the king would cross or land on an attacked square.','不能易位：王会经过或到达被攻击的格子。','Рокировка невозможна: король пройдёт через поле под боем.','No pots enrocar: el rei passaria per una casella atacada.'],
+fs:['Pantalla completa','Full screen','全屏','Полный экран','Pantalla completa'],fx:['Salir de pantalla completa','Exit full screen','退出全屏','Выйти из полного экрана','Surt de pantalla completa'],exit:['Salir','Exit','退出','Выйти','Surt'],svd:['Partida guardada','Game saved','对局已保存','Партия сохранена','Partida desada'],
+start0:['Posición inicial','Starting position','初始局面','Начальная позиция','Posició inicial'],mt:['mate','mate','将杀','мат','mat'],cred:['Los rivales desde 2000 usan Stockfish 10 (software libre, GPL) cuando hay internet.','Rivals from 2000 up use Stockfish 10 (free software, GPL) when online.','2000 分以上的对手在联网时使用 Stockfish 10（GPL 自由软件）。','Соперники от 2000 используют Stockfish 10 (свободное ПО, GPL) при наличии интернета.','Els rivals des de 2000 fan servir Stockfish 10 (programari lliure, GPL) quan hi ha internet.']
+};
+// 37 rivales: pueblos y rincones de Lanzarote, de 100 a 3700
+const RV='Mala,Ye,Soo,Uga,Tao,Güime,Mozaga,Tiagua,Tahíche,Guatiza,Arrieta,Máguez,Mácher,Conil,La Asomada,Playa Honda,Masdache,Tinajo,La Santa,Órzola,Nazaret,Tabayesco,Femés,Haría,Tías,Yaiza,Teguise,El Golfo,Papagayo,Arrecife,La Geria,Janubio,Famara,Los Hervideros,La Corona,Los Jameos,Timanfaya'.split(',');
+const rv=r=>RV[Math.round(r/100)-1];
+
+// ===== MEMORIA =====
+const KEY='chess73.v1';let canSave=true;
+const def=()=>({v:1,name:'',elo:null,hist:[],lang:null,light:'black',set:'kaki',snd:true,mode:'free',lv:800,games:[],mine:[],cur:null});
+let S=def();try{localStorage.setItem(KEY+'t','1');localStorage.removeItem(KEY+'t');const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.v===1)S={...def(),...o}}catch(e){canSave=false}
+if(!LG.includes(S.lang)){const n=(navigator.language||'es').slice(0,2);S.lang=LG.includes(n)?n:'es'}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(S.games.length>20){S.games=S.games.slice(0,20);try{localStorage.setItem(KEY,JSON.stringify(S));return}catch(_){}}canSave=false}}
+const t=(k,o)=>{let s=TX[k][LG.indexOf(S.lang)];if(o)for(const q in o)s=s.replace('{'+q+'}',o[q]);return s};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const pname=()=>S.name||t('pdef');
+let toT;function toast(s){const e=$('toast');e.textContent=s;e.hidden=false;clearTimeout(toT);toT=setTimeout(()=>e.hidden=true,2600)}
+function ask(txt,btns,html){return new Promise(r=>{const d=$('dlg');d.innerHTML=`<h3>${esc(txt)}</h3>${html||''}<div class="row">${btns.map((b,i)=>`<button class="b ${i?'':'p'}" data-i="${i}">${esc(b)}</button>`).join('')}</div>`;let v=-1;
+  d.onclick=e=>{const b=e.target.closest('[data-i]');if(b){v=+b.dataset.i;d.close()}};d.onclose=()=>r(v);d.showModal()})}
+
+// ===== PIEZAS =====
+const BASE='<path d="M10 40h25v-3.4c0-2-1.600-3.600-3.600-3.600H13.600c-2 0-3.600 1.600-3.600 3.600z"/>';
+const PC=[0,'<circle cx="22.5" cy="14.500" r="5.700"/><path d="M16.500 20.500h12l-2.300 3.200c.2 4 2 6.800 4.800 9.300H14c2.800-2.500 4.600-5.300 4.800-9.300z"/>'+BASE,
+'<path d="M13.500 33c0-7.500 7.300-9 8-14.500-2 2-4.800 3.500-7.200 5-1.700 1-3.700.4-4.400-1.200-.6-1.500 0-3.200 1-4.700l4.600-7L15.700 5l4.700 3.200C29 8.500 34.500 15 34.500 24c0 3.300-.5 6.300-1.600 9z"/><path d="M24.500 12c4 2.200 6.300 6.500 6.300 12" fill="none"/><circle cx="18" cy="14.300" r="1.300" class="e"/>'+BASE,
+'<circle cx="22.5" cy="7.300" r="2.700"/><path d="M22.5 10c5 3.800 8.200 8.300 8.200 12.800 0 2.900-1.600 4.900-3.900 6l1.700 4.200h-12l1.700-4.200c-2.300-1.100-3.900-3.100-3.900-6 0-4.500 3.200-9 8.200-12.800z"/><path d="M22.5 16v8.500M18.500 20h8" fill="none"/>'+BASE,
+'<path d="M11.500 8.500h5v3.700h3.700V8.500h4.600v3.700h3.700V8.500h5V17l-3.700 3.200v9l2 3.800H13.200l2-3.800v-9L11.500 17z"/><path d="M15.200 20.200h14.600" fill="none"/>'+BASE,
+'<path d="M8.500 14.500l5.300 6 2.700-10.500 4 9.300 2-11.300 2 11.300 4-9.300 2.700 10.500 5.300-6L32 33H13z"/><path d="M13.500 28.500h18" fill="none"/><g><circle cx="8.300" cy="13" r="2"/><circle cx="16.300" cy="8.600" r="2"/><circle cx="22.500" cy="6.600" r="2"/><circle cx="28.700" cy="8.600" r="2"/><circle cx="36.700" cy="13" r="2"/></g>'+BASE,
+'<path d="M20.900 3.500h3.200v2.700h2.700v3h-2.700V14h-3.200V9.200h-2.700v-3h2.700z"/><path d="M22.500 15.500c2.700-3.500 12.300-3.800 12.300 3.200 0 5.500-4.800 8.300-5.600 14.300H15.800c-.8-6-5.600-8.800-5.600-14.300 0-7 9.600-6.700 12.300-3.200z"/><path d="M22.500 15.500v13M15 28.500h15" fill="none"/>'+BASE];
+const pin=(k,w)=>`<g fill="var(--p${w?'w':'b'})" stroke="var(--p${w?'w':'b'}l)" stroke-width="1.500" stroke-linejoin="round" stroke-linecap="round">${PC[k].replace('class="e"',`fill="var(--p${w?'w':'b'}l)" stroke="none"`)}</g>`;
+const psv=p=>`<svg class="pc" viewBox="0 0 45 45" aria-hidden="true">${pin(p&7,p<8)}</svg>`;
+const fig=s=>s.replace(/[KQRBN]/g,c=>'♔♕♖♗♘'['KQRBN'.indexOf(c)]+'\uFE0E');
+const IC={fs:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',fx:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.500 1 1.200 1 2.100h5c0-.9.400-1.600 1-2.100A6 6 0 0 0 12 3z"/>',und:'<path d="M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10H9"/>',flip:'<path d="M7 4v15M4 7l3-3 3 3M17 20V5M14 17l3 3 3-3"/>',res:'<path d="M6 21V4h12l-3 4 3 4H6"/>',a:'<path d="M18 6l-7 6 7 6zM7 6v12"/>',b:'<path d="M15 5l-7 7 7 7"/>',c:'<path d="M9 5l7 7-7 7"/>',d:'<path d="M6 6l7 6-7 6zM17 6v12"/>',auto:'<path d="M8 5l11 7-11 7z"/>',stop:'<path d="M7 7h10v10H7z"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${IC[k]}</svg>`;
+
+// ===== MOTORES =====
+const own=(()=>{let w=null,q=[],busy=null,local=null;
+  try{w=new Worker(URL.createObjectURL(new Blob([`const C=(${Core.toString()})();onmessage=e=>{const j=e.data;C.setup(j.mv);postMessage(j.r?C.human(j.r,j.soft):C.think(j.ms))}`],{type:'text/javascript'})));
+    w.onmessage=e=>{const b=busy;busy=null;b.ok(e.data);next()};w.onerror=()=>{w=null;if(busy){q.unshift(busy);busy=null}next()}}catch(e){w=null}
+  function next(){if(busy||!q.length)return;busy=q.shift();if(busy.dead&&busy.dead()){const b=busy;busy=null;b.ok(null);return next()}
+    if(w)w.postMessage(busy.j);else setTimeout(()=>{local=local||Core();const b=busy;if(!b)return;local.setup(b.j.mv);const r=b.j.r?local.human(b.j.r,b.j.soft):local.think(Math.min(b.j.ms,250));busy=null;b.ok(r);next()},30)}
+  return(j,dead)=>new Promise(ok=>{q.push({j,ok,dead});next()})})();
+const sf={st:'wait',w:null,q:[],busy:null,
+  boot(i=0){if(i>=SF.length||typeof Worker==='undefined'){sf.st='no';sfUI();return}let w,done=false;const fail=()=>{if(done)return;done=true;clearTimeout(tm);try{w&&w.terminate()}catch(e){}sf.boot(i+1)};const tm=setTimeout(fail,20000);
+    try{w=new Worker(URL.createObjectURL(new Blob([`importScripts(${JSON.stringify(SF[i])})`],{type:'text/javascript'})))}catch(e){return fail()}
+    w.onerror=e=>{if(!done)fail();else sf.dead()};w.onmessage=e=>{const s=typeof e.data==='string'?e.data:'';if(!done){if(s.includes('uciok')){done=true;clearTimeout(tm);sf.w=w;sf.st='ok';w.postMessage('setoption name Hash value 32');sfUI();sf.next()}return}sf.msg(s)};
+    w.postMessage('uci')},
+  dead(){sf.st='no';sf.w=null;const l=[sf.busy,...sf.q].filter(Boolean);sf.busy=null;sf.q=[];clearTimeout(sf.tm);l.forEach(b=>b.ok(null));sfUI()},
+  msg(s){const b=sf.busy;if(!b)return;const m=/score (cp|mate) (-?\d+)/.exec(s);if(m&&!/bound/.test(s))b.cp=m[1]==='mate'?(+m[2]>0?10000:-10000):+m[2];
+    if(s.startsWith('bestmove')){clearTimeout(sf.tm);sf.busy=null;b.ok({cp:b.cp||0,best:s.split(' ')[1]});sf.next()}},
+  next(){if(sf.busy||!sf.q.length||!sf.w)return;const b=sf.busy=sf.q.shift();if(b.dead&&b.dead()){sf.busy=null;b.ok(null);return sf.next()}const w=sf.w;
+    w.postMessage('setoption name Skill Level value '+b.j.sk);w.postMessage('position startpos'+(b.j.mv.length?' moves '+b.j.mv.join(' '):''));w.postMessage('go movetime '+b.j.ms);sf.tm=setTimeout(()=>{try{w.terminate()}catch(e){}sf.dead()},b.j.ms+15000)},
+  go(j,dead){return new Promise(ok=>{sf.q.push({j,ok,dead});sf.next()})}};
+const R=Core();R.load(R.START); // tablero auxiliar
+// evaluación [centipeones para las claras, mejor jugada]
+async function analyse(mv,dead){R.setup(mv);const o=R.over();if(o)return[o==='mate'?(R.side?10000:-10000):0,''];const s=R.side?-1:1;let r=null;
+  if(sf.st==='ok')r=await sf.go({mv,ms:280,sk:20},dead);if(!r&&!(dead&&dead()))r=await own({mv,ms:420},dead);return r&&[s*r.cp,r.best]}
+let book;function bookMove(san){if(!book){book=LIB.map(g=>g.m.split(' ').slice(0,10))}const o=book.filter(b=>b.length>san.length&&san.every((s,i)=>b[i]===s));return o.length?o[Math.random()*o.length|0][san.length]:null}
+async function botMove(G,dead){const r=G.opp.r||G.est||800,mv=G.mv;
+  if(r>=900&&mv.length<10&&Math.random()<.85){const b=bookMove(G.san);if(b){R.setup(mv);const m=R.parse(b);if(m)return R.uci(m)}}
+  if(r<2000||G.opp.t==='cal')return(await own({mv,r,soft:G.opp.t==='cal'},dead)||{}).best;
+  if(sf.st==='ok'){const k=(r-2000)/1700,x=await sf.go({mv,sk:Math.min(20,Math.round(5+k*17)),ms:Math.round(150+k*k*3850)},dead);if(x)return x.best}
+  return(await own({mv,ms:Math.min(3000,300+(r-2000)*1.6)},dead)||{}).best}
+
+// ===== CÁLCULOS =====
+const wp=c=>100/(1+Math.exp(-.00368208*clamp(c,-1000,1000)));
+const loss=(G,i)=>{const a=G.ev[i],b=G.ev[i+1];if(!a||!b)return null;if(a[1]===G.mv[i])return 0;const s=i%2?-1:1;return Math.max(0,wp(s*a[0])-wp(s*b[0]))};
+const accu=l=>clamp(103.1668*Math.exp(-.04354*l)-3.1669,0,100);
+const cls=l=>l==null?'':l>=20?'??':l>=10?'?':l>=5?'?!':'';
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const mySide=(G,i)=>G.opp.t==='two'||(i%2===0)===(G.me==='w');
+function stats(G,side){const o={n:0,b:0,i:0,m:0,g:0},A=[];for(let i=0;i<G.mv.length;i++){if(i%2!==side)continue;const l=loss(G,i);if(l==null)continue;A.push(accu(l));if(G.ev[i][1]===G.mv[i])o.b++;const c=cls(l);if(c==='?!')o.i++;if(c==='?')o.m++;if(c==='??')o.g++}o.acc=mean(A);return o}
+function levelFrom(G,prior){const L=[];for(let i=0;i<G.mv.length;i++)if(mySide(G,i)){const a=G.ev[i],b=G.ev[i+1];if(a&&b){const s=i%2?-1:1;L.push(a[1]===G.mv[i]?0:clamp(s*(clamp(a[0],-1000,1000)-clamp(b[0],-1000,1000)),0,500))}}
+  return Math.round((800*prior+(L.length?3000*Math.exp(-.012*mean(L)):0)*L.length)/(prior+L.length))}
+const evs=c=>Math.abs(c)>=9999?(c>0?'+':'−')+'M':(c>=0?'+':'−')+(Math.abs(c)/100).toFixed(1);
+
+// ===== TABLERO =====
+function mkBoard(el){el.innerHTML='';const c=[];for(let i=0;i<64;i++){const b=document.createElement('button');b.type='button';if((i>>3)+i&1)b.className='d';el.append(b);c.push(b)}el._c=c}
+function draw(el,C,o){const fl=o.flip,nmz=t('pc').split(',');el._f=fl;for(let i=0;i<64;i++){const j=fl?63-i:i,s=(j>>3)*16+(j&7),b=el._c[i],p=C.at(s),n=C.nm(s);
+  let k=(i>>3)+i&1?'d':'';if(o.last&&(o.last.slice(0,2)===n||o.last.slice(2,4)===n))k+=' l';if(o.sel===s)k+=' s';if(o.hint&&(o.hint.slice(0,2)===n||o.hint.slice(2,4)===n))k+=' h';if(o.tg&&o.tg.includes(s))k+=p?' t c':' t';if(p&&(p&7)===6&&(p&8)===C.side&&C.chk())k+=' k';b.className=k.trim();
+  const h=(p?psv(p):'')+(i>55?`<span class="co f">${n[0]}</span>`:'')+(i%8?'':`<span class="co r">${n[1]}</span>`)+(o.q===n?'<span class="q">?</span>':'');if(b._h!==h){b.innerHTML=h;b._h=h}
+  b._s=s;b.setAttribute('aria-label',n+(p?' '+nmz[(p&7)-1]+' '+t(p<8?'first':'second').split(/[（(]/)[0].trim():''));b.tabIndex=o.play?0:-1}
+  if(o.anim){const a=cell(el,C.sq(o.anim.slice(0,2))),b=cell(el,C.sq(o.anim.slice(2,4))),g=b.querySelector('.pc');if(g&&g.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const x=a.getBoundingClientRect(),y=b.getBoundingClientRect();b.style.zIndex=4;g.animate([{transform:`translate(${x.left-y.left}px,${x.top-y.top}px)`},{transform:'none'}],{duration:170,easing:'ease-out'}).onfinish=()=>b.style.zIndex=''}}}
+const cell=(el,s)=>el._c[el._f?63-((s>>4)*8+(s&7)):(s>>4)*8+(s&7)];
+function caps(C,white){const n=[0,1,2,2,2,1],V=[0,1,3,3,5,9],a=[0,0,0,0,0,0],b=[0,0,0,0,0,0];let d=0;for(let s=0;s<120;s++){if(s&0x88)continue;const p=C.at(s),k=p&7;if(!p||k===6)continue;(p<8?a:b)[k]++;d+=(p<8?1:-1)*V[k]}n[1]=8;const o=white?b:a;let h='';for(let k=1;k<6;k++)for(let i=o[k];i<n[k];i++)h+=psv(white?k+8:k);if(!white)d=-d;return h+(d>0?`<span style="margin-inline-start:5px">+${d}</span>`:'')}
+let ac;function tick(x){if(!S.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type='triangle';o.frequency.setValueAtTime(x?210:320,n);o.frequency.exponentialRampToValueAtTime(x?90:150,n+.07);g.gain.setValueAtTime(.22,n);g.gain.exponentialRampToValueAtTime(.001,n+.1);o.connect(g).connect(ac.destination);o.start();o.stop(n+.11)}catch(e){}}
+
+// ===== PANTALLAS =====
+const SC=['menu','setup','game','view','lib','rank','mem','col'];let scr='menu';
+function go(s){scr=s;stopAuto();for(const x of SC)$(x).hidden=x!==s;render();scrollTo(0,0)}
+// pantalla completa: la del navegador si existe; si no (iPhone), tablero ampliado dentro de la página
+const root=document.documentElement,fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;let fsOn=false;
+const fsb=x=>`<button class="b fsb" data-fs aria-label="${t(fsOn?'fx':'fs')}" title="${t(fsOn?'fx':'fs')}">${ic(fsOn?'fx':'fs')}${x?`<span>${t(fsOn?'fx':'fs')}</span>`:''}</button>`;
+function fsUI(){root.classList.toggle('fs',fsOn);document.querySelectorAll('[data-fs]').forEach(b=>{b.outerHTML=fsb(b.querySelector('span'))})}
+async function fsToggle(){const on=!fsOn;fsOn=on;fsUI();try{if(on){const f=root.requestFullscreen||root.webkitRequestFullscreen;if(f)await f.call(root)}else if(fsEl())await(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}}
+for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{fsOn=!!fsEl();fsUI()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-fs]'))fsToggle()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&fsOn&&!fsEl()&&!$('dlg').open)fsToggle()});
+const topb=(k)=>`<div class="top"><button class="b" data-go="menu">${t('back')}</button><h2>${t(k)}</h2>${fsb()}</div>`;
+function render(){document.documentElement.lang=S.lang==='zh'?'zh-Hans':S.lang;document.documentElement.dataset.light=S.light;document.documentElement.dataset.set=S.set;document.querySelector('[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();({menu,setup,game:gdraw,view:vdraw,lib,rank,mem,col})[scr]()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(b.id==='gback'&&S.cur&&S.cur.mv.length&&canSave)toast(t('svd'));go(b.dataset.go)}});
+function menu(){
+  $('hero').innerHTML=`<path d="M0 218L62 150l26 10 22-26 34 30 40-54 30 6 34 48 26-22 40 36 30-18 56 58v30H0z" fill="var(--bg3)"/><path d="M184 110l30 6 34 48-26-10-14 20-20-14-20 12z" fill="var(--ln)"/>${[...Array(8)].map((_,i)=>`<path d="M${i*50} 248h50v26h-50z" fill="var(--s${i%2?'d':'l'})"/><path d="M${i*50} 274h50v26h-50z" fill="var(--s${i%2?'l':'d'})"/>`).join('')}<g transform="translate(218 20) scale(-5.700 5.700) translate(-0 0)">${pin(2,true)}</g><g transform="translate(182 20) scale(5.700)">${pin(2,false)}</g>`;
+  $('hello').textContent=(S.elo?t('hi',{n:pname(),e:S.elo}):t('hi0'))+(canSave?'':' '+t('nost'));
+  $('mfs').innerHTML=fsb(true)+(NAT?`<button class="b" id="xx">${t('exit')}</button>`:'');if(NAT)$('xx').onclick=()=>{save();NAT.exit()};$('mbtn').innerHTML=(S.cur?`<button class="b p w" data-go="game">${t('cont')}</button>`:'')+`<button class="b ${S.cur?'':'p'} w" data-go="setup">${t('play')}</button>`+['lib','rank','mem','col'].map(k=>`<button class="b" data-go="${k}">${t(k)}</button>`).join('');
+  $('langs').innerHTML=LN.map((n,i)=>`<button class="b" lang="${LG[i]}" data-lang="${LG[i]}" aria-pressed="${LG[i]===S.lang}">${n}</button>`).join('');
+  $('by').innerHTML=WEB?`<a href="${esc(WEB)}" target="_blank" rel="noopener">BY LANZAROTE</a>`:'BY LANZAROTE';$('by').innerHTML+='<div class="mut" style="font-size:14px;font-weight:550">Upload from Lanzarote</div>'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){S.lang=b.dataset.lang;save();render()}});
+
+let F={o:null,c:'r'};
+function setup(){if(!F.o||(F.o==='cal'&&S.elo))F.o=S.elo?'bot':'cal';const cal=F.o==='cal',B=(g,v,k,d)=>`<button class="b" data-f="${g}" data-v="${v}" aria-pressed="${(g==='m'?S.mode:F[g])===v}">${t(k)}${d?`<small>${t(d)}</small>`:''}</button>`;
+  $('setup').innerHTML=topb('play')+`<div class="nar">
+  <div class="sec"><label for="pn"><h3>${t('name')}</h3></label><input id="pn" maxlength="24" autocomplete="nickname" value="${esc(S.name)}" placeholder="${t('pdef')}"></div>
+  <div class="sec"><h3>${t('opp')}</h3><div class="op">${S.elo?'':B('o','cal','cal','cal2')}${B('o','bot','bot','bot2')}${B('o','two','two','two2')}</div>
+  ${F.o==='bot'?`<div class="lv"><span id="ln" style="font-size:20px;font-weight:700"></span><b id="le"></b></div><input type="range" id="lr" min="100" max="3700" step="100" value="${S.lv}" aria-label="${t('lev')}"><p class="mut" id="lsf"></p>`:''}</div>
+  ${cal?'':`<div class="sec"><h3>${t('mode')}</h3><div class="op">${B('m','free','free','free2')}${B('m','help','help','help2')}</div></div>`}
+  ${F.o==='two'?'':`<div class="sec"><h3>${t('colr')}</h3><div class="op">${B('c','w','first')}${B('c','b','second')}${B('c','r','rnd')}</div></div>`}
+  <button class="b p" id="gost" style="width:100%;min-height:58px;font-size:18px">${t('start')}</button></div>`;
+  $('pn').oninput=e=>{S.name=e.target.value.trim();save()};if(F.o==='bot'){$('lr').oninput=e=>{S.lv=+e.target.value;save();sfUI()};sfUI()}$('gost').onclick=startGame}
+function sfUI(){if(scr!=='setup'||!$('lr'))return;$('ln').textContent=rv(S.lv)+' · '+rkn(S.lv);$('le').textContent=S.lv;$('lsf').textContent=S.lv<2000?'':t(sf.st==='ok'?'sfok':sf.st==='no'?'sfno':'sfw')}
+const rkn=r=>{const s=t('pc').split(',')[r<700?0:r<1300?1:r<1900?2:r<2500?3:r<3100?4:5];return s[0].toUpperCase()+s.slice(1)};
+$('setup').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const v=b.dataset.v;if(b.dataset.f==='m')S.mode=v;else F[b.dataset.f]=v;save();setup()});
+async function startGame(){if(S.cur&&S.cur.mv.length&&await ask(t('newq'),[t('yes'),t('no')]))return;
+  S.cur={id:Date.now(),mv:[],san:[],ev:[],opp:F.o==='bot'?{t:'bot',r:S.lv}:{t:F.o},me:F.o==='two'?'w':F.c==='r'?(Math.random()<.5?'w':'b'):F.c,mode:F.o==='cal'?'free':S.mode,date:Date.now(),bulb:0,est:800};save();loadGame();go('game')}
+
+// ----- partida -----
+const P=Core();P.load(P.START);let sel=-1,hint='',flip=false,thinking=false,gen=0;mkBoard($('gb'));mkBoard($('vb'));
+const onm=G=>G.opp.t==='two'?t('p2'):G.opp.t==='cal'?'Chess 73':rv(G.opp.r);
+function loadGame(){const G=S.cur;gen++;sel=-1;hint='';thinking=false;if(!G)return;P.setup(G.mv);flip=G.me==='b';pump();nextTurn()}
+const myTurn=()=>{const G=S.cur;return G&&!thinking&&(G.opp.t==='two'||(P.side===0)===(G.me==='w'))};
+function dead(id,n){const g=gen;return()=>g!==gen||!S.cur||S.cur.id!==id||S.cur.mv.length<n}
+let pend=new Set();
+function pump(){const G=S.cur;if(!G)return;for(let i=0;i<=G.mv.length;i++){const k=gen+':'+i;if(G.ev[i]||pend.has(k))continue;pend.add(k);const d=dead(G.id,i);analyse(G.mv.slice(0,i),d).then(r=>{pend.delete(k);if(!r)return;if(d()){if(G.res&&!G.ev[i])G.ev[i]=r;return}G.ev[i]=r;if(G.opp.t==='cal')G.est=clamp(levelFrom(G,5),100,2400);save();if(scr==='game'&&G.mode==='help')gdraw()})}}
+async function nextTurn(){const G=S.cur;if(!G)return;const o=P.over();if(o)return finish(o==='mate'?(P.side?'1-0':'0-1'):'1/2-1/2',o);
+  if(G.opp.t==='two'||(P.side===0)===(G.me==='w'))return;
+  thinking=true;gdraw();const g=gen,t0=Date.now(),u=await botMove(G,()=>g!==gen);if(g!==gen)return;const w=(G.opp.r>=2000?300:500+Math.random()*900)-(Date.now()-t0);if(w>0)await new Promise(r=>setTimeout(r,w));if(g!==gen)return;thinking=false;const m=(u&&P.find(u))||P.legal()[0];play(m,true)}
+function play(m,an){const G=S.cur,u=P.uci(m),x=P.at(m>>7&127);G.san.push(P.san(m));P.make(m);G.mv.push(u);sel=-1;hint='';save();tick(x);pump();gdraw(an?u:null);nextTurn()}
+function lastMine(G){for(let i=G.mv.length-1;i>=0;i--)if(mySide(G,i))return i;return-1}
+function gdraw(an){const G=S.cur;if(!G)return go('menu');const last=G.mv[G.mv.length-1],H=G.mode==='help';let q='';if(H){const i=lastMine(G);if(i>=0&&i>=G.mv.length-2){const l=loss(G,i);if(l>=5&&(i===G.mv.length-1||G.mv[i+1].slice(2,4)!==G.mv[i].slice(2,4)))q=G.mv[i].slice(2,4)}}
+  const tg=sel>=0?P.legal().filter(m=>(m&127)===sel).flatMap(m=>{const x=m>>7&127;return m>>17===2?[x,x>sel?sel+3:sel-4]:[x]}):[];
+  draw($('gb'),P,{flip,last,sel,hint,tg,q,play:true,anim:typeof an==='string'?an:null});
+  const bar=(id,w)=>{const me=(G.me==='w')===w,e=$(id);e.className='pl'+((P.side===0)===w?' on':'');e.innerHTML=`<span class="dot" style="background:var(--p${w?'w':'b'});border-color:var(--p${w?'w':'b'}l)"></span><b>${esc(me?pname():onm(G))}</b><span class="mut">${me?(G.opp.t==='two'?'':S.elo||''):G.opp.r||''}</span><span class="cap">${caps(P,w)}</span>`};
+  bar('p1',flip);bar('p2',!flip);$('gback').textContent=t('exit');$('gfs').innerHTML=fsb();$('gt').textContent=t(H?'help':'free');
+  $('gs').textContent=(P.chk()?t('chk')+' ':'')+(thinking?t('thk',{n:onm(G)}):G.opp.t==='two'?t('turn',{n:(P.side===0)===(G.me==='w')?pname():t('p2')}):t('your'));
+  const B=(k,dis)=>`<button class="b" data-g="${k}" ${dis?'disabled':''}>${ic(k)}${t(k)}</button>`;
+  $('gbar').innerHTML=(H?B('bulb',!myTurn())+B('und',G.mv.length<1||thinking):'')+B('flip')+B('res',!G.mv.length);
+  $('gm').innerHTML=mlist(G.san,-1,i=>H&&mySide(G,i)&&loss(G,i)>=5?'?':'',false);$('gm').scrollLeft=1e6;$('gm').scrollTop=1e6}
+function mlist(san,on,mark,btn){let h='';san.forEach((s,i)=>{if(i%2===0)h+=`<i>${i/2+1}.</i>`;const x=fig(esc(s))+(mark?mark(i):'');h+=btn?`<button data-p="${i+1}" class="${i+1===on?'on':''}">${x}</button>`:`<span class="${i===san.length-1?'on':''}">${x}</span>`});return h||`<i>${t('start0')}</i>`}
+$('gbar').addEventListener('click',async e=>{const b=e.target.closest('[data-g]');if(!b)return;const G=S.cur,k=b.dataset.g;
+  if(k==='flip'){flip=!flip;gdraw()}
+  if(k==='bulb'){const n=G.mv.length,g=gen;let v=G.ev[n];if(!v){b.disabled=true;v=await analyse(G.mv.slice());if(g!==gen||!S.cur||S.cur.mv.length!==n)return;if(v)G.ev[n]=v}if(v){hint=v[1];G.bulb++;save();gdraw()}}
+  if(k==='und'){gen++;let n=1;if(G.opp.t!=='two'&&(P.side===0)===(G.me==='w'))n=2;n=Math.min(n,G.mv.length);if(G.opp.t!=='two'&&G.me==='b'&&G.mv.length<2)return;G.mv.length-=n;G.san.length-=n;G.ev.length=Math.min(G.ev.length,G.mv.length+1);P.setup(G.mv);sel=-1;hint='';save();pump();gdraw();nextTurn()}
+  if(k==='res'){if(await ask(t('resq'),[t('yes'),t('no')])||!S.cur)return;finish(G.opp.t==='two'?(P.side?'1-0':'0-1'):G.me==='w'?'0-1':'1-0','resign')}});
+// enroque: vale el rey dos casillas o el rey sobre su torre. Devuelve la casilla final del rey
+function castleTo(s,to){const h=P.side?4:116;if(s!==h||P.at(s)!==P.side+6)return to;const rk=P.at(to)===P.side+4;let sh;if(rk&&to===h+3||to===h+2&&!P.at(to))sh=true;else if(rk&&to===h-4||to===h-2&&!P.at(to))sh=false;else return to;const w=P.castleWhy(sh);if(w){toast(t('c_'+w));return to}return sh?h+2:h-2}
+async function tryMove(s,to,an){to=castleTo(s,to);const ms=P.legal().filter(m=>(m&127)===s&&(m>>7&127)===to);if(!ms.length)return false;let m=ms[0];
+  if(ms.length>1){const g=gen,w=P.side===0,O=[5,4,3,2];const d=$('dlg');const k=await new Promise(r=>{let v=0;d.innerHTML=`<h3>${t('prom')}</h3><div class="pr" style="margin-top:12px">${O.map(k=>`<button class="b" data-k="${k}" aria-label="${t('pc').split(',')[k-1]}" style="background:var(--sl)">${psv(w?k:k+8)}</button>`).join('')}</div>`;d.onclick=e=>{const b=e.target.closest('[data-k]');if(b){v=+b.dataset.k;d.close()}};d.onclose=()=>r(v);d.showModal()});if(!k||g!==gen){sel=-1;gdraw();return true}m=ms.find(x=>(x>>14&7)===k)}
+  play(m,an);return true}
+{const el=$('gb');let dr=null;const own1=s=>P.at(s)&&(P.at(s)&8)===P.side;
+ el.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||!myTurn()||e.button)return;const s=b._s;e.preventDefault();
+   if(own1(s)&&sel>=0&&castleTo(sel,s)!==s){tryMove(sel,s,true);return}if(own1(s)){const was=sel===s;sel=s;gdraw();dr={s,b,was,x:e.clientX,y:e.clientY,g:null,id:e.pointerId}}else if(sel>=0){const f=sel;tryMove(f,s,true).then(k=>{if(!k){sel=-1;gdraw()}})}});
+ addEventListener('pointermove',e=>{if(!dr||e.pointerId!==dr.id)return;if(!dr.g){if(Math.hypot(e.clientX-dr.x,e.clientY-dr.y)<6)return;const w=dr.b.getBoundingClientRect().width*(e.pointerType==='touch'?1.5:1.1);dr.g=document.createElement('div');dr.g.className='ghost';dr.g.style.width=dr.g.style.height=w+'px';dr.g.innerHTML=psv(P.at(dr.s));document.body.append(dr.g);const p=dr.b.querySelector('.pc');if(p)p.style.opacity=.25}dr.g.style.left=e.clientX+'px';dr.g.style.top=e.clientY+'px'});
+ const up=e=>{if(!dr||e.pointerId!==dr.id)return;const d=dr;dr=null;const p=d.b.querySelector('.pc');if(p)p.style.opacity='';if(!d.g){if(d.was){sel=-1;gdraw()}return}d.g.remove();if(e.type==='pointercancel')return;const c=document.elementFromPoint(e.clientX,e.clientY),b=c&&c.closest('#gb button');if(b&&b._s!==d.s)tryMove(d.s,b._s,false)};
+ addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ el.addEventListener('click',e=>{if(e.detail)return;const b=e.target.closest('button');if(!b||!myTurn())return;const s=b._s;if(own1(s)&&!(sel>=0&&castleTo(sel,s)!==s)){sel=sel===s?-1:s;gdraw()}else if(sel>=0)tryMove(sel,s,true)})}
+
+async function finish(res,why){const G=S.cur;gen++;G.res=res;G.why=why;G.end=Date.now();thinking=false;S.cur=null;S.games.unshift(G);if(S.games.length>200)S.games.length=200;save();P.setup(G.mv);
+  const last=G.mv[G.mv.length-1];draw($('gb'),P,{flip,last});
+  const my=res==='1/2-1/2'?.5:(res==='1-0')===(G.me==='w')?1:0,two=G.opp.t==='two';let lvl=t('norate');
+  await fill(G,p=>{$('gs').textContent=t('ana',{p})},G.opp.t==='cal'?0:-1);
+  const mine=G.mv.filter((_,i)=>mySide(G,i)).length;
+  if(G.opp.t==='cal'){if(mine<8)lvl=t('short');else{S.elo=clamp(Math.round(levelFrom(G,2)+(my-.5)*200),100,3700);G.elo=S.elo;S.hist.push([G.end,S.elo]);lvl=t('lvl',{e:S.elo})}}
+  else if(G.opp.t==='bot'&&G.mode==='free'&&S.elo&&mine>0){const ex=1/(1+10**((G.opp.r-S.elo)/400)),d=Math.round((S.hist.length<10?40:24)*(my-ex));S.elo=clamp(S.elo+d,100,3700);G.elo=S.elo;G.d=d;S.hist.push([G.end,S.elo]);lvl=t('lvl',{e:S.elo})+` (${d>=0?'+':''}${d})`}
+  save();const ti=two?(my===.5?t('drw'):t(res==='1-0'?'wwin':'bwin')):t(my===1?'win':my?'drw':'los');
+  if(scr!=='game')return;const a=await ask(ti,[t('rev'),t('back')],`<p class="mut">${t(why)}</p>${two?'':`<p style="margin-top:12px;font-size:20px;font-weight:750">${lvl}</p>`}`);if(S.cur)return;if(a===0)openView(G,'mem');else go('menu')}
+// completa el análisis que falte
+async function fill(G,cb,first){if(first===-1)return;for(let i=0;i<=G.mv.length;i++){if(!G.ev[i])G.ev[i]=await analyse(G.mv.slice(0,i));cb&&cb(Math.round(100*i/Math.max(1,G.mv.length)))}save()}
+
+// ----- visor: librería y análisis -----
+let V=null,at=0,au=null,vtok=0;const Q=Core();Q.load(Q.START);
+function openView(G,from){V=G;V.from=from;at=0;if(G.lib){if(!G.mv){Q.load(Q.START);G.mv=[];G.san=G.m.split(' ');for(const s of G.san){const m=Q.parse(s);G.mv.push(Q.uci(m));Q.make(m)}}G.ev=G.ev||[]}else at=G.mv.length;go('view');const k=++vtok;
+  if(!G.lib)(async()=>{for(let i=0;i<=G.mv.length;i++){if(k!==vtok)return;if(!G.ev[i]){const r=await analyse(G.mv.slice(0,i),()=>k!==vtok);if(!r)return;G.ev[i]=r;if(scr==='view'&&i%2===0)vdraw()}}save();if(scr==='view'&&k===vtok)vdraw()})()}
+function stopAuto(){clearInterval(au);au=null}
+function vgo(n,an){const o=at;at=clamp(n,0,V.mv.length);vdraw(an&&at===o+1?V.mv[at-1]:null);if(at!==o&&an)tick(V.san[at-1]&&V.san[at-1].includes('x'));if(V.lib&&!V.ev[at]){const n0=at,v=V;setTimeout(()=>{if(V===v&&at===n0&&scr==='view'&&!v.ev[n0])analyse(v.mv.slice(0,n0),()=>V!==v||at!==n0).then(r=>{if(r){v.ev[n0]=r;if(V===v&&at===n0&&scr==='view')vdraw()}})},150)}}
+let vflip=false;
+function vdraw(an){const G=V;if(!G)return go('menu');Q.setup(G.mv.slice(0,at));const e=G.ev[at],L=G.lib,prev=at?loss(G,at-1):null;
+  draw($('vb'),Q,{flip:vflip!==(!L&&G.me==='b'),last:G.mv[at-1],anim:typeof an==='string'?an:null,hint:!L&&prev>=5&&G.ev[at-1]?null:null});
+  const f=vflip!==(!L&&G.me==='b'),nm=w=>L?(w?G.w:G.b):(G.me==='w')===w?pname():onm(G),bar=(id,w)=>{$(id).className='pl'+(at<G.mv.length&&(Q.side===0)===w?' on':'');$(id).innerHTML=`<span class="dot" style="background:var(--p${w?'w':'b'});border-color:var(--p${w?'w':'b'}l)"></span><b>${esc(nm(w))}</b><span class="cap">${caps(Q,w)}</span>`};bar('v1',f);bar('v2',!f);
+  $('vback').textContent=t('back');$('vfs').innerHTML=fsb();$('vt').textContent=L?`${G.e||''} ${G.y||''}`.trim()||t('lib'):t('rev');
+  const B=(k,l,d)=>`<button class="b" data-n="${k}" aria-label="${l}" ${d?'disabled':''}>${ic(k)}</button>`;
+  $('vbar').innerHTML=B('a','|<',!at)+B('b','<',!at)+B(au?'stop':'auto',t(au?'stop':'auto'),at>=G.mv.length&&!au)+B('c','>',at>=G.mv.length)+B('d','>|',at>=G.mv.length)+B('flip',t('flip'));
+  $('vev').firstElementChild.style.width=(e?wp(e[0]):50)+'%';
+  let s=e?`<b>${evs(e[0])}</b> `:'…';const bs=(i)=>{const v=G.ev[i];if(!v||!v[1])return'';R.setup(G.mv.slice(0,i));const m=R.find(v[1]);return m?fig(R.san(m)):''};
+  if(!L&&at&&prev!=null&&G.ev[at-1][1]!==G.mv[at-1])s+=`<span class="mut">${(at+1>>1)+(at%2?'. ':'… ')}${fig(G.san[at-1])}${cls(prev)} · ${t('best',{m:bs(at-1)})}</span>`;else if(e&&e[1])s+=`<span class="mut">${t('best',{m:bs(at)})}</span>`;$('vi').innerHTML=s;
+  if(L)$('vn').innerHTML=`<p class="note">${esc(G.n?G.n[LG.indexOf(S.lang)]:t('mine'))}</p><p class="mut">${esc(G.r)} · ${G.mv.length+1>>1}</p>`+(G.own?`<div><button class="b" data-n="del">${t('del')}</button></div>`:'');
+  else{const two=G.opp.t==='two',X=side=>{const o=stats(G,side);return`<div class="st">${[[o.acc==null?'–':Math.round(o.acc)+'%','acc'],[o.b,'bst'],[o.i,'ina'],[o.m,'mis'],[o.g,'blu']].map(x=>`<div><b>${x[0]}</b>${t(x[1])}</div>`).join('')}</div>`},me=G.me==='w'?0:1,done=G.ev.filter(Boolean).length,tot=G.mv.length+1;
+    let pts='';for(let i=0;i<tot;i++)if(G.ev[i])pts+=` ${(i/Math.max(1,tot-1)*300).toFixed(1)},${(100-wp(G.ev[i][0])).toFixed(1)}`;const fx=G.ev.findIndex(Boolean);
+    $('vn').innerHTML=(done<tot?`<p class="mut">${t('ana',{p:Math.round(100*done/tot)})}</p>`:'')+(two?`<b>${esc(pname())}</b>${X(0)}<b>${t('p2')}</b>${X(1)}`:X(me))+`<svg class="gr" id="vg" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="${t('pwn')}"><path d="M0 50H300" stroke="var(--ln)" vector-effect="non-scaling-stroke"/><polyline points="${pts}" fill="none" stroke="var(--ac)" stroke-width="2.500" vector-effect="non-scaling-stroke"/><path d="M${at/Math.max(1,tot-1)*300} 0V100" stroke="var(--ink)" vector-effect="non-scaling-stroke"/></svg>`}
+  $('vm').innerHTML=mlist(G.san,at,L?null:i=>cls(loss(G,i)),true);const on=$('vm').querySelector('.on');if(on){const m=$('vm');m.scrollLeft=on.offsetLeft-m.offsetLeft-m.clientWidth/2;m.scrollTop=on.offsetTop-m.offsetTop-m.clientHeight/2}}
+$('vback').onclick=()=>go(V.from);
+$('view').addEventListener('click',async e=>{const p=e.target.closest('[data-p]'),n=e.target.closest('[data-n]');if(p){stopAuto();return vgo(+p.dataset.p)}
+  const g=e.target.closest('#vg');if(g){const r=g.getBoundingClientRect();return vgo(Math.round((e.clientX-r.left)/r.width*V.mv.length))}if(!n)return;const k=n.dataset.n;if(k==='auto'){au=setInterval(()=>{if(at>=V.mv.length){stopAuto();vdraw()}else vgo(at+1,true)},1300);return vgo(at+1,true)}const was=au;stopAuto();if(k==='stop')return vdraw();if(k==='a')vgo(0);if(k==='b')vgo(at-1);if(k==='c')vgo(at+1,true);if(k==='d')vgo(1e4);if(k==='flip'){vflip=!vflip;vdraw()}
+  if(k==='del'){if(await ask(t('del')+'?',[t('yes'),t('no')]))return;S.mine=S.mine.filter(x=>x.id!==V.id);save();go('lib')}});
+addEventListener('keydown',e=>{if(scr!=='view'||/INPUT|TEXTAREA/.test(e.target.tagName)||$('dlg').open)return;if(e.key==='ArrowLeft'){stopAuto();vgo(at-1)}if(e.key==='ArrowRight'){stopAuto();vgo(at+1,true)}});
+
+// ----- librería -----
+LIB.forEach(g=>g.lib=true);
+function lib(){$('lib').innerHTML=topb('lib')+`<div class="sec"><input id="lq" type="search" placeholder="${t('find')}" aria-label="${t('find')}"></div><div class="li" id="ll" style="margin-bottom:28px"></div><div class="sec nar"><label for="lp"><h3>${t('ladd')}</h3><span class="mut">${t('lpgn')}</span></label><textarea id="lp" spellcheck="false" placeholder='[White "…"] [Black "…"] 1. e4 e5 2. Nf3 …'></textarea><div><button class="b p" id="la">${t('add')}</button></div></div>`;
+  const all=[...S.mine.map(g=>({...g,lib:true,own:true})),...LIB],li=LG.indexOf(S.lang),f=()=>{const q=$('lq').value.trim().toLowerCase();$('ll').innerHTML=all.map((g,i)=>[g,i]).filter(([g])=>!q||[g.w,g.b,g.e,g.y].join(' ').toLowerCase().includes(q)).map(([g,i])=>`<button data-l="${i}"><b>${esc(g.w)} – ${esc(g.b)}</b><em>${esc(g.r)}</em><small>${esc([g.e,g.y].filter(Boolean).join(', '))}. ${esc(g.n?g.n[li]:t('mine'))}</small></button>`).join('')};f();$('lq').oninput=f;
+  $('ll').onclick=e=>{const b=e.target.closest('[data-l]');if(b)openView(all[+b.dataset.l],'lib')};
+  $('la').onclick=()=>{const x=$('lp').value,h=k=>(new RegExp('\\['+k+'\\s+"([^"]*)"').exec(x)||[])[1];let b=x.replace(/\[[A-Za-z]+\s+"[^"]*"\]/g,' ').replace(/\{[^}]*\}/g,' ').replace(/;.*$/gm,' ');while(/\([^()]*\)/.test(b))b=b.replace(/\([^()]*\)/g,' ');
+    const r=(/(1-0|0-1|1\/2-1\/2)\s*$/.exec(b.trim())||[])[1];const ts=b.replace(/\d+\.+/g,' ').replace(/\$\d+/g,' ').split(/\s+/).filter(s=>s&&!/^(1-0|0-1|1\/2-1\/2|\*|[!?]+)$/.test(s));if(!ts.length)return;R.load(R.START);const o=[];for(const s of ts){const m=R.parse(s);if(!m)return toast(t('lbad',{m:s.slice(0,12)}));o.push(R.san(m));R.make(m)}
+    S.mine.unshift({id:Date.now(),w:h('White')||'?',b:h('Black')||'?',y:((h('Date')||'').match(/^\d{4}/)||[''])[0],e:(h('Event')||h('Site')||'').replace(/^\?$/,''),r:h('Result')||r||'*',m:o.join(' ')});save();lib()}}
+
+// ----- ranking -----
+function rec(r){let w=0,l=0,d=0;for(const g of S.games)if(g.opp.t==='bot'&&g.opp.r===r){if(g.res==='1/2-1/2')d++;else if((g.res==='1-0')===(g.me==='w'))w++;else l++}return w+l+d?`${w}–${l}${d?'–'+d:''}`:''}
+function rank(){let h='',me=S.elo;const M=()=>{h+=`<button class="me" data-go="mem"><b>${me}</b><span><b>${esc(pname())}</b></span><em>${rkn(me)}</em></button>`;me=null};for(let r=3700;r>=100;r-=100){if(me&&me>=r)M();h+=`<button data-r="${r}"><b>${r}</b><span>${rv(r)}</span><em>${rec(r)||`<span class="mut" style="font-weight:450">${rkn(r)}</span>`}</em></button>`}if(me)M();
+  $('rank').innerHTML=topb('rank')+`<div class="nar"><p class="mut" style="margin-bottom:14px">${t('rk2')} ${t('cred')}</p><div class="li rk">${h}</div></div>`;const m=$('rank').querySelector('.me');if(m)setTimeout(()=>scr==='rank'&&m.scrollIntoView({block:'center'}),30)}
+$('rank').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){S.lv=+b.dataset.r;F.o='bot';save();go('setup')}});
+
+// ----- memoria -----
+function mem(){let w=0,l=0,d=0;const A=[],ph=[[],[],[]];for(const g of S.games){if(g.opp.t==='two')continue;if(g.res==='1/2-1/2')d++;else if((g.res==='1-0')===(g.me==='w'))w++;else l++;for(let i=0;i<g.mv.length;i++)if(mySide(g,i)){const x=loss(g,i);if(x==null)continue;const a=accu(x);A.push(a);ph[i<20?0:i<60?1:2].push(a)}}
+  const pm=ph.map(x=>x.length>=5?mean(x):null),lo=pm.reduce((b,x,i)=>x!=null&&(b<0||x<pm[b])?i:b,-1),H=S.hist.slice(-60).map(x=>x[1]);let gr='';if(H.length>1){const mn=Math.min(...H)-20,mx=Math.max(...H)+20;gr=`<div class="sec"><h3>${t('evo')}</h3><svg class="gr" style="cursor:default" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${H.map((v,i)=>`${i/(H.length-1)*300},${96-(v-mn)/(mx-mn)*92}`).join(' ')}" fill="none" stroke="var(--ac)" stroke-width="2.500" vector-effect="non-scaling-stroke"/></svg><div class="lv mut"><span>${H[0]}</span><span>${H[H.length-1]}</span></div></div>`}
+  const lc=LG.indexOf(S.lang),dt=x=>new Date(x).toLocaleDateString(['es','en-GB','zh-CN','ru','ca'][lc],{day:'numeric',month:'short',year:'numeric'}),rs=g=>g.opp.t==='two'?g.res:g.res==='1/2-1/2'?t('drw'):t((g.res==='1-0')===(g.me==='w')?'win':'los');
+  $('mem').innerHTML=topb('mem')+`<div class="nar">${canSave?'':`<p class="sec" style="color:var(--bad)">${t('nost')}</p>`}<div class="sec"><label for="mn"><h3>${t('name')}</h3></label><input id="mn" maxlength="24" value="${esc(S.name)}" placeholder="${t('pdef')}"></div>
+  <div class="sec st">${[[S.elo||'–','lev'],[w+l+d,'gms'],[w,'wns'],[d,'drs'],[l,'lss'],[A.length?Math.round(mean(A))+'%':'–','acc']].map(x=>`<div><b>${x[0]}</b>${t(x[1])}</div>`).join('')}</div>${gr}
+  ${lo>=0?`<div class="sec"><h3>${t('pha')}</h3><div class="bars">${['op','mi','en'].map((k,i)=>`<span>${t(k)}</span><div><i style="width:${pm[i]||0}%"></i></div><b>${pm[i]==null?'–':Math.round(pm[i])+'%'}</b>`).join('')}</div>${pm.filter(x=>x!=null).length>1?`<p>${t('tip',{p:t(['op','mi','en'][lo]).toLowerCase()})}</p>`:''}</div>`:''}
+  <div class="sec"><h3>${t('his')}</h3>${S.games.length?`<div class="li" id="hl">${S.games.map((g,i)=>`<button data-h="${i}"><b>${esc(onm(g))}${g.opp.r?' · '+g.opp.r:''}</b><em>${rs(g)}${g.d!=null?` <span class="mut">${g.d>=0?'+':''}${g.d}</span>`:''}</em><small>${dt(g.end)} · ${t(g.mode)} · ${g.mv.length+1>>1}</small></button>`).join('')}</div>`:`<p class="mut">${t('none')}</p>`}</div>
+  <div class="sec"><h3>${t('code')}</h3><p class="mut">${t('code2')}</p><textarea id="cx" readonly spellcheck="false" aria-label="${t('code')}"></textarea><div><button class="b p" id="cc">${t('copy')}</button></div><textarea id="ci" spellcheck="false" placeholder="${t('paste')}" aria-label="${t('paste')}"></textarea><div class="row"><button class="b" id="cl">${t('load')}</button><button class="b" id="cw" style="color:var(--bad)">${t('wipe')}</button></div></div></div>`;
+  $('cx').value=enc();$('mn').oninput=e=>{S.name=e.target.value.trim();save();$('cx').value=enc()};if($('hl'))$('hl').onclick=e=>{const b=e.target.closest('[data-h]');if(b)openView(S.games[+b.dataset.h],'mem')};
+  $('cc').onclick=async()=>{try{await navigator.clipboard.writeText($('cx').value);toast(t('copd'))}catch(e){$('cx').focus();$('cx').select();let k=false;try{k=document.execCommand('copy')}catch(_){}toast(t(k?'copd':'cops'))}};
+  $('cl').onclick=()=>{if(!$('ci').value.trim())return;if(dec($('ci').value)){save();loadGame();render();toast(t('cok'))}else toast(t('cbad'))};
+  $('cw').onclick=async()=>{if(await ask(t('wipq'),[t('del'),t('no')]))return;const k={lang:S.lang,light:S.light,set:S.set,snd:S.snd};S={...def(),...k};F.o=null;gen++;save();render()}}
+const b64=s=>{let o='';for(const b of new TextEncoder().encode(s))o+=String.fromCharCode(b);return btoa(o)},ub64=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)));
+const okG=g=>g&&typeof g==='object'&&Number.isFinite(g.id)&&Array.isArray(g.mv)&&g.mv.every(u=>/^[a-h][1-8][a-h][1-8][nbrq]?$/.test(u))&&g.opp&&['bot','two','cal'].includes(g.opp.t)&&(g.opp.t!=='bot'||RV[g.opp.r/100-1])&&/^[wb]$/.test(g.me)&&/^(free|help)$/.test(g.mode)&&(!g.res||/^(1-0|0-1|1\/2-1\/2)$/.test(g.res)&&TX[g.why]&&Number.isFinite(g.end));
+function enc(){return'C73.'+b64(JSON.stringify({v:1,name:S.name,elo:S.elo,hist:S.hist.slice(-60),games:S.games.slice(0,30),mine:S.mine.slice(0,30),cur:S.cur}))}
+function fixG(g){if(!okG(g)||!R.setup(g.mv))return null;R.load(R.START);const san=[];for(const u of g.mv){const m=R.find(u);san.push(R.san(m));R.make(m)}
+  const n={id:g.id,mv:g.mv,san,ev:(Array.isArray(g.ev)?g.ev:[]).map(e=>Array.isArray(e)&&Number.isFinite(e[0])&&/^([a-h][1-8][a-h][1-8][nbrq]?)?$/.test(e[1])?[e[0],e[1]]:null),opp:g.opp.t==='bot'?{t:'bot',r:+g.opp.r}:{t:g.opp.t},me:g.me,mode:g.mode,date:+g.date||g.id,bulb:+g.bulb||0,est:clamp(+g.est||800,100,2400)};if(g.res)Object.assign(n,{res:g.res,why:g.why,end:g.end});if(Number.isFinite(g.d))n.d=g.d;return n}
+function dec(x){try{const o=JSON.parse(ub64(x.trim().replace(/\s+/g,'').replace(/^C73\./,'')));if(o.v!==1||!Array.isArray(o.games))return false;const gs=o.games.map(fixG).filter(g=>g&&g.res),ids=new Set(gs.map(g=>g.id));S.name=String(o.name||'').slice(0,24);S.elo=Number.isFinite(o.elo)&&o.elo?clamp(Math.round(o.elo),100,3700):null;S.hist=(o.hist||[]).filter(h=>Array.isArray(h)&&Number.isFinite(h[0])&&Number.isFinite(h[1]));S.games=[...gs,...S.games.filter(g=>!ids.has(g.id))].sort((a,b)=>b.end-a.end).slice(0,200);
+  const mi=(o.mine||[]).filter(m=>{if(!m||typeof m.m!=='string')return false;R.load(R.START);return m.m.split(' ').every(s=>{const q=R.parse(s);if(q)R.make(q);return!!q})}).map(m=>({id:+m.id||Date.now(),w:String(m.w),b:String(m.b),y:String(m.y||''),e:String(m.e||''),r:String(m.r),m:m.m})),mid=new Set(mi.map(m=>m.id));S.mine=[...mi,...S.mine.filter(m=>!mid.has(m.id))];
+  const c=o.cur&&fixG(o.cur);S.cur=c&&!c.res?c:null;gen++;return true}catch(e){return false}}
+
+// ----- luz y colores -----
+function col(){const D={kaki:['#c9b67c','#2b2410','#1c2e68','#dbe3ff','#a3a7ae','#5e646e'],marfil:['#f7f0dc','#33291a','#2b2320','#eadfce','#d2ae7e','#94643f'],lava:['#f2dcc0','#42180c','#8c1f13','#ffd9c4','#b3aaa4','#5b524e'],mar:['#f4fbfb','#0d3b46','#0b4654','#c9f3f5','#9fd0d2','#4b8f98'],palma:['#eee6b4','#28311a','#1f4a2c','#d8f0cf','#c3cba4','#75895b'],contraste:['#fff','#000','#000','#fff','#c4c4c4','#7b7b7b']};
+  $('col').innerHTML=topb('col')+`<div class="nar"><div class="sec"><h3>${t('lig')}</h3><div class="op">${['black','dim','day'].map(k=>`<button class="b" data-c="light" data-v="${k}" aria-pressed="${S.light===k}">${t(k)}</button>`).join('')}</div></div>
+  <div class="sec"><h3>${t('pcs')}</h3><div class="op">${Object.entries(D).map(([k,c])=>`<button class="b" data-c="set" data-v="${k}" aria-pressed="${S.set===k}"><span class="sw" style="--pw:${c[0]};--pwl:${c[1]};--pb:${c[2]};--pbl:${c[3]}"><i style="background:${c[5]}">${psv(2)}</i><i style="background:${c[4]}">${psv(14)}</i></span>${t(k)}</button>`).join('')}</div></div>
+  <div class="sec"><h3>${t('snd')}</h3><div class="row"><button class="b" data-c="snd" data-v="1" aria-pressed="${S.snd}">${t('yes')}</button><button class="b" data-c="snd" data-v="" aria-pressed="${!S.snd}">${t('no')}</button></div></div>
+  <div class="sec"><h3>${t('lang')}</h3><div class="langs">${LN.map((n,i)=>`<button class="b" lang="${LG[i]}" data-lang="${LG[i]}" aria-pressed="${LG[i]===S.lang}">${n}</button>`).join('')}</div></div></div>`}
+$('col').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const k=b.dataset.c;S[k]=k==='snd'?!!b.dataset.v:b.dataset.v;save();render()});
+
+// para las apps: atrás de Android (true = ya atendido) y prueba automática
+window.C73={back(){if($('dlg').open){$('dlg').close();return true}if(fsOn){fsToggle();return true}if(scr==='menu')return false;go(scr==='view'&&V?V.from:'menu');return true},state:()=>JSON.stringify({sf:sf.st,save:canSave,screen:scr,lib:LIB.length,sq:document.querySelectorAll('#gb button').length})};
+sf.boot();loadGame();go('menu');
+}</script></body></html>

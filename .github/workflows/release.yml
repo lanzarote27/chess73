@@ -82,7 +82,9 @@ jobs:
           read -r V C < VERSION
           bash mac/build.sh "$V" "$PWD/Chess73.dmg"
           hdiutil attach -nobrowse -mountpoint /tmp/c73 Chess73.dmg
+          "/tmp/c73/Chess 73.app/Contents/MacOS/Chess73" --selftest
           "/tmp/c73/Chess 73.app/Contents/MacOS/Chess73" --selftest | tee t.txt
+          grep -q '"boots":2' t.txt
           grep -q '"lib":37' t.txt && grep -q '"save":true' t.txt && grep -q '"sf":"ok"' t.txt
       - uses: actions/upload-artifact@v4
         with: {name: dmg, path: Chess73.dmg}

@@ -647,6 +647,6 @@ function col(){const D={kaki:['#c9b67c','#2b2410','#1c2e68','#dbe3ff','#a3a7ae',
 $('col').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const k=b.dataset.c;S[k]=k==='snd'?!!b.dataset.v:b.dataset.v;save();render()});
 
 // para las apps: atrás de Android (true = ya atendido) y prueba automática
-window.C73={back(){if($('dlg').open){$('dlg').close();return true}if(fsOn){fsToggle();return true}if(scr==='menu')return false;go(scr==='view'&&V?V.from:'menu');return true},state:()=>JSON.stringify({sf:sf.st,save:canSave,screen:scr,lib:LIB.length,sq:document.querySelectorAll('#gb button').length})};
-sf.boot();loadGame();go('menu');
+window.C73={back(){if($('dlg').open){$('dlg').close();return true}if(fsOn){fsToggle();return true}if(scr==='menu')return false;go(scr==='view'&&V?V.from:'menu');return true},state:()=>JSON.stringify({boots:S.boots,sf:sf.st,save:canSave,screen:scr,lib:LIB.length,sq:document.querySelectorAll('#gb button').length})};
+S.boots=(S.boots||0)+1;save();sf.boot();loadGame();go('menu');
 }</script></body></html>

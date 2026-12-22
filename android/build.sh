@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 VER=$1 CODE=$2 OUT=$3
-BT=$(ls -d "$ANDROID_HOME"/build-tools/[0-9]* | grep -v -- - | sort -V | tail -1); JAR="$ANDROID_HOME/platforms/android-35/android.jar"
+BT=$(ls -d "$ANDROID_HOME"/build-tools/[0-9]* | grep -E '/[0-9.]+$' | sort -V | tail -1); JAR="$ANDROID_HOME/platforms/android-35/android.jar"
 rm -rf out; mkdir -p out/classes out/dex
 "$BT/aapt2" compile --dir res -o out/res.zip
 "$BT/aapt2" link -o out/base.apk -I "$JAR" --manifest AndroidManifest.xml -A assets --min-sdk-version 24 --target-sdk-version 35 --version-code "$CODE" --version-name "$VER" out/res.zip

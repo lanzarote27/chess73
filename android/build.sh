@@ -9,6 +9,6 @@ rm -rf out; mkdir -p out/classes out/dex
 "$BT/aapt2" compile --dir res -o out/res.zip
 "$BT/aapt2" link -o out/base.apk -I "$JAR" --manifest AndroidManifest.xml -A assets --min-sdk-version 24 --target-sdk-version 35 --version-code "$CODE" --version-name "$VER" out/res.zip
 javac -nowarn -source 11 -target 11 -classpath "$JAR" -d out/classes $(find java -name '*.java')
-"$BT/d8" --release --min-sdk-version 24 --lib "$JAR" --output out/dex $(find out/classes -name '*.class')
+"$BT/d8" --release --min-api 24 --lib "$JAR" --output out/dex $(find out/classes -name '*.class')
 (cd out/dex && zip -q ../base.apk classes.dex)
 "$BT/zipalign" -f 4 out/base.apk "$OUT"

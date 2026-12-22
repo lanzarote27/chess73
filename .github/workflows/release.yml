@@ -3,10 +3,13 @@ name: Compilar y lanzar
 on:
   push:
     branches: [main]
-    paths-ignore: ['README.md', 'docs/release.md', '.github/**']
+    paths-ignore: ['README.md', 'docs/release.md']
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.event_name }}
+  cancel-in-progress: true
 jobs:
   web:
     runs-on: ubuntu-latest
@@ -51,11 +54,15 @@ jobs:
           "$BT/aapt2" dump badging Chess73.apk | head -4
           l() { python3 -c "import zipfile,sys;[print(i.filename,i.CRC) for i in sorted(zipfile.ZipFile(sys.argv[1]).infolist(),key=lambda i:i.filename)]" "$1"; }
           diff <(l sin-firmar.apk) <(l Chess73.apk) && echo "El APK firmado es igual al código publicado"
+      - name: Firma temporal, solo para la prueba
+        if: github.event_name == 'push'
+        run: |
+          keytool -genkeypair -keystore /tmp/t.p12 -storepass prueba -alias t -keyalg RSA -validity 9 -dname CN=prueba
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/[0-9]* | grep -E '/[0-9.]+$' | sort -V | tail -1)
+          "$BT/apksigner" sign --ks /tmp/t.p12 --ks-pass pass:prueba --out Chess73.apk sin-firmar.apk
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch'
         with: {name: apk, path: Chess73.apk}
   android-prueba:
-    if: github.event_name == 'workflow_dispatch'
     needs: android
     runs-on: ubuntu-latest
     steps:

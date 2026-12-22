@@ -1,8 +1,9 @@
+# Al subir cambios: compila y prueba. Para publicar una versión: Actions → Compilar y lanzar → Run workflow
 name: Compilar y lanzar
 on:
   push:
     branches: [main]
-    tags: ['v*']
+    paths-ignore: ['README.md', 'docs/release.md', '.github/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -37,12 +38,12 @@ jobs:
           read -r V C < VERSION
           bash android/build.sh "$V" "$C" "$PWD/sin-firmar.apk"
       - name: Guardar para firmarlo fuera de GitHub
-        if: github.ref == 'refs/heads/main'
+        if: github.event_name == 'push'
         run: |
           mkdir /tmp/o && cp sin-firmar.apk /tmp/o/ && cd /tmp/o && git init -q -b compilacion && git add . && git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "APK sin firmar de $GITHUB_SHA"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" compilacion
       - name: Comprobar el APK firmado
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name == 'workflow_dispatch'
         run: |
           git fetch -q --depth 1 origin firmado && git show FETCH_HEAD:Chess73.apk > Chess73.apk
           BT=$(ls -d "$ANDROID_HOME"/build-tools/[0-9]* | grep -E '/[0-9.]+$' | sort -V | tail -1)
@@ -51,10 +52,10 @@ jobs:
           l() { python3 -c "import zipfile,sys;[print(i.filename,i.CRC) for i in sorted(zipfile.ZipFile(sys.argv[1]).infolist(),key=lambda i:i.filename)]" "$1"; }
           diff <(l sin-firmar.apk) <(l Chess73.apk) && echo "El APK firmado es igual al código publicado"
       - uses: actions/upload-artifact@v4
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name == 'workflow_dispatch'
         with: {name: apk, path: Chess73.apk}
   android-prueba:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'workflow_dispatch'
     needs: android
     runs-on: ubuntu-latest
     steps:
@@ -89,7 +90,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: {name: dmg, path: Chess73.dmg}
   lanzar:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'workflow_dispatch'
     needs: [android-prueba, mac]
     runs-on: ubuntu-latest
     permissions: {contents: write}
@@ -99,5 +100,6 @@ jobs:
         with: {path: d}
       - run: |
           cp index.html Chess73.html
-          gh release create "$GITHUB_REF_NAME" d/apk/Chess73.apk d/dmg/Chess73.dmg Chess73.html --title "Chess 73 $GITHUB_REF_NAME" --notes-file docs/release.md
+          read -r V C < VERSION
+          gh release create "v$V" --target "$GITHUB_SHA" d/apk/Chess73.apk d/dmg/Chess73.dmg Chess73.html --title "Chess 73 v$V" --notes-file docs/release.md
         env: {GH_TOKEN: '${{ github.token }}'}

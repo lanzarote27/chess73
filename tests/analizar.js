@@ -1,7 +1,0 @@
-// Analiza la biblioteca con el motor nativo y guarda src/evals.js. Uso: node tests/analizar.js motor ms
-const fs=require('fs'),{spawn}=require('child_process'),path=require('path');const LIB=require('../src/games.js'),c=require('../src/core.js')();const [,,ENG,MS='300']=process.argv;
-const lines=LIB.map(g=>{c.load(c.START);return g.m.split(' ').map(s=>{const m=c.parse(s),u=c.uci(m);c.make(m);return u}).join(' ')});
-const out=[];const run=(k,n)=>new Promise(r=>{const p=spawn(ENG,['an',MS]);let b='';p.stdout.on('data',d=>b+=d);p.on('close',()=>{b.trim().split('\n').forEach((l,i)=>out[k+i*n]=l);r()});p.stdin.end(lines.filter((_,i)=>i%n===k).join('\n')+'\n')});
-const J=+process.env.J||2;Promise.all([...Array(J).keys()].map(k=>run(k,J))).then(()=>{if(out.some(l=>/ILEGAL/.test(l)))throw 'ilegal';
- const o=out.map((l,i)=>l.split('|').map(x=>{const[a,u,b]=x.trim().split(/\s+/);return a+(u&&u!=='-'&&u!=='?'?u:'')+(b&&b!=='-32000'?'/'+b:'')}).join(' '));o.forEach((x,i)=>{if(x.split(' ').length!==lines[i].split(' ').length+1)throw 'longitud '+i});
- fs.writeFileSync(path.join(__dirname,'../src/evals.js'),'// Valoración de cada posición de la biblioteca: centipeones para las claras, mejor jugada y /segunda opción. Lo crea tests/analizar.js\nconst LEV='+JSON.stringify(o,null,0).replace(/","/g,'",\n"')+';\nif(typeof module!==\'undefined\')module.exports=LEV;\n');console.log('listo',o.join('').length)});

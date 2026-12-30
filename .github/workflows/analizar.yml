@@ -1,0 +1,14 @@
+name: Analizar la biblioteca
+on:
+  push:
+    branches: [analizar]
+jobs:
+  partidas:
+    runs-on: ubuntu-latest
+    strategy: {matrix: {k: [0, 1, 2, 3, 4, 5]}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -yqq stockfish >/dev/null && pip -q install chess
+          echo "uci" | /usr/games/stockfish | head -1
+          python3 tests/analizar.py /usr/games/stockfish 2500 ${{ matrix.k }} 6 < tests/biblioteca-uci.txt

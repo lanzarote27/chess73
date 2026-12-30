@@ -47,6 +47,7 @@ space:['Gana espacio con el peón.','Gains space with the pawn.','兵推进，�
 improve:['Mejora la posición de {a}.','Improves {a}.','改善{a}的位置。','Улучшает положение: {n}.','Millora la posició de {a}.','Förbättrar ställningen för {a}.'],
 onlygood:['Las demás jugadas eran claramente peores.','Every other move was clearly worse.','其他着法明显更差。','Остальные ходы заметно хуже.','Les altres jugades eren clarament pitjors.','Alla andra drag var klart sämre.'],
 wins:['Y todavía conserva la ventaja: {x}.','And the advantage holds: {x}.','优势依然保持：{x}。','Перевес сохраняется: {x}.','I encara conserva l\'avantatge: {x}.','Och fördelen består: {x}.'],
+even:['Y la posición sigue equilibrada.','And the position stays balanced.','局面依然均势。','Позиция остаётся равной.','I la posició continua equilibrada.','Och ställningen är fortfarande jämn.'],
 drop:['La valoración pasa de {x} a {y}.','The evaluation goes from {x} to {y}.','评估从 {x} 变为 {y}。','Оценка меняется с {x} на {y}.','La valoració passa de {x} a {y}.','Värderingen går från {x} till {y}.'],
 better:['Era mejor {m}.','{m} was better.','更好的是 {m}。','Лучше было {m}.','Era millor {m}.','{m} var bättre.'],
 allowmate:['Permite {m}, y el mate ya no se puede evitar.','Allows {m}, with unstoppable mate.','给了对方 {m}，将杀不可避免。','Позволяет {m} с неизбежным матом.','Permet {m}, i el mat ja no es pot evitar.','Tillåter {m} med ostoppbar matt.'],
@@ -72,10 +73,12 @@ function comment(C,u,prev,e0,e1,book,ply){
   const sanBest=e0&&e0[1]?C.san(C.find(e0[1])||m):'';C.make(m);const b1=grid(C),chk=C.chk(),over=C.over(),ek=C.king();let thr=false,reply='',rm=0;if(e1&&e1[1]){rm=C.find(e1[1]);if(rm)reply=C.san(rm)}C.undo();
   const a0=e0?s*e0[0]:0,a1=e1?s*e1[0]:a0,w0=WPC(a0),w1=WPC(a1),best=e0&&e0[1]===u,loss=!e0||!e1||best||over==='mate'?0:Math.max(0,w0-w1),sec=e0&&e0[2]!=null?WPC(s*e0[2]):null,mv=m>>14&7||pc;
   // sacrificio: lo que el rival puede ganar por la fuerza tras la jugada, descontando lo capturado
-  let off=0,osq=t;for(let q=0;q<120;q++){if(OFF(q)||!b1[q]||(b1[q]&8)!==sd||(b1[q]&7)===6)continue;const g=gain(b1,q,op);const was=q===t?0:gain(b0,q,op);if(g>off&&(q===t||g>was||g>=5&&!best===false)){off=g;osq=q}}
+  // solo cuentan capturas legales y piezas que quedan en el aire por esta jugada
+  let off=0,osq=t;const lc={};C.make(m);for(const x of C.legal()){const q=x>>7&127;if(b1[q]||x>>17===1)(lc[q]=lc[q]||[]).push(x&127)}C.undo();
+  const pt=prev?C.sq(prev.slice(2,4)):-1;for(const q0 in lc){const q=+q0;if(!b1[q]||(b1[q]&8)!==sd||(b1[q]&7)===6)continue;const f1=lc[q].sort((x,y)=>VAL[b1[x]&7]-VAL[b1[y]&7])[0],c2=b1.slice();c2[q]=c2[f1];c2[f1]=0;const g=VAL[b1[q]&7]-gain(c2,q,sd),was=q===t?0:gain(b0,q,op);if(g>off&&(q===t||g>was||g>=4&&atkers(b0,q,op).includes(pt)&&cap!==5)){off=g;osq=q}}
   const net=off-(cap?VAL[cap]:0)-(m>>14&7?VAL[mv]-1:0),sac=over!=='mate'&&net>=2&&(b1[osq]&7)>1;
   let k;if(nl===1)k='only';else if(over==='mate')k=sac?'brilliant':'best';else if(book&&loss<6)k='book';else if(!e0||!e1)k='good';
-  else if(sac&&loss<2.5&&w1>=48&&(a0<700||a1>=9999)&&!(sec>97))k='brilliant';
+  else if(sac&&loss<2.5&&w1>=48&&(a0<700||a1>=9999)&&!(sec>97)&&(ply>13||a1>120))k='brilliant';
   else if(loss<1.5&&sec!=null&&w0-sec>=13&&!wasRec&&!inchk&&w1>25&&!(cap&&gain(b0,t,sd)>=3&&!sac))k='great';
   else if(best||loss<.4)k='best';else if(loss<2)k='excellent';else if(loss<5)k='good';else if(loss<10)k='inacc';else if(loss<20)k='mistake';else k='blunder';
   if(['inacc','mistake','blunder'].includes(k)&&nl>1&&w0<4)k='good';
@@ -100,7 +103,7 @@ function comment(C,u,prev,e0,e1,book,ply){
       else if((pc===2||pc===3)&&(f>>4)===(sd?0:7)&&ply<30&&!cap)P('dev',{a:n});else if(pc===1&&ply<24&&[51,52,67,68].includes(t))P('center');
       else if(pc===2&&r<=4&&r>=2&&(sd?[-15,-17]:[15,17]).some(d=>!OFF(t+d)&&b1[t+d]===1+sd)&&![-1,1].some(d=>{for(let q=t+d+(sd?16:-16);!OFF(q);q+=sd?16:-16)if(b1[q]===1+op)return true;return false}))P('outpost');
       else if(pc===6&&hv<30&&fl!==2&&!inchk)P('kact');else if(pc>1&&pc<6&&!cap&&dist(t,ek)<dist(f,ek)&&dist(t,ek)<5&&ply>14)P('near',{a:n});else if(pc===1&&!T.length)P('space');else if(!T.length)P('improve',{a:n,n})}}
-  if(k==='book'&&T.length<2)P('theory');if(k==='great')P('onlygood');if(k==='brilliant'&&a1<9999&&T.length<4)P('wins',{x:e1[0]});
+  if(k==='book'&&T.length<2)P('theory');if(k==='great')P('onlygood');if(k==='brilliant'&&a1<9999&&T.length<4)P(a1>=60?'wins':'even',{x:e1[0]});
   if(bad){if(a0>=9999&&a1<9999)P('missmate',{m:sanBest});if(a1<=-9999)P('allowmate',{m:reply});else if(rm){const rt=rm>>7&127,rc=b1[rt]&7;if(rc&&gain(b1,rt,op)>=1&&rc>1)P('allowwin',{m:reply,a:rc-1,n:rc-1});else P('allow',{m:reply})}if(a0<9999&&sanBest)P('better',{m:sanBest});P('drop',{x:e0[0],y:e1[0]})}
   return{k,tx:T.slice(0,bad?5:4),loss}}
 const dist=(a,b)=>Math.max(Math.abs((a>>4)-(b>>4)),Math.abs((a&7)-(b&7)));

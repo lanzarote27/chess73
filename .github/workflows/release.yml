@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: node tests/rules.js && bash build.sh && git diff --exit-code index.html
+      - run: node tests/rules.js && node tests/nivel.js && bash build.sh && git diff --exit-code index.html
       - name: Stockfish 10 (GPL) para jugar sin internet
         run: |
           mkdir -p assets && cp index.html docs/icon.png assets/
@@ -94,7 +94,7 @@ jobs:
           "/tmp/c73/Chess 73.app/Contents/MacOS/Chess73" --selftest
           "/tmp/c73/Chess 73.app/Contents/MacOS/Chess73" --selftest | tee t.txt
           grep -q '"boots":2' t.txt
-          grep -q '"lib":37' t.txt && grep -q '"save":true' t.txt && grep -q '"sf":"ok"' t.txt
+          grep -q '"lib":73' t.txt && grep -q '"lev":73' t.txt && grep -q '"eng":2' t.txt && grep -q '"save":true' t.txt && grep -q '"sf":"ok"' t.txt
       - uses: actions/upload-artifact@v4
         with: {name: dmg, path: Chess73.dmg}
   lanzar:

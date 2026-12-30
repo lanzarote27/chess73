@@ -4,10 +4,10 @@
 
 # Chess 73
 
-**Upload from Lanzarote**
+**Upload from Lanzarote** · By @lanzarotedj
 
-Entrena ajedrez en español, inglés, chino, ruso y catalán.<br>
-*A free chess trainer in Spanish, English, Chinese, Russian and Catalan.*
+Entrena ajedrez en español, inglés, chino, ruso, catalán y sueco.<br>
+*A free chess trainer in Spanish, English, Chinese, Russian, Catalan and Swedish.*
 
 ### [▶ Jugar ahora / Play now](https://lanzarote27.github.io/chess73/)
 
@@ -19,21 +19,23 @@ Entrena ajedrez en español, inglés, chino, ruso y catalán.<br>
 
 ## Qué tiene
 
-- **Tu primera partida mide tu nivel.** Un robot se adapta a ti y no abusa si va ganando.
+- **Tu nivel en 3 partidas.** Un robot se adapta a ti y después el juego te recomienda rival.
 - **Sin ayuda:** el análisis aparece al terminar. **Con ayuda:** un «?» si la jugada no fue precisa y una bombilla con la mejor.
 - **37 rivales de 100 a 3700**, con nombres de lugares de Lanzarote.
-- **37 partidas famosas**, de La Inmortal (1851) a AlphaZero (2017), y puedes añadir las tuyas en PGN.
+- **73 partidas famosas**, de Greco (1620) a AlphaZero (2017), con **cada jugada explicada**: brillante, genial, error… y por qué. También puedes añadir las tuyas en PGN.
+- **Tablero 3D** que se gira con el dedo o el ratón.
 - **Memoria de jugador:** nivel, historial, precisión por fase y un código para pasar tus datos a otro dispositivo.
-- **6 combinaciones de color y 3 modos de luz.** Sin cuentas y sin anuncios.
+- **14 combinaciones de color y 9 luces.** Sin cuentas y sin anuncios.
 
 ## In English
 
-- **Your first game measures your level** against a robot that adapts to you.
+- **Your level in 3 games** against a robot that adapts to you; then the game recommends rivals.
 - **No help:** full analysis after the game. **With help:** a "?" when a move is imprecise, and a bulb that shows the best one.
-- **37 rivals from 100 to 3700** and **37 famous games** to replay, plus your own PGNs.
+- **37 rivals from 100 to 3700**.
+- **73 famous games with every move explained** (brilliant, great, blunder… and why) on a flat or **3D board**, plus your own PGNs.
 - **Player memory:** level, history, accuracy by phase and a transfer code. No accounts, no ads.
 
-Los niveles son una escala propia y orientativa, no un Elo oficial. *Levels are the game's own approximate scale, not official Elo.*
+Los robots de 1000 a 2800 están ajustados con partidas contra Stockfish con Elo limitado. Aun así, los niveles son orientativos, no un Elo oficial. *Robots from 1000 to 2800 were calibrated against Elo-limited Stockfish; levels remain approximate, not official Elo.*
 
 ## Instalar / Install
 
@@ -43,12 +45,16 @@ Los niveles son una escala propia y orientativa, no un Elo oficial. *Levels are 
 
 **iPhone:** abre [la web](https://lanzarote27.github.io/chess73/) en Safari y elige Compartir → Añadir a pantalla de inicio. / *Open the web version in Safari, then Share → Add to Home Screen.*
 
-## Para añadir partidas / Adding games
+## Para programadores / For developers
 
-Edita `src/games.js`, ejecuta `bash build.sh` y comprueba con `node tests/rules.js`.
+- `bash build.sh` une `src/` en `index.html`. Con `MOTOR=1` recompila el motor de `engine/engine.c` a WebAssembly.
+- `node tests/rules.js` comprueba las reglas y las 73 partidas; `node tests/nivel.js`, el cálculo del nivel; `tests/ui.js`, la interfaz.
+- Para añadir partidas a la biblioteca: edita `src/games.js` y añade su análisis a `src/evals.js` (se crea con `tests/analizar.py`).
 
 ## Créditos / Credits
 
-Motor propio hasta el nivel 1900. Desde 2000 juega [Stockfish 10](https://stockfishchess.org) en su versión [stockfish.js](https://github.com/nmrugg/stockfish.js), software libre con licencia GPL v3, que funciona como programa aparte. Su licencia va incluida en las apps y su código fuente está en esos enlaces.
+Motor propio, escrito en C, hasta el nivel 2800. Desde 2900 juega [Stockfish 10](https://stockfishchess.org) en su versión [stockfish.js](https://github.com/nmrugg/stockfish.js), software libre con licencia GPL v3, que funciona como programa aparte. Su licencia va incluida en las apps y su código fuente está en esos enlaces.
 
-BY LANZAROTE
+Las valoraciones de las 73 partidas se calcularon con Stockfish (dos de ellas, con el motor propio); las explicaciones las escribe el juego.
+
+By @lanzarotedj · Lanzarote

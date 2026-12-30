@@ -64,7 +64,7 @@ hi0:['Juega 3 partidas y sabrás tu nivel.','Play 3 games to find out your level
 hi1:['Llevas {i} de 3 partidas para saber tu nivel.','{i} of 3 games played to find your level.','已完成 {i}/3 局定级赛。','Сыграно {i} из 3 партий для определения уровня.','Portes {i} de 3 partides per saber el teu nivell.','{i} av 3 partier spelade för att hitta din nivå.'],
 cal:['Medir mi nivel','Find my level','定级赛','Определить уровень','Mesura el meu nivell','Hitta min nivå'],
 cal2:['Partida {i} de 3. El robot se adapta a ti','Game {i} of 3. The robot adapts to you','第 {i}/3 局，机器人会适应你','Партия {i} из 3. Робот подстраивается','Partida {i} de 3. El robot s\'adapta a tu','Parti {i} av 3. Roboten anpassar sig efter dig'],
-prov:['Nivel provisional. Faltan {i} partidas para mostrarlo.','{i} more games until your level is shown.','再下 {i} 局即可显示等级分。','До показа уровня осталось партий: {i}.','Falten {i} partides per mostrar el teu nivell.','{i} partier kvar tills din nivå visas.'],
+prov:['Partidas que faltan para ver tu nivel: {i}.','Games left until your level is shown: {i}.','还需 {i} 局即可显示等级分。','Осталось партий до показа уровня: {i}.','Partides que falten per veure el teu nivell: {i}.','Partier kvar tills din nivå visas: {i}.'],
 recm:['Recomendado','Recommended','推荐对手','Рекомендуемый','Recomanat','Rekommenderad'],
 recm2:['{n} · {e}. Elegido por tu nivel y tus últimas partidas','{n} · {e}. Chosen from your level and recent games','{n} · {e}，根据你的水平和近期对局选择','{n} · {e}. Подобран по вашему уровню и последним партиям','{n} · {e}. Triat pel teu nivell i les últimes partides','{n} · {e}. Vald efter din nivå och dina senaste partier'],
 bot:['Elegir robot','Choose a robot','选择机器人','Выбрать робота','Tria un robot','Välj robot'],
@@ -73,7 +73,7 @@ v3:['Vista 3D','3D view','3D 视图','3D-вид','Vista 3D','3D-vy'],v2:['Vista 
 cw:['Frente','Front','正面','Спереди','Davant','Framifrån'],cl:['Bajo','Low','低角度','Снизу','Baix','Lågt'],cs:['Lado','Side','侧面','Сбоку','Costat','Sidan'],ct:['Arriba','Top','俯视','Сверху','Dalt','Ovanifrån'],cb:['Detrás','Behind','背面','Сзади','Darrere','Bakifrån'],cr:['Girar solo','Auto-rotate','自动旋转','Вращение','Gira sol','Snurra'],
 drag:['Arrastra para girar. Usa dos dedos o la rueda para acercar.','Drag to rotate. Pinch or scroll to zoom.','拖动旋转，双指或滚轮缩放。','Тяните, чтобы вращать. Щипок или колесо — масштаб.','Arrossega per girar. Fes servir dos dits o la roda per acostar.','Dra för att vrida. Nyp eller rulla för att zooma.'],
 key:['Momentos clave','Key moments','关键时刻','Ключевые моменты','Moments clau','Nyckelögonblick'],nkey:['Siguiente momento clave','Next key moment','下一个关键时刻','Следующий ключевой момент','Moment clau següent','Nästa nyckelögonblick'],
-cred:['Hasta 2600 juega el motor propio de Chess 73. Los rivales desde 2700 usan Stockfish 10 (software libre, GPL).','Up to 2600 the rivals use Chess 73\'s own engine. From 2700 they use Stockfish 10 (free software, GPL).','2600 分及以下使用 Chess 73 自有引擎，2700 分以上使用 Stockfish 10（GPL 自由软件）。','До 2600 играет собственный движок Chess 73, от 2700 — Stockfish 10 (свободное ПО, GPL).','Fins a 2600 juga el motor propi de Chess 73. Els rivals des de 2700 fan servir Stockfish 10 (programari lliure, GPL).','Upp till 2600 spelar Chess 73:s egen motor. Från 2700 används Stockfish 10 (fri programvara, GPL).'],
+cred:['Hasta 2800 juega el motor propio de Chess 73. Los rivales desde 2900 usan Stockfish 10 (software libre, GPL).','Up to 2800 the rivals use Chess 73\'s own engine. From 2900 they use Stockfish 10 (free software, GPL).','2800 分及以下使用 Chess 73 自有引擎，2900 分以上使用 Stockfish 10（GPL 自由软件）。','До 2800 играет собственный движок Chess 73, от 2900 — Stockfish 10 (свободное ПО, GPL).','Fins a 2800 juga el motor propi de Chess 73. Els rivals des de 2900 fan servir Stockfish 10 (programari lliure, GPL).','Upp till 2800 spelar Chess 73:s egen motor. Från 2900 används Stockfish 10 (fri programvara, GPL).'],
 sunset:['Atardecer','Sunset','日落','Закат','Capvespre','Solnedgång'],sea:['Mar de noche','Night sea','夜海','Ночное море','Mar de nit','Natthav'],forest:['Bosque','Forest','森林','Лес','Bosc','Skog'],volcano:['Volcán','Volcano','火山','Вулкан','Volcà','Vulkan'],neon:['Neón','Neon','霓虹','Неон','Neó','Neon'],sand:['Arena','Sand','沙滩','Песок','Sorra','Sand'],
 naranja:['Naranja y carbón','Orange and coal','橙与炭','Оранжевый и уголь','Taronja i carbó','Orange och kol'],hielo:['Hielo y noche','Ice and night','冰与夜','Лёд и ночь','Gel i nit','Is och natt'],cereza:['Rosa y cereza','Pink and cherry','粉与樱桃','Розовый и вишня','Rosa i cirera','Rosa och körsbär'],lavanda:['Lavanda y uva','Lavender and grape','薰衣草与葡萄','Лаванда и виноград','Lavanda i raïm','Lavendel och druva'],esmeralda:['Menta y esmeralda','Mint and emerald','薄荷与祖母绿','Мята и изумруд','Menta i maragda','Mynta och smaragd'],oro:['Oro y plata','Gold and silver','金与银','Золото и серебро','Or i plata','Guld och silver'],cafe:['Crema y café','Cream and coffee','奶油与咖啡','Сливки и кофе','Crema i cafè','Grädde och kaffe'],electrico:['Eléctrico','Electric','电光','Электрик','Elèctric','Elektrisk']
 });
@@ -109,12 +109,14 @@ const ic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 
 // ===== MOTORES =====
 // ajustes del motor propio medidos contra Stockfish con Elo calibrado: [nivel, posiciones, ruido, despistes]
-const LVT=/*LVT*/[[40,0,420,.38],[280,0,300,.28],[455,0,210,.2],[625,300,170,.15],[760,600,135,.11],[1000,1200,105,.08],[1250,2500,80,.055],[1450,5000,60,.035],[1650,10000,44,.02],[1900,50000,19,.004],[2150,150000,8,0],[2400,400000,3,0]]/*FIN*/;
-function lvp(r){r=clamp(r,LVT[0][0],LVT[LVT.length-1][0]);let i=1;while(i<LVT.length-1&&LVT[i][0]<r)i++;const a=LVT[i-1],b=LVT[i],k=(r-a[0])/(b[0]-a[0]),L=(x,y)=>x+(y-x)*k;return[Math.round(Math.exp(L(Math.log(a[1]+60),Math.log(b[1]+60)))-60),L(a[2],b[2]),L(a[3],b[3])]}
+const LVT=/*LVT*/[[80,0,420,.38],[265,0,300,.28],[480,0,210,.2],[650,300,170,.15],[830,600,135,.11],[1040,1200,105,.08],[1250,2500,80,.055],[1450,5000,60,.035],[1640,10000,44,.02],[1780,22000,30,.01],[1900,50000,19,.004]]/*FIN*/;
+const LVN=/*LVN*/[[1950,3900],[2230,12000],[2480,35000],[2680,100000],[2870,700000]]/*FIN*/; // desde 1950: búsqueda completa con límite de posiciones
+function lvp(r){const L=(x,y,k)=>x+(y-x)*k;if(r>=1950){r=Math.min(r,2870);let i=1;while(i<LVN.length-1&&LVN[i][0]<r)i++;const a=LVN[i-1],b=LVN[i],k=(r-a[0])/(b[0]-a[0]);return[Math.round(Math.exp(L(Math.log(a[1]),Math.log(b[1]),k))),-1,0]}
+  r=clamp(r,LVT[0][0],LVT[LVT.length-1][0]);let i=1;while(i<LVT.length-1&&LVT[i][0]<r)i++;const a=LVT[i-1],b=LVT[i],k=(r-a[0])/(b[0]-a[0]);return[Math.max(0,Math.round(Math.exp(L(Math.log(a[1]+60),Math.log(b[1]+60),k))-60)),L(a[2],b[2],k),L(a[3],b[3],k)]}
 const WSRC=()=>`const C=(${Core.toString()})();let W=null,X;const B=Uint8Array.from(atob(${JSON.stringify(typeof WASM==='undefined'?'':WASM)}),c=>c.charCodeAt(0));const rdy=WebAssembly.instantiate(B,{e:{now:()=>performance.now()}}).then(r=>{W=r.instance.exports;W.newgame();W.clear();W.seed(Math.random())}).catch(()=>{W=null});
 const nm=s=>String.fromCharCode(97+(s&7))+(8-(s>>4)),U=m=>m?nm(m&127)+nm(m>>7&127)+(m>>14&7?' pnbrq'[m>>14&7]:''):'',cl=v=>Math.abs(v)>29000?Math.sign(v)*10000:v;
 onmessage=async e=>{await rdy;const j=e.data;if(W){W.newgame();let ok=true;for(const u of j.mv)if(!W.push((8-u[1])*16+u.charCodeAt(0)-97,(8-u[3])*16+u.charCodeAt(2)-97,u[4]?' pnbrq'.indexOf(u[4]):0)){ok=false;break}
-if(ok){let m;if(j.lv)m=W.human(j.lv[0],j.lv[1],j.lv[2],j.soft?140:0);else m=W.think(j.ms,j.sec?1:0);const o=new Int32Array(W.memory.buffer,W.outp(),5);return postMessage({best:U(m),cp:cl(o[1]),d:o[2],sec:!j.lv&&j.sec&&o[4]>-31000?cl(o[4]):null})}}
+if(ok){let m;if(j.lv&&j.lv[1]<0){m=W.thinkn(j.lv[0],1);const o=new Int32Array(W.memory.buffer,W.outp(),5);if(o[3]&&o[1]<9000&&o[1]-o[4]<12&&Math.random()<.35)m=o[3];return postMessage({best:U(m),cp:cl(o[1])})}else if(j.lv)m=W.human(j.lv[0],j.lv[1],j.lv[2],j.soft?140:0);else m=W.think(j.ms,j.sec?1:0);const o=new Int32Array(W.memory.buffer,W.outp(),5);return postMessage({best:U(m),cp:cl(o[1]),d:o[2],sec:!j.lv&&j.sec&&o[4]>-31000?cl(o[4]):null})}}
 C.setup(j.mv);postMessage(j.r?C.human(j.r,j.soft):C.think(j.ms))}`;
 const own=(()=>{let w=null,q=[],busy=null,local=null;
   try{w=new Worker(URL.createObjectURL(new Blob([WSRC()],{type:'text/javascript'})));
@@ -140,10 +142,9 @@ async function analyse(mv,dead){R.setup(mv);const o=R.over();if(o)return[o==='ma
 let book;function bookMove(san){if(!book){book=LIB.map(g=>g.m.split(' ').slice(0,10))}const o=book.filter(b=>b.length>san.length&&san.every((s,i)=>b[i]===s));return o.length?o[Math.random()*o.length|0][san.length]:null}
 async function botMove(G,dead){const r=G.opp.r||G.est||800,mv=G.mv;
   if(r>=900&&mv.length<10&&Math.random()<.85){const b=bookMove(G.san);if(b){R.setup(mv);const m=R.parse(b);if(m)return R.uci(m)}}
-  if(r<2500||G.opp.t==='cal')return(await own({mv,r,soft:G.opp.t==='cal'},dead)||{}).best;
-  if(r<2700)return(await own({mv,ms:r<2600?110:240},dead)||{}).best;
-  if(sf.st==='ok'){const k=(r-2700)/1000,x=await sf.go({mv,sk:Math.min(20,Math.round(12+k*9)),ms:Math.round(200+k*k*3800)},dead);if(x)return x.best}
-  return(await own({mv,ms:Math.min(3500,700+(r-2700)*2.8)},dead)||{}).best}
+  if(r<2900||G.opp.t==='cal')return(await own({mv,r,soft:G.opp.t==='cal'},dead)||{}).best;
+  const k=(r-2900)/800;if(sf.st==='ok'){const x=await sf.go({mv,sk:20,ms:Math.round(120*(33**k))},dead);if(x)return x.best}
+  return(await own({mv,ms:Math.round(1200+2300*k)},dead)||{}).best}
 
 // ===== CÁLCULOS =====
 const wp=c=>100/(1+Math.exp(-.00368208*clamp(c,-1000,1000)));
@@ -154,7 +155,9 @@ const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 const mySide=(G,i)=>G.opp.t==='two'||(i%2===0)===(G.me==='w');
 function stats(G,side){const o={n:0,b:0,i:0,m:0,g:0},A=[];for(let i=0;i<G.mv.length;i++){if(i%2!==side)continue;const l=loss(G,i);if(l==null)continue;A.push(accu(l));if(G.ev[i][1]===G.mv[i])o.b++;const c=cls(l);if(c==='?!')o.i++;if(c==='?')o.m++;if(c==='??')o.g++}o.acc=mean(A);return o}
 function acpl(G){const L=[];for(let i=0;i<G.mv.length;i++)if(mySide(G,i)){const a=G.ev[i],b=G.ev[i+1];if(a&&b){const s=i%2?-1:1;L.push(a[1]===G.mv[i]?0:clamp(s*(clamp(a[0],-1000,1000)-clamp(b[0],-1000,1000)),0,500))}}return L}
-const qelo=a=>/*QE*/3000*Math.exp(-.012*a)/*FIN*/;
+// nivel que corresponde a la pérdida media por jugada, medido con miles de jugadas de los robots
+const QT=[[0,2700],[4,2400],[10,2150],[18.4,1900],[23.4,1780],[33.5,1640],[46.6,1450],[57.1,1250],[67.9,1040],[86.9,830],[107,480],[133,80],[500,80]];
+function qelo(a){let i=1;while(i<QT.length-1&&QT[i][0]<a)i++;const x=QT[i-1],y=QT[i];return x[1]+(y[1]-x[1])*(a-x[0])/(y[0]-x[0])}
 function levelFrom(G,base,prior){const L=acpl(G);return Math.round(((base||800)*prior+(L.length?qelo(mean(L)):0)*L.length)/(prior+L.length))}
 // nivel: creencia (media mu, duda sd) que cada partida corrige. Una sorpresa grande aumenta la duda y mueve más el nivel
 function bayes(rt,opp,sc,q,qsd){let{mu,sd}=rt;sd=Math.sqrt(sd*sd+35*35);const pe=1/(1+10**((opp-mu)/400));if(Math.abs(sc-pe)>.8)sd=Math.max(sd*1.5,230);let W=0,A=0,B=0;for(let r=100;r<=3700;r+=10){const p=1/(1+10**((opp-r)/400)),l=-((r-mu)**2)/(2*sd*sd)+sc*Math.log(p)+(1-sc)*Math.log(1-p)-(q?((r-q)**2)/(2*qsd*qsd):0),w=Math.exp(l+20);W+=w;A+=w*r;B+=w*r*r}const m=A/W;return{mu:clamp(m,100,3700),sd:clamp(Math.sqrt(Math.max(0,B/W-m*m)),75,500)}}
@@ -209,7 +212,7 @@ function setup(){if(!F.o||(F.o==='cal'&&S.pl>=3)||(F.o==='recm'&&S.pl<3))F.o=S.p
   ${F.o==='two'?'':`<div class="sec"><h3>${t('colr')}</h3><div class="op">${B('c','w','first')}${B('c','b','second')}${B('c','r','rnd')}</div></div>`}
   <button class="b p" id="gost" style="width:100%;min-height:58px;font-size:18px">${t('start')}</button></div>`;
   $('pn').oninput=e=>{S.name=e.target.value.trim();save()};if(F.o==='bot'){$('lr').oninput=e=>{S.lv=+e.target.value;save();sfUI()};sfUI()}$('gost').onclick=startGame}
-function sfUI(){if(scr!=='setup'||!$('lr'))return;$('ln').textContent=rv(S.lv)+' · '+rkn(S.lv);$('le').textContent=S.lv;$('lsf').textContent=S.lv<2700?'':t(sf.st==='ok'?'sfok':sf.st==='no'?'sfno':'sfw')}
+function sfUI(){if(scr!=='setup'||!$('lr'))return;$('ln').textContent=rv(S.lv)+' · '+rkn(S.lv);$('le').textContent=S.lv;$('lsf').textContent=S.lv<2900?'':t(sf.st==='ok'?'sfok':sf.st==='no'?'sfno':'sfw')}
 const rkn=r=>{const s=t('pc').split(',')[r<700?0:r<1300?1:r<1900?2:r<2500?3:r<3100?4:5];return s[0].toUpperCase()+s.slice(1)};
 $('setup').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const v=b.dataset.v;if(b.dataset.f==='m')S.mode=v;else F[b.dataset.f]=v;save();setup()});
 async function startGame(){if(S.cur&&S.cur.mv.length&&await ask(t('newq'),[t('yes'),t('no')]))return;
@@ -225,7 +228,7 @@ let pend=new Set();
 function pump(){const G=S.cur;if(!G)return;for(let i=0;i<=G.mv.length;i++){const k=gen+':'+i;if(G.ev[i]||pend.has(k))continue;pend.add(k);const d=dead(G.id,i);analyse(G.mv.slice(0,i),d).then(r=>{pend.delete(k);if(!r)return;if(d()){if(G.res&&!G.ev[i])G.ev[i]=r;return}G.ev[i]=r;if(G.opp.t==='cal')G.est=clamp(levelFrom(G,G.e0,9),100,2400);save();if(scr==='game'&&G.mode==='help')gdraw()})}}
 async function nextTurn(){const G=S.cur;if(!G)return;const o=P.over();if(o)return finish(o==='mate'?(P.side?'1-0':'0-1'):'1/2-1/2',o);
   if(G.opp.t==='two'||(P.side===0)===(G.me==='w'))return;
-  thinking=true;gdraw();const g=gen,t0=Date.now(),u=await botMove(G,()=>g!==gen);if(g!==gen)return;const w=(G.opp.r>=2500?300:500+Math.random()*900)-(Date.now()-t0);if(w>0)await new Promise(r=>setTimeout(r,w));if(g!==gen)return;thinking=false;const m=(u&&P.find(u))||P.legal()[0];play(m,true)}
+  thinking=true;gdraw();const g=gen,t0=Date.now(),u=await botMove(G,()=>g!==gen);if(g!==gen)return;const w=(G.opp.r>=2500?350:500+Math.random()*900)-(Date.now()-t0);if(w>0)await new Promise(r=>setTimeout(r,w));if(g!==gen)return;thinking=false;const m=(u&&P.find(u))||P.legal()[0];play(m,true)}
 function play(m,an){const G=S.cur,u=P.uci(m),x=P.at(m>>7&127);G.san.push(P.san(m));P.make(m);G.mv.push(u);sel=-1;hint='';save();tick(x);pump();gdraw(an?u:null);nextTurn()}
 function lastMine(G){for(let i=G.mv.length-1;i>=0;i--)if(mySide(G,i))return i;return-1}
 function gdraw(an){const G=S.cur;if(!G)return go('menu');const last=G.mv[G.mv.length-1],H=G.mode==='help';let q='';if(H){const i=lastMine(G);if(i>=0&&i>=G.mv.length-2){const l=loss(G,i);if(l>=5&&(i===G.mv.length-1||G.mv[i+1].slice(2,4)!==G.mv[i].slice(2,4)))q=G.mv[i].slice(2,4)}}
@@ -284,7 +287,7 @@ function vdraw(an){const G=V;if(!G)return go('menu');Q.setup(G.mv.slice(0,at));c
   const g3=is3();$('v3').hidden=$('vcam').hidden=!g3;$('vb').hidden=g3;
   if(g3){const h={};if(last)h[last.slice(0,2)]=h[last.slice(2,4)]=K?K[1]:'#e3c14b';B3.set(Q,h,anim);B3.show(true);camUI()}else{if(B3)B3.show(false);draw($('vb'),Q,{flip:f,last,anim,mk:K&&c.k!=='book'?[last.slice(2,4),K[0],K[1]]:null})}
   const nm=w=>L?(w?G.w:G.b):(G.me==='w')===w?pname():onm(G),bar=(id,w)=>{$(id).className='pl'+(at<G.mv.length&&(Q.side===0)===w?' on':'');$(id).innerHTML=`<span class="dot" style="background:var(--p${w?'w':'b'});border-color:var(--p${w?'w':'b'}l)"></span><b>${esc(nm(w))}</b><span class="cap">${caps(Q,w)}</span>`};bar('v1',f);bar('v2',!f);
-  $('vback').textContent=t('back');$('vfs').innerHTML=(b3no?'':`<button class="b" data-n="3d" aria-pressed="${g3}" aria-label="${t(g3?'v2':'v3')}" title="${t(g3?'v2':'v3')}">3D</button> `)+fsb();$('vt').textContent=L?`${G.e||''} ${G.y||''}`.trim()||t('lib'):t('rev');
+  $('vback').textContent=t('back');$('vfs').innerHTML=(b3no?'':`<button class="b fsb" data-n="3d" aria-pressed="${g3}" aria-label="${t(g3?'v2':'v3')}" title="${t(g3?'v2':'v3')}">3D</button>`)+fsb();$('vt').textContent=L?`${G.e||''} ${G.y||''}`.trim()||t('lib'):t('rev');
   const B=(k,l,d)=>`<button class="b" data-n="${k}" aria-label="${l}" ${d?'disabled':''}>${ic(k)}</button>`;
   $('vbar').innerHTML=B('a','|<',!at)+B('b','<',!at)+B(au?'stop':'auto',t(au?'stop':'auto'),at>=G.mv.length&&!au)+B('c','>',at>=G.mv.length)+B('d','>|',at>=G.mv.length)+B('flip',t('flip'));
   $('vev').firstElementChild.style.width=(e?wp(e[0]):50)+'%';

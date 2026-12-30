@@ -9,4 +9,4 @@ for i in $(seq 30); do sleep 3; L=$(adb logcat -d -s CHESS73:I | grep SELFTEST) 
 adb exec-out screencap -p > android.png
 echo "$L"
 [ -n "$L" ] || { adb shell pidof io.github.lanzarote27.chess73; adb shell dumpsys window | grep mCurrentFocus; adb logcat -d | grep -iE "AndroidRuntime|chromium|chess73|WebView" | tail -60; }
-echo "$L" | tr -d '\\' | grep '"sf":"ok"' | grep '"save":true' | grep -E '"boots":[2-9]' | grep -q '"lib":37'
+echo "$L" | tr -d '\\' | grep '"sf":"ok"' | grep '"save":true' | grep -E '"boots":[2-9]' | grep '"lib":73' | grep '"lev":73' | grep -q '"eng":2'

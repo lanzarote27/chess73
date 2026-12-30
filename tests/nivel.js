@@ -1,0 +1,5 @@
+// El nivel debe reaccionar con sentido: perder la primera no hunde, y ganar a alguien mucho mejor sube bastante
+const s=require('fs').readFileSync(__dirname+'/../src/app.js','utf8'),i=s.indexOf('function bayes('),f=s.slice(i,s.indexOf('\n',i));const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));const bayes=eval('('+f.replace('function bayes','function')+')');
+const run=(t,l,ini={mu:900,sd:420})=>{let r=ini;console.log(t+': '+l.map(([o,x,q])=>{r=bayes(r,o,x,q||0,q?330:1e3);return`${x?x===1?'gana':'tablas':'pierde'} a ${o} → ${Math.round(r.mu)}`}).join(', '));return r.mu};
+const a=run('pierde la 1.ª y gana a 2000',[[1000,0],[2000,1]]),b=run('nivel 1100 hecho y gana a 2000',[[2000,1]],{mu:1100,sd:110});run('principiante',[[900,0,500],[600,0,450],[500,1,500]]);run('fuerte',[[1000,1,1900],[1700,1,1800],[2000,.5,1900]]);const c=run('normal gana a igual',[[1400,1]],{mu:1400,sd:90}),d=run('normal pierde con igual',[[1400,0]],{mu:1400,sd:90});
+if(!(a>1450&&b>1250&&c-1400>8&&c-1400<45&&1400-d<45))throw 'nivel raro';console.log('OK nivel');

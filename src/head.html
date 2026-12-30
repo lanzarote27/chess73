@@ -1,22 +1,23 @@
 <!DOCTYPE html>
 <html lang="es" data-light="black" data-set="kaki"><head><meta charset="utf-8">
 <title>Chess 73</title>
-<meta name="claude:search" content="Chess 73 is a playable chess trainer. You play robots rated 100 to 3700 or a friend on the same screen, with or without help, review each game afterwards, and replay a library of 37 famous games. Black screen with khaki and navy pieces, in Spanish, English, Chinese, Russian and Catalan.">
+<meta name="claude:search" content="Chess 73 is a playable chess trainer. You play robots rated 100 to 3700 or a friend on the same screen, with or without help, review each game afterwards, and replay 73 famous games on a flat or 3D board with every move explained. Black screen with khaki and navy pieces, in Spanish, English, Chinese, Russian, Catalan and Swedish.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Chess 73: free chess trainer in Spanish, English, Chinese, Russian and Catalan. 37 robots from 100 to 3700, 37 famous games, analysis and player memory.">
-<meta property="og:title" content="Chess 73"><meta property="og:description" content="Chess trainer in 5 languages: 37 robots, 37 famous games, analysis and memory."><meta property="og:type" content="website"><meta property="og:url" content="https://lanzarote27.github.io/chess73/"><meta property="og:image" content="https://lanzarote27.github.io/chess73/docs/share.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Chess 73: free chess trainer in Spanish, English, Chinese, Russian, Catalan and Swedish. 37 robots from 100 to 3700, 73 famous games explained move by move in 3D, analysis and player memory.">
+<meta property="og:title" content="Chess 73"><meta property="og:description" content="Chess trainer in 6 languages: 37 robots, 73 famous games explained in 3D, analysis and memory."><meta property="og:type" content="website"><meta property="og:url" content="https://lanzarote27.github.io/chess73/"><meta property="og:image" content="https://lanzarote27.github.io/chess73/docs/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="docs/icon.png"><link rel="apple-touch-icon" href="docs/icon.png">
 <meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{color-scheme:dark;--bg:#000;--bg2:#15171b;--bg3:#24272e;--ink:#f3efe4;--mut:#aaa796;--ln:#393d46;--ac:#cbb983;--aci:#15130c;--bad:#ff8f70;--good:#8fd0a0}
 :root[data-light=dim]{--bg:#20242c;--bg2:#2b303a;--bg3:#3a404c;--ln:#505867;--mut:#bbb8aa}
 :root[data-light=day]{color-scheme:light;--bg:#f6f4ee;--bg2:#fff;--bg3:#e6e1d3;--ink:#14182a;--mut:#5b5c62;--ln:#cbc5b4;--ac:#1d2f66;--aci:#fff;--bad:#b3341a;--good:#1f7040}
+:root[data-light=sunset]{--bg:#2a0f1c;--bg2:#3c1828;--bg3:#54243a;--ln:#7a3a52;--ink:#fff0e4;--mut:#dcb4ac;--ac:#ff9b5a;--aci:#2a0f1c}
+:root[data-light=sea]{--bg:#06202b;--bg2:#0c303e;--bg3:#164555;--ln:#2a6274;--ink:#e9f8f8;--mut:#a3c7cc;--ac:#6fe0d0;--aci:#06202b}
+:root[data-light=forest]{--bg:#0d1c12;--bg2:#16291c;--bg3:#233c2a;--ln:#3b5a42;--ink:#eef6e6;--mut:#adc0a6;--ac:#b9d86a;--aci:#0d1c12}
+:root[data-light=volcano]{--bg:#1c0705;--bg2:#2c0f0b;--bg3:#431a13;--ln:#6b2c20;--ink:#ffeae0;--mut:#d6aa9c;--ac:#ff7a4d;--aci:#1c0705;--bad:#ffb09a}
+:root[data-light=neon]{--bg:#0b0620;--bg2:#170e36;--bg3:#251850;--ln:#43307f;--ink:#f2ecff;--mut:#b8abe0;--ac:#36f0c8;--aci:#0b0620}
+:root[data-light=sand]{color-scheme:light;--bg:#f2e3c6;--bg2:#fff6e3;--bg3:#e4cfa5;--ln:#c9b083;--ink:#33220d;--mut:#6b5636;--ac:#9c4a18;--aci:#fff;--bad:#a8301a;--good:#1f6a3a}
 :root{--pw:#c9b67c;--pwl:#2b2410;--pb:#1c2e68;--pbl:#dbe3ff;--sl:#a3a7ae;--sd:#5e646e}
-:root[data-set=marfil]{--pw:#f7f0dc;--pwl:#33291a;--pb:#2b2320;--pbl:#eadfce;--sl:#d2ae7e;--sd:#94643f}
-:root[data-set=lava]{--pw:#f2dcc0;--pwl:#42180c;--pb:#8c1f13;--pbl:#ffd9c4;--sl:#b3aaa4;--sd:#5b524e}
-:root[data-set=mar]{--pw:#f4fbfb;--pwl:#0d3b46;--pb:#0b4654;--pbl:#c9f3f5;--sl:#9fd0d2;--sd:#4b8f98}
-:root[data-set=palma]{--pw:#eee6b4;--pwl:#28311a;--pb:#1f4a2c;--pbl:#d8f0cf;--sl:#c3cba4;--sd:#75895b}
-:root[data-set=contraste]{--pw:#fff;--pwl:#000;--pb:#000;--pbl:#fff;--sl:#c4c4c4;--sd:#7b7b7b}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",Roboto,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}h2{font-size:clamp(26px,5vw,38px);line-height:1.08;font-weight:800;letter-spacing:-.02em}h3{font-size:18px}
@@ -33,16 +34,18 @@ main{min-height:100%;padding:env(safe-area-inset-top,0) max(16px,env(safe-area-i
 </style></head><body><main id="app">
 
 <style>
-#menu{display:grid;gap:22px;padding-top:14px}.hero{display:block;width:100%;height:auto;max-height:44vh}
-#menu h1{font-size:clamp(54px,15vw,104px);line-height:.9;font-weight:850;letter-spacing:-.05em}
-.mb{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.mb .b{min-height:58px;text-align:start;font-size:17px}.mb .w{grid-column:1/-1}
-.langs{display:flex;flex-wrap:wrap;gap:6px}.langs .b{padding:8px 13px;font-weight:550}
-.by{font-weight:750;font-size:17px;color:var(--ac)}.by a{color:inherit;display:inline-block;padding:10px 0}
-@media(min-width:800px){#menu{grid-template-columns:1.15fr 1fr;align-items:center;min-height:92vh;gap:40px}.hero{max-height:80vh}}
+#menu{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;height:calc(100vh - 12px);height:calc(100dvh - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-top:8px;overflow:hidden}
+main:has(#menu:not([hidden])){min-height:0;padding-bottom:env(safe-area-inset-bottom,0)}
+#mtop{display:flex;gap:8px;align-items:center}.hero{display:block;width:100%;height:100%;min-height:0}
+#menu h1{font-size:clamp(44px,min(15vw,11vh),104px);line-height:.92;font-weight:850;letter-spacing:-.05em}
+.mbx{display:grid;gap:clamp(8px,2vh,18px);align-content:end;padding-bottom:4px}.mb{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}.mb .b{min-height:clamp(44px,7vh,58px);padding-block:6px;text-align:start;font-size:17px}.mb .w{grid-column:1/-1}
+@media(min-width:800px),(orientation:landscape) and (max-height:560px){#menu{grid-template:auto minmax(0,1fr)/1.1fr 1fr;column-gap:36px}#mtop{grid-column:1/-1}.mbx{align-content:center}}
+#dr{margin:0 auto 0 0;height:100%;max-height:none;width:min(360px,88vw);border-radius:0 18px 18px 0;border-width:0 1px 0 0;padding:calc(8px + env(safe-area-inset-top,0px)) 18px 22px max(18px,env(safe-area-inset-left,0px));overflow:auto}#dr[open]{animation:dr .22s ease-out}@keyframes dr{from{transform:translateX(-100%)}}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lg3 .b{padding:8px 4px;font-size:14px;background:var(--bg);color:var(--ink);border-color:var(--ln)}.lg3 .b[aria-pressed=true]{border-color:var(--ac);box-shadow:inset 0 0 0 2px var(--ac)}
+.by{display:grid;gap:4px;font-size:15px}.by b{font-size:20px;color:var(--ac)}.by a{color:inherit;padding:8px 0;overflow-wrap:anywhere}
 </style>
-<section id="menu"><svg class="hero" viewBox="0 0 400 300" id="hero" aria-hidden="true"></svg>
-<div style="display:grid;gap:18px"><div><h1>Chess 73</h1><p class="mut" id="hello" style="margin-top:10px"></p></div>
-<div class="mb" id="mbtn"></div><div id="mfs" class="row"></div><div class="langs" id="langs"></div><div class="by" id="by"></div></div></section>
+<section id="menu"><div id="mtop"></div><svg class="hero" viewBox="0 0 400 300" id="hero" aria-hidden="true"></svg>
+<div class="mbx"><div><h1>Chess 73</h1><p class="mut" id="hello" style="margin-top:6px"></p></div><div class="mb" id="mbtn"></div></div></section>
 
 <section id="setup" hidden></section>
 
@@ -75,11 +78,16 @@ main{min-height:100%;padding:env(safe-area-inset-top,0) max(16px,env(safe-area-i
 .st{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:14px}.st div{font-size:14px;color:var(--mut);line-height:1.3}.st b{display:block;font-size:28px;line-height:1.1;color:var(--ink);font-weight:800}
 .gr{display:block;width:100%;height:84px;background:var(--bg2);border-radius:10px;cursor:pointer}
 .ev{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--pb);border:1px solid var(--ln)}.ev i{background:var(--pw);transition:width .25s}
-.note{font-size:17px}
+#v3{display:block;width:var(--bw);aspect-ratio:1;margin:auto;touch-action:none;border-radius:6px;cursor:grab}#v3:active{cursor:grabbing}#v3[hidden]{display:none}
+.cam{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:var(--bw);margin:auto}.cam .b{padding:4px 2px;font-size:13px;min-height:40px;overflow:hidden;text-overflow:ellipsis}
+.cm{display:flex;gap:12px;align-items:flex-start;min-height:96px}.cm p{margin-top:3px}.ci{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;color:#fff;font-weight:900;font-size:17px;line-height:1;text-shadow:0 1px 2px #0007}.ci.s{width:22px;height:22px;font-size:11px;font-style:normal;margin-inline-end:4px}
+.gw{position:relative}.gw i{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;border:1px solid #0006}
+.ct{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:7px 12px;align-items:center;font-size:15px}.ct>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mv u{text-decoration:none;font-weight:800;margin-inline-start:1px}.mv .on u{color:inherit!important}
+#view .side{max-width:640px}
 </style>
 <section id="view" hidden><div class="top"><button class="b" id="vback"></button><h2 id="vt"></h2><span id="vfs"></span></div>
-<div class="play"><div class="left"><div class="pl" id="v1"></div><div class="bd" id="vb"></div><div class="pl" id="v2"></div></div>
-<div class="side"><div class="bar" id="vbar"></div><div class="ev" id="vev"><i></i></div><p id="vi" role="status"></p><div id="vn" class="sec" style="margin:0"></div><div class="mv" id="vm"></div></div></div></section>
+<div class="play"><div class="left"><div class="pl" id="v1"></div><div class="bd" id="vb"></div><canvas id="v3" hidden></canvas><div class="cam" id="vcam" hidden></div><div class="pl" id="v2"></div></div>
+<div class="side"><div class="bar" id="vbar"></div><div class="ev" id="vev"><i></i></div><div id="vi" role="status"></div><div class="mv" id="vm"></div><div id="vn" class="sec" style="margin:0"></div></div></div></section>
 
 <style>
 .li{display:grid;border-top:1px solid var(--ln)}.li button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:start;padding:13px 4px;min-height:58px;background:none;border:0;border-bottom:1px solid var(--ln)}.li button:hover{background:var(--bg2)}.li small{font-size:14px;color:var(--mut);grid-column:1/-1}.li em{font-style:normal;font-weight:750}
@@ -93,4 +101,4 @@ dialog{background:var(--bg2);color:var(--ink);border:1px solid var(--ln);border-
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;font-weight:650;z-index:60;max-width:calc(100vw - 32px)}
 </style>
 <section id="lib" hidden></section><section id="rank" hidden></section><section id="mem" hidden></section><section id="col" hidden></section>
-</main><dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+</main><dialog id="dr"></dialog><dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>

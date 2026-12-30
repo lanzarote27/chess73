@@ -8,10 +8,25 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(vars.NADA || '[{"n":"-200 0 0","e":"2000 2400 2800"},{"n":"-1000 0 0","e":"2500 2900"},{"n":"300000 5 0","e":"1700 2100 2500"},{"n":"50000 19 .004","e":"1500 1800 2100"},{"n":"10000 44 .02","e":"1320 1600 1900"},{"n":"2500 80 .055","e":"1320 1500"},{"n":"5000 60 .035","e":"1320 1600"}]') }}
+        include:
+          - {n: "4000 -1 0", e: "1600 2000"}
+          - {n: "12000 -1 0", e: "1900 2300"}
+          - {n: "35000 -1 0", e: "2100 2500"}
+          - {n: "100000 -1 0", e: "2400 2700"}
+          - {n: "22000 30 .01", e: "1600 1900"}
+          - {n: "1200 105 .08", e: "1320"}
+          - {n: "50000 19 .004", e: "1900"}
     steps:
       - uses: actions/checkout@v4
       - run: |
           sudo apt-get update -qq && sudo apt-get install -yqq stockfish >/dev/null && pip -q install chess
           gcc -O3 -march=native -w engine/engine.c -o eng -lm && ./eng perft
-          timeout 3000 python3 tests/calibrar.py ./eng /usr/games/stockfish 60 "${{ matrix.n }}" ${{ matrix.e }}
+          timeout 3000 python3 tests/calibrar.py ./eng /usr/games/stockfish 100 "${{ matrix.n }}" ${{ matrix.e }}
+  calidad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gcc -O3 -march=native -w engine/engine.c -o eng -lm
+          printf '0 420 .38\n0 210 .2\n600 135 .11\n1200 105 .08\n2500 80 .055\n5000 60 .035\n10000 44 .02\n22000 30 .01\n50000 19 .004\n12000 -1 0\n' | xargs -P4 -L1 sh -c './eng qual "$0" "$1" "$2" 24'
+          for p in "0 300 .28 0 420 .38" "0 210 .2 0 300 .28" "300 170 .15 0 210 .2" "600 135 .11 300 170 .15" "1200 105 .08 600 135 .11" "2500 80 .055 1200 105 .08"; do echo "ESCALERA $p: $(./eng match $p 800 3)"; done
